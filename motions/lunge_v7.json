@@ -1,0 +1,527 @@
+{
+  "config": {
+    "contact": {
+      "height_enter_m": 0.03,
+      "height_exit_m": 0.05,
+      "max_gap_s": 0.07,
+      "min_duration_s": 0.1,
+      "speed_enter_mps": 0.2,
+      "speed_exit_mps": 0.35,
+      "speed_smoothing_hz": 6.0
+    },
+    "contact_rounds": 3,
+    "drift_cutoff_hz": 0.3,
+    "ease_s": 0.25,
+    "end_hold_s": 2.0,
+    "fix_slide": true,
+    "flat_end_s": 0.2,
+    "flat_feet": false,
+    "ground_smoothing_hz": 1.5,
+    "hand": null,
+    "heading": "line",
+    "hold_s": 0.5,
+    "joint_limit_margin_rad": 0.02,
+    "lateral_keep": 0.25,
+    "max_joint_speed": null,
+    "mirror_left_handed": true,
+    "plant_hover_m": 0.02,
+    "slide_blend_s": 0.15,
+    "smooth_hz": 8.0,
+    "straighten": true,
+    "thresholds": {
+      "float_fail_m": 0.05,
+      "float_warn_m": 0.02,
+      "ik_error_fail": 3.0,
+      "ik_error_warn": 2.0,
+      "limit_frac_fail": 0.2,
+      "limit_frac_warn": 0.1,
+      "limit_tolerance_rad": 0.001,
+      "min_duration_s": 0.5,
+      "pelvis_high_fail_m": 0.9,
+      "pelvis_low_fail_m": 0.5,
+      "pelvis_low_warn_m": 0.55,
+      "penetration_fail_m": 0.02,
+      "penetration_warn_m": 0.005,
+      "root_speed_fail_mps": 6.0,
+      "root_speed_warn_mps": 4.5,
+      "slip_fail_m": 0.05,
+      "slip_warn_m": 0.02,
+      "speed_fail_fraction": 0.9,
+      "speed_warn_fraction": 0.6,
+      "sustain_s": 0.2,
+      "torso_tilt_fail_deg": 45.0,
+      "torso_tilt_warn_deg": 30.0
+    },
+    "time_scale": 1.0,
+    "velocity_fraction": 0.5,
+    "yaw_cutoff_hz": 0.5
+  },
+  "file": "lunge_v7.csv",
+  "fps": 30.0,
+  "frames": 180,
+  "hand": "R",
+  "hand_source": "sidecar",
+  "mirrored": false,
+  "provenance": {
+    "cleanup": "straighten line (travel; 11 deg heading drift removed, lateral x0.25), smooth 8 Hz, joint limits, flat feet, vertical drift, ground align, plant still feet, foot slide (root + leg IK), speed <= 0.5x motor, joint limits final, floor penetration, hold 0.5 s (end 2 s), plant still feet final, heading line -> +x, wrist pitch/yaw -> neutral",
+    "hand": "R (sidecar)",
+    "notes": "warn; slip 2.4 cm, pen 0.0 cm, limits 0, max 13.7 rad/s, 5.97 s; rebuilt by `fencing motion rebuild` (motions/recipes/goal1_gvhmr.toml, motion lunge; gvhmr retarget CSV)",
+    "segment": "frames 365-470 (12.17-15.67 s) + holds; 2 recipe steps",
+    "source_clip": "53FZTK_8qOI_0-20000 (gvhmr retarget, sha256 d26e9113fd8d)"
+  },
+  "published_utc": "2026-11-13T10:28:21+00:00",
+  "quality": {
+    "format_ok": true,
+    "metrics": {
+      "contacts": {
+        "fraction": {
+          "left": 0.8111111111111111,
+          "right": 0.75
+        },
+        "no_contact_frames": 12,
+        "pattern": {
+          "left": "############....######..########......######################",
+          "right": "########......############......####....####################"
+        },
+        "phases": {
+          "left": 4,
+          "right": 4
+        }
+      },
+      "duration_s": 5.966666666666667,
+      "foot_slip": {
+        "contact_phases": 8,
+        "max_deviation_m": 0.023842691991672563,
+        "mean_slide_speed_mps": 0.010917231805007767,
+        "total_slide_m": 0.10225807124023942
+      },
+      "fps": 30.0,
+      "frames": 180,
+      "joint_limits": {
+        "joints": [],
+        "max_violation_rad": 0.0,
+        "violations": 0
+      },
+      "joint_speed": {
+        "fastest_joint": "left_knee_joint",
+        "max_fraction_of_motor_limit": 0.49999950000000004,
+        "max_rad_s": 13.714619999999998
+      },
+      "penetration": {
+        "frames_below_5mm": 0,
+        "max_depth_m": 2.869360158554851e-07
+      },
+      "planted_float_p95_m": 0.017246077183947557,
+      "plausibility": {
+        "pelvis_height_min_m": 0.558037,
+        "pelvis_high_sustained_m": 0.797214,
+        "pelvis_low_sustained_m": 0.563108,
+        "retarget_ik_error_median": null,
+        "retarget_joint_limit_frac": null,
+        "torso_tilt_max_deg": 25.757742068214004,
+        "torso_tilt_sustained_deg": 25.12161038759301
+      },
+      "root": {
+        "height_max_m": 0.80243,
+        "height_min_m": 0.558037,
+        "max_ground_speed_mps": 1.2849355851948365,
+        "start_xy": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "reasons": [
+      "foot slip (m) 0.024 > 0.02"
+    ],
+    "thresholds": {
+      "float_fail_m": 0.05,
+      "float_warn_m": 0.02,
+      "ik_error_fail": 3.0,
+      "ik_error_warn": 2.0,
+      "limit_frac_fail": 0.2,
+      "limit_frac_warn": 0.1,
+      "limit_tolerance_rad": 0.001,
+      "min_duration_s": 0.5,
+      "pelvis_high_fail_m": 0.9,
+      "pelvis_low_fail_m": 0.5,
+      "pelvis_low_warn_m": 0.55,
+      "penetration_fail_m": 0.02,
+      "penetration_warn_m": 0.005,
+      "root_speed_fail_mps": 6.0,
+      "root_speed_warn_mps": 4.5,
+      "slip_fail_m": 0.05,
+      "slip_warn_m": 0.02,
+      "speed_fail_fraction": 0.9,
+      "speed_warn_fraction": 0.6,
+      "sustain_s": 0.2,
+      "torso_tilt_fail_deg": 45.0,
+      "torso_tilt_warn_deg": 30.0
+    },
+    "verdict": "warn"
+  },
+  "raw_quality": {
+    "format_ok": true,
+    "metrics": {
+      "contacts": {
+        "fraction": {
+          "left": 0.46755407653910147,
+          "right": 0.6356073211314476
+        },
+        "no_contact_frames": 160,
+        "pattern": {
+          "left": "#########...##..##....####..#...........##......###..##..#..",
+          "right": "########..#####..###.####..##...#.###..###..##.###..###..##."
+        },
+        "phases": {
+          "left": 10,
+          "right": 12
+        }
+      },
+      "duration_s": 20.0,
+      "foot_slip": {
+        "contact_phases": 22,
+        "max_deviation_m": 0.05235224643727139,
+        "mean_slide_speed_mps": 0.03373666945061039,
+        "total_slide_m": 0.7455803948584897
+      },
+      "fps": 30.0,
+      "frames": 601,
+      "joint_limits": {
+        "joints": [],
+        "max_violation_rad": 0.0,
+        "violations": 0
+      },
+      "joint_speed": {
+        "fastest_joint": "right_shoulder_yaw_joint",
+        "max_fraction_of_motor_limit": 0.6583467567567568,
+        "max_rad_s": 24.35883
+      },
+      "penetration": {
+        "frames_below_5mm": 0,
+        "max_depth_m": 0.002119451426615425
+      },
+      "planted_float_p95_m": 0.041167035506015796,
+      "plausibility": {
+        "pelvis_height_min_m": 0.5674835288875026,
+        "pelvis_high_sustained_m": 0.821768009524776,
+        "pelvis_low_sustained_m": 0.5694327757526829,
+        "retarget_ik_error_median": 0.8393,
+        "retarget_joint_limit_frac": 0.0448,
+        "torso_tilt_max_deg": 41.960260421524914,
+        "torso_tilt_sustained_deg": 40.902304063061635
+      },
+      "root": {
+        "height_max_m": 0.885347,
+        "height_min_m": 0.589168,
+        "max_ground_speed_mps": 1.431352660946979,
+        "start_xy": [
+          -0.006578,
+          -0.00959
+        ]
+      }
+    },
+    "reasons": [
+      "foot slip (m) 0.052 > 0.05",
+      "planted-foot float p95 (m) 0.041 > 0.02",
+      "joint speed / motor limit (right_shoulder_yaw_joint) 0.658 > 0.6",
+      "torso tilt 42 deg > 30"
+    ],
+    "thresholds": {
+      "float_fail_m": 0.05,
+      "float_warn_m": 0.02,
+      "ik_error_fail": 3.0,
+      "ik_error_warn": 2.0,
+      "limit_frac_fail": 0.2,
+      "limit_frac_warn": 0.1,
+      "limit_tolerance_rad": 0.001,
+      "min_duration_s": 0.5,
+      "pelvis_high_fail_m": 0.9,
+      "pelvis_low_fail_m": 0.5,
+      "pelvis_low_warn_m": 0.55,
+      "penetration_fail_m": 0.02,
+      "penetration_warn_m": 0.005,
+      "root_speed_fail_mps": 6.0,
+      "root_speed_warn_mps": 4.5,
+      "slip_fail_m": 0.05,
+      "slip_warn_m": 0.02,
+      "speed_fail_fraction": 0.9,
+      "speed_warn_fraction": 0.6,
+      "sustain_s": 0.2,
+      "torso_tilt_fail_deg": 45.0,
+      "torso_tilt_warn_deg": 30.0
+    },
+    "verdict": "fail"
+  },
+  "rebuild": {
+    "motion": "lunge",
+    "pose_method": "gvhmr",
+    "recipe": "motions/recipes/goal1_gvhmr.toml",
+    "reproduces": null,
+    "source": "clip:53FZTK_8qOI_0-20000",
+    "source_csv": "/home/nathan/hcf-data/retarget/csv/53FZTK_8qOI_0-20000.csv",
+    "source_sha256": "d26e9113fd8df68b5caa6b9a4f42cf12c0f7b7f355cbbee5de37a297aba17a1d",
+    "steps": [
+      {
+        "config": {
+          "end_hold_s": 2.0,
+          "flat_end_s": 0.2
+        },
+        "frames": [
+          365,
+          470
+        ],
+        "info": {
+          "hand": "R",
+          "hand_source": "sidecar",
+          "mirrored": false,
+          "segment": {
+            "end": 470,
+            "label": "lunge",
+            "source": "manual",
+            "start": 365
+          },
+          "steps": [
+            {
+              "end": 470,
+              "label": "lunge",
+              "source": "manual",
+              "start": 365,
+              "step": "segment"
+            },
+            {
+              "heading_source": "line",
+              "rotated_deg": 10.080818369529553,
+              "step": "canonicalize",
+              "translated_xy": [
+                0.147556,
+                0.103747
+              ]
+            },
+            {
+              "lateral_after_m": 0.05555987823474841,
+              "lateral_before_m": 0.22223951293899363,
+              "line_deg": 0.0,
+              "line_source": "travel",
+              "max_correction_deg": 10.920596143904945,
+              "mean_heading_to_line_deg": 70.4442798128386,
+              "slow_yaw_range_deg": 18.056705432327245,
+              "step": "straighten"
+            },
+            {
+              "heading_source": "line",
+              "rotated_deg": -0.0,
+              "step": "canonicalize_straight",
+              "translated_xy": [
+                -0.0,
+                -0.0
+              ]
+            },
+            {
+              "cutoff_hz": 8.0,
+              "max_joint_change_rad": 0.03792460538637782,
+              "mean_joint_change_rad": 0.002019569998347353,
+              "step": "smooth"
+            },
+            {
+              "clamped_values": 140,
+              "margin_rad": 0.02,
+              "max_violation_rad": 0.024293912448943883,
+              "per_joint_frames": {
+                "left_ankle_roll_joint": 56,
+                "right_ankle_pitch_joint": 5,
+                "right_ankle_roll_joint": 79
+              },
+              "step": "joint_limits"
+            },
+            {
+              "ik_solves": 65,
+              "max_tilt_after_deg": 8.467202790452221,
+              "max_tilt_before_deg": 28.038096783126324,
+              "planted_frames": [
+                6,
+                6
+              ],
+              "step": "flat_feet",
+              "worst_ik_error_m": 0.005267645115848903
+            },
+            {
+              "cutoff_hz": 0.3,
+              "drift_range_m": 0.05713781668379678,
+              "step": "vertical_drift"
+            },
+            {
+              "correction_range_m": 0.05177116645252993,
+              "mean_correction_m": 0.041751414813199515,
+              "smoothing_hz": 1.5,
+              "step": "ground_align"
+            },
+            {
+              "ik_solves": 59,
+              "max_lowered_m": 0.08669486802453623,
+              "planted_phases": [
+                2,
+                0
+              ],
+              "step": "plant_still_feet",
+              "worst_ik_error_m": 0.22368172550923926
+            },
+            {
+              "blend_s": 0.15,
+              "contact_phases": [
+                4,
+                3
+              ],
+              "ik_solves": 134,
+              "max_root_shift_m": 0.03606923896250636,
+              "slip_after_m": 0.02994138744341064,
+              "slip_before_m": 0.0764290861375102,
+              "step": "foot_slide",
+              "worst_ik_error_m": 0.029900097038154327
+            },
+            {
+              "cutoff_hz": 0.3,
+              "drift_range_m": 0.007169009667231244,
+              "step": "vertical_drift_round2"
+            },
+            {
+              "correction_range_m": 0.03204901778990484,
+              "mean_correction_m": 0.006221833405957832,
+              "smoothing_hz": 1.5,
+              "step": "ground_align_round2"
+            },
+            {
+              "ik_solves": 17,
+              "max_lowered_m": 0.03616717940862625,
+              "planted_phases": [
+                1,
+                0
+              ],
+              "step": "plant_still_feet_round2",
+              "worst_ik_error_m": 0.014820263097461827
+            },
+            {
+              "blend_s": 0.15,
+              "contact_phases": [
+                4,
+                3
+              ],
+              "ik_solves": 81,
+              "max_root_shift_m": 0.014875849111021229,
+              "slip_after_m": 0.026661603357108883,
+              "slip_before_m": 0.02858740708094442,
+              "step": "foot_slide_round2",
+              "worst_ik_error_m": 0.02672903853633295
+            },
+            {
+              "cutoff_hz": 0.3,
+              "drift_range_m": 0.0008688735025849171,
+              "step": "vertical_drift_round3"
+            },
+            {
+              "correction_range_m": 0.010972484508225478,
+              "mean_correction_m": 0.00042654575667828895,
+              "smoothing_hz": 1.5,
+              "step": "ground_align_round3"
+            },
+            {
+              "ik_solves": 0,
+              "max_lowered_m": 0.0,
+              "planted_phases": [
+                0,
+                0
+              ],
+              "step": "plant_still_feet_round3",
+              "worst_ik_error_m": 0.0
+            },
+            {
+              "blend_s": 0.15,
+              "contact_phases": [
+                4,
+                3
+              ],
+              "ik_solves": 36,
+              "max_root_shift_m": 0.013443109683836668,
+              "slip_after_m": 0.023851576718294944,
+              "slip_before_m": 0.026661603357108883,
+              "step": "foot_slide_round3",
+              "worst_ik_error_m": 0.02389280021981844
+            },
+            {
+              "frames_over": 1,
+              "joints_over": [
+                "left_knee_joint"
+              ],
+              "max_joint_change_rad": 0.03466907386712201,
+              "max_speed_before": 13.71463959585241,
+              "step": "joint_speed"
+            },
+            {
+              "clamped_values": 1,
+              "margin_rad": 0.0,
+              "max_violation_rad": 1.3877787807814457e-17,
+              "step": "joint_limits_final"
+            },
+            {
+              "frames_lifted": 103,
+              "max_depth_m": 0.020470781142226863,
+              "step": "floor_penetration"
+            },
+            {
+              "ease_s": 0.25,
+              "end_hold_s": 2.0,
+              "start_hold_s": 0.5,
+              "step": "hold"
+            },
+            {
+              "ik_solves": 64,
+              "max_lowered_m": 0.020041897758375622,
+              "planted_phases": [
+                0,
+                1
+              ],
+              "step": "plant_still_feet_final",
+              "worst_ik_error_m": 0.0001174543199433265
+            },
+            {
+              "heading_source": "line",
+              "rotated_deg": -1.1268411778507779,
+              "step": "canonicalize_final",
+              "translated_xy": [
+                0.007734850562653596,
+                0.001525769894238376
+              ]
+            }
+          ],
+          "verdict": "warn"
+        },
+        "label": "lunge",
+        "op": "clean"
+      },
+      {
+        "info": {
+          "joints": [
+            "left_wrist_pitch_joint",
+            "left_wrist_yaw_joint",
+            "right_wrist_pitch_joint",
+            "right_wrist_yaw_joint"
+          ],
+          "max_change_rad": 0.8238254595695342,
+          "target_rad": 0.0
+        },
+        "op": "neutralize_wrists",
+        "sides": [
+          "left",
+          "right"
+        ]
+      }
+    ]
+  },
+  "segment": {
+    "end": 470,
+    "label": "lunge",
+    "source": "manual",
+    "start": 365
+  },
+  "version": 7
+}
