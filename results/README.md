@@ -14,7 +14,7 @@ The script only adds or updates files. It never deletes anything here and never 
 |---|---|
 | `policies/<run>/model_<N>/` | One evaluated checkpoint: `policy.onnx` (what `motion_tracking_controller` loads), `export.json`, `metrics.json` (mjlab eval), `sim2sim.json` (CPU MuJoCo), `mtc.json` (C++ controller sim, where it was run), `scene/scene.xml`, and any renders |
 | `policies/<run>/training/` | The run's `params/` (agent and env config), `run.json`, mjlab's `git/*.diff`, the tensorboard event file, the **last** checkpoint (`model_<N>.pt`), and `task.txt` with the task folder name |
-| `videos/` | The 3D renders of the final policies, one MP4 per run: a CPU-MuJoCo rollout of the exported ONNX (640x480, 25 fps), robot in white with the saber, reference motion as a translucent green ghost. Each is also at `policies/<run>/model_<N>/sim2sim.mp4` |
+| `videos/` | The 3D renders of the final policies, one MP4 per run: a CPU-MuJoCo rollout of the exported ONNX (640x480, 25 fps), robot in white (with the saber for saber-task runs, bare-handed for `*_nosaber` runs), reference motion as a translucent green ghost. Each is also at `policies/<run>/model_<N>/sim2sim.mp4` |
 | `SUMMARY.md`, `summary.csv` | Generated table of every score: one row per checkpoint and simulator |
 | `policies/saber/` | Phase 1.3 saber checks: wrist reach (`reach.json`), the smoke test, and renders of each blade position |
 | `pipeline_summaries/` | One JSON per `fencing pipeline train` invocation |
@@ -28,6 +28,12 @@ The script only adds or updates files. It never deletes anything here and never 
 | `training_logs/` | Every training, pipeline, pose, retarget and setup log, gzipped |
 
 Run names start with the date and time the run began, so the newest version of a motion is the last one in a listing. Verdicts and the story behind each run are in [`docs/log.md`](../docs/log.md) and [`docs/roadmap.md`](../docs/roadmap.md).
+
+## The no-saber set (current)
+
+Since 2026-11-13 every Goal 1 policy is trained on the plain G1 without a saber (`Mjlab-Tracking-Flat-Unitree-G1`, run tag `nosaber`); saber balance is planned as a separate PPO policy. The current runs are the `2026-11-13_*_nosaber` folders started at 03:21 or later, trained on the level-sole motion set listed in [`motions/README.md`](../motions/README.md), plus `parry_tierce_high_v8_nosaber` (its v7 run fails the joint gate on a wrist flip in the motion; [`docs/pipeline.md`](../docs/pipeline.md)). All 17 pass mjlab (`metrics.json`), CPU MuJoCo (`sim2sim.json`), CPU PhysX (`sim2sim_physx.json`) and the C++ controller from a held start (`mtc.json`). `stand_to_en_garde_v5_nosaber` also has `mtc_standby.json` (started from standby), and the ten bladework runs have `mtc_entry_stand_to_en_garde_v5_nosaber.json` (standby → stand_to_en_garde_v5 → the motion; all PASS, [`docs/mtc.md`](../docs/mtc.md#no-saber-set-2026-11-13)). `parry_tierce_high_v7_nosaber` is kept as the failed run that led to v8.
+
+Earlier `_nosaber` folders, started 02:12-02:58 the same day (`parry_prime_v4`, `extension_v5`, `retreat_v3`, `en_garde_v5`, `en_garde_v6`, `advance_v4`, `extension_v7`), are trainings stopped part way when their motions were superseded. They hold a partial checkpoint and no evaluation (retreat_v3's has only an export of `model_0`), so they have no row in `SUMMARY.md`; they are kept as a record only. The `_pipe` and `_tip` runs are the earlier saber-task and MediaPipe-era policies.
 
 ## What is left out, and why
 

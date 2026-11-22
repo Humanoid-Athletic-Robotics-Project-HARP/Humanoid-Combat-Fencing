@@ -23,15 +23,15 @@
           "right": 1
         }
       },
-      "duration_s": 3.7666666666666666,
+      "duration_s": 4.033333333333333,
       "foot_slip": {
         "contact_phases": 2,
-        "max_deviation_m": 0.0035742678767570323,
-        "mean_slide_speed_mps": 0.0034261956451017267,
-        "total_slide_m": 0.026039086902773123
+        "max_deviation_m": 0.0035636074638176435,
+        "mean_slide_speed_mps": 0.0032728838416866694,
+        "total_slide_m": 0.026619455245718245
       },
       "fps": 30.0,
-      "frames": 114,
+      "frames": 122,
       "joint_limits": {
         "joints": [],
         "max_violation_rad": 0.0,
@@ -39,27 +39,27 @@
       },
       "joint_speed": {
         "fastest_joint": "right_wrist_pitch_joint",
-        "max_fraction_of_motor_limit": 0.46456909090909093,
-        "max_rad_s": 10.22052
+        "max_fraction_of_motor_limit": 0.4414950000000001,
+        "max_rad_s": 13.71339
       },
       "penetration": {
         "frames_below_5mm": 0,
-        "max_depth_m": 0.00019361824550184585
+        "max_depth_m": 0.00026694516105569936
       },
-      "planted_float_p95_m": 0.0007177909291664574,
+      "planted_float_p95_m": 0.0006360426924008917,
       "plausibility": {
-        "pelvis_height_min_m": 0.754862,
-        "pelvis_high_sustained_m": 0.759406,
-        "pelvis_low_sustained_m": 0.755166,
+        "pelvis_height_min_m": 0.742089,
+        "pelvis_high_sustained_m": 0.745859,
+        "pelvis_low_sustained_m": 0.742541,
         "retarget_ik_error_median": null,
         "retarget_joint_limit_frac": null,
-        "torso_tilt_max_deg": 12.961370999508219,
-        "torso_tilt_sustained_deg": 12.961370999508219
+        "torso_tilt_max_deg": 12.961326205887834,
+        "torso_tilt_sustained_deg": 12.961326205887834
       },
       "root": {
-        "height_max_m": 0.759406,
-        "height_min_m": 0.754862,
-        "max_ground_speed_mps": 0.03302205626547202,
+        "height_max_m": 0.745859,
+        "height_min_m": 0.742089,
+        "max_ground_speed_mps": 0.03300748551465259,
         "start_xy": [
           0.0,
           0.0
@@ -95,16 +95,17 @@
   },
   "re_choose_on_this_data": [],
   "source_csv": "/home/nathan/hcf-data/motion/rebuild/goal1_gvhmr/en_garde.csv",
-  "source_sha256": "b504bd1610670d605f2dc69e4210cf02dedb39fbaddcffd9e43885304cc3b6e4",
+  "source_sha256": "ef87144dddba55808970653e84da3f200d32fd37eb909f10ecb5fca9ef96a01b",
   "steps": [
     {
       "config": {
+        "blade_path": "line",
         "end_hold_s": 2.0
       },
       "info": {
         "blade_ok": true,
         "collision_frames": 0,
-        "keys": "en_garde@0.00s(arm) tip 0.0cm dir 0.0deg move 0.00s; point_thrust@0.97s(arm) tip 0.2cm dir 0.1deg move 0.37s; en_garde@1.77s(arm) tip 0.0cm dir 0.1deg move 0.50s",
+        "keys": "en_garde@0.00s(arm) tip 0.0cm dir 0.0deg move 0.00s; point_thrust@1.17s(arm) tip 0.4cm dir 0.2deg move 0.57s; en_garde@2.03s(arm) tip 0.0cm dir 0.1deg move 0.57s",
         "keys_off_target": [],
         "script": "en_garde 0s/0.6s > point_thrust 0.2s/0.3s > en_garde 0.5s/0.6s"
       },

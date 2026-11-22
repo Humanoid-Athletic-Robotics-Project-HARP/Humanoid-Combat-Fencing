@@ -1,0 +1,16 @@
+{
+  "run_name": "parry_seconde_v7_nosaber",
+  "task": "Mjlab-Tracking-Flat-Unitree-G1",
+  "motion_npz": "/home/nathan/hcf-data/npz/parry_seconde_v7_mjlab.npz",
+  "motion_npz_sha256": "47049cae0ff2c50a24226dddc33d54ff4c1fe2aa443f3c8c1492fb76cf6968bd",
+  "motion_csv": "/mnt/c/Users/Nathan/Documents/Coding Projects/Humanoid-Combat-Fencing/motions/parry_seconde_v7.csv",
+  "motion_csv_sha256": "d95783d8209da2def4aacdf8d502f448a3126fe58cde99981c42986dc59fca23",
+  "repo_commit": "95238d9",
+  "repo_dirty": true,
+  "iterations": 3000,
+  "num_envs": 4096,
+  "started_at": "2026-11-13T18:02:56+00:00",
+  "resume_from": null,
+  "extra": {},
+  "schema_version": 1
+}

@@ -1,0 +1,203 @@
+{
+  "kind": "sim2sim",
+  "export_dir": "/home/nathan/hcf-data/eval/2026-11-14_01-40-20_parry_tierce_high_v8_nosaber/model_2999",
+  "onnx": "/home/nathan/hcf-data/eval/2026-11-14_01-40-20_parry_tierce_high_v8_nosaber/model_2999/policy.onnx",
+  "scene_xml": "/home/nathan/hcf-data/eval/2026-11-14_01-40-20_parry_tierce_high_v8_nosaber/model_2999/scene/scene.xml",
+  "run_dir": "/home/nathan/hcf-data/runs/rsl_rl/g1_tracking/2026-11-14_01-40-20_parry_tierce_high_v8_nosaber",
+  "checkpoint": "/home/nathan/hcf-data/runs/rsl_rl/g1_tracking/2026-11-14_01-40-20_parry_tierce_high_v8_nosaber/model_2999.pt",
+  "iteration": 2999,
+  "task": "Mjlab-Tracking-Flat-Unitree-G1",
+  "simulator": "mujoco (CPU, python bindings)",
+  "reference_source": "onnx",
+  "pd_mode": "actuator",
+  "metadata_full_precision": true,
+  "gains_vs_metadata": {
+    "kp_max_abs_diff": 4.6195748577559925e-05,
+    "kd_max_abs_diff": 4.3134151539447885e-06
+  },
+  "physics": {
+    "timestep": 0.005,
+    "decimation": 4,
+    "step_dt": 0.02,
+    "integrator": 3
+  },
+  "motion_frames": 200,
+  "motion_steps": 200,
+  "hold_steps": 100,
+  "truncated": false,
+  "steps_run": 300,
+  "terminated_at_step": null,
+  "terminated_at_s": null,
+  "termination_terms": [],
+  "has_blade": false,
+  "video": "/home/nathan/hcf-data/eval/2026-11-14_01-40-20_parry_tierce_high_v8_nosaber/model_2999/sim2sim.mp4",
+  "nominal": {
+    "num_episodes": 1,
+    "success_rate": 1.0,
+    "window_success_rate": 1.0,
+    "recovery_rate": 1.0,
+    "joint_angle_error_rad": 0.07933756115709918,
+    "body_pos_error_m": 0.01706378859000926,
+    "body_pos_error_global_m": 0.0338453781747258,
+    "per_body_pos_error_m": {
+      "pelvis": 0.0023474247334660616,
+      "left_hip_roll_link": 0.006466832056058048,
+      "left_knee_link": 0.024588415307407487,
+      "left_ankle_roll_link": 0.037567282048237394,
+      "right_hip_roll_link": 0.00802025484238827,
+      "right_knee_link": 0.023386328329171126,
+      "right_ankle_roll_link": 0.03193047669633784,
+      "torso_link": 0.0019029882942218192,
+      "left_shoulder_roll_link": 0.004571438117199387,
+      "left_elbow_link": 0.011096858572251584,
+      "left_wrist_yaw_link": 0.013004733104771229,
+      "right_shoulder_roll_link": 0.005358113680497336,
+      "right_elbow_link": 0.01645498260935687,
+      "right_wrist_yaw_link": 0.05219691186876511
+    },
+    "anchor_pos_error_m": 0.03667714605575988,
+    "anchor_ori_error_rad": 0.024650935020719182,
+    "foot_slip_m_s": 0.0020240551473450787,
+    "foot_slip_samples": 400,
+    "blade_tip_error_m": null,
+    "blade_tip_error_global_m": null,
+    "blade_tip_error_max_m": null,
+    "blade_key_frames": [
+      45
+    ],
+    "blade_tip_error_key_m": null,
+    "blade_tip_error_key_global_m": null,
+    "ground_z_m": 0.03502360321581364,
+    "scored_steps": 200,
+    "final_pelvis_height_error_m": -0.0020939283982851498,
+    "final_pelvis_speed_m_s": 6.442944673819088e-05
+  },
+  "gap_vs_mjlab": {
+    "metrics_json": "/home/nathan/hcf-data/eval/2026-11-14_01-40-20_parry_tierce_high_v8_nosaber/model_2999/metrics.json",
+    "mjlab_seconds": null,
+    "mjlab_num_envs": 1024,
+    "metrics": {
+      "success_rate": {
+        "mjlab": 1.0,
+        "mujoco": 1.0,
+        "diff": 0.0
+      },
+      "joint_angle_error_rad": {
+        "mjlab": 0.08371210971266885,
+        "mujoco": 0.07933756115709918,
+        "diff": -0.004374548555569666
+      },
+      "body_pos_error_m": {
+        "mjlab": 0.01944863790033432,
+        "mujoco": 0.01706378859000926,
+        "diff": -0.0023848493103250587
+      },
+      "body_pos_error_global_m": {
+        "mjlab": 0.03959743903984036,
+        "mujoco": 0.0338453781747258,
+        "diff": -0.00575206086511456
+      },
+      "anchor_pos_error_m": {
+        "mjlab": 0.03452719453684282,
+        "mujoco": 0.03667714605575988,
+        "diff": 0.0021499515189170593
+      },
+      "anchor_ori_error_rad": {
+        "mjlab": 0.032596909245127884,
+        "mujoco": 0.024650935020719182,
+        "diff": -0.007945974224408701
+      },
+      "foot_slip_m_s": {
+        "mjlab": 0.0064509663133678315,
+        "mujoco": 0.0020240551473450787,
+        "diff": -0.004426911166022753
+      },
+      "recovery_rate": {
+        "mjlab": 1.0,
+        "mujoco": 1.0,
+        "diff": 0.0
+      }
+    }
+  },
+  "thresholds": [
+    {
+      "metric": "nominal.success_rate",
+      "op": ">=",
+      "threshold": 0.95,
+      "value": 1.0,
+      "status": "pass"
+    },
+    {
+      "metric": "nominal.joint_angle_error_rad",
+      "op": "<=",
+      "threshold": 0.1,
+      "value": 0.07933756115709918,
+      "status": "pass"
+    },
+    {
+      "metric": "nominal.body_pos_error_m",
+      "op": "<=",
+      "threshold": 0.05,
+      "value": 0.01706378859000926,
+      "status": "pass"
+    },
+    {
+      "metric": "nominal.anchor_pos_error_m",
+      "op": "<=",
+      "threshold": 0.25,
+      "value": 0.03667714605575988,
+      "status": "pass"
+    },
+    {
+      "metric": "nominal.anchor_ori_error_rad",
+      "op": "<=",
+      "threshold": 0.2,
+      "value": 0.024650935020719182,
+      "status": "pass"
+    },
+    {
+      "metric": "nominal.foot_slip_m_s",
+      "op": "<=",
+      "threshold": 0.1,
+      "value": 0.0020240551473450787,
+      "status": "pass"
+    },
+    {
+      "metric": "nominal.recovery_rate",
+      "op": ">=",
+      "threshold": 0.9,
+      "value": 1.0,
+      "status": "pass"
+    },
+    {
+      "metric": "nominal.blade_tip_error_m",
+      "op": "<=",
+      "threshold": 0.1,
+      "value": null,
+      "status": "skipped"
+    },
+    {
+      "metric": "nominal.blade_tip_error_key_m",
+      "op": "<=",
+      "threshold": 0.05,
+      "value": null,
+      "status": "skipped"
+    }
+  ],
+  "verdict": "PASS",
+  "key_frames": {
+    "sidecar": "/mnt/c/Users/Nathan/Documents/Coding Projects/Humanoid-Combat-Fencing/motions/parry_tierce_high_v8.json",
+    "steps": [
+      45
+    ],
+    "keys": [
+      {
+        "frame": 27,
+        "index": 1,
+        "kind": "parry",
+        "target": "parry_tierce_high",
+        "time_s": 0.9
+      }
+    ]
+  }
+}

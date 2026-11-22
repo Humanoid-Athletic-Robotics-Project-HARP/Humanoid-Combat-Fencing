@@ -1,0 +1,469 @@
+{
+  "kind": "mjlab_eval",
+  "run_dir": "/home/nathan/hcf-data/runs/rsl_rl/g1_saber_tracking/2026-11-12_21-37-16_parry_prime_v4_pipe",
+  "checkpoint": "/home/nathan/hcf-data/runs/rsl_rl/g1_saber_tracking/2026-11-12_21-37-16_parry_prime_v4_pipe/model_2999.pt",
+  "iteration": 2999,
+  "task": "Fencing-Tracking-Flat-G1-Saber",
+  "motion_file": "/home/nathan/hcf-data/npz/parry_prime_v4_mjlab.npz",
+  "seed": 0,
+  "device": "cuda:0",
+  "seconds": null,
+  "hold_seconds": 2.0,
+  "nominal": {
+    "num_episodes": 1024,
+    "success_rate": 1.0,
+    "window_success_rate": 1.0,
+    "recovery_rate": 1.0,
+    "joint_angle_error_rad": 0.060980427231175055,
+    "body_pos_error_m": 0.017595763273167888,
+    "body_pos_error_global_m": 0.039248270905230406,
+    "per_body_pos_error_m": {
+      "pelvis": 0.004105732761150763,
+      "left_hip_roll_link": 0.007085246621657351,
+      "left_knee_link": 0.026447302150507376,
+      "left_ankle_roll_link": 0.06251183607347399,
+      "right_hip_roll_link": 0.007555918451660971,
+      "right_knee_link": 0.01902360312563073,
+      "right_ankle_roll_link": 0.03816610552742867,
+      "torso_link": 0.003782244290592293,
+      "left_shoulder_roll_link": 0.0071288040659104705,
+      "left_elbow_link": 0.012822537509407025,
+      "left_wrist_yaw_link": 0.015053153382284842,
+      "right_shoulder_roll_link": 0.007420250568294122,
+      "right_elbow_link": 0.015269048315220203,
+      "right_wrist_yaw_link": 0.019968902981131593
+    },
+    "anchor_pos_error_m": 0.03490732599129398,
+    "anchor_ori_error_rad": 0.030658331665748467,
+    "foot_slip_m_s": 0.008719973846641383,
+    "foot_slip_samples": 409600,
+    "blade_tip_error_m": 0.018506843314926823,
+    "blade_tip_error_global_m": 0.038884909803744795,
+    "blade_tip_error_max_m": 0.31469463423217614,
+    "blade_key_frames": [
+      45
+    ],
+    "blade_tip_error_key_m": 0.03180249195562923,
+    "blade_tip_error_key_global_m": 0.03561370810397865,
+    "ground_z_m": 0.04425722606480122,
+    "scored_steps": 200,
+    "num_envs": 1024,
+    "description": "play config, no obs noise, no pushes, no startup randomization",
+    "termination_counts": {
+      "anchor_pos": 0,
+      "anchor_ori": 0,
+      "ee_body_pos": 0
+    },
+    "mean_termination_time_s": null,
+    "step_dt": 0.02,
+    "motion_frames": 200,
+    "motion_steps": 200,
+    "hold_steps": 100,
+    "truncated": false,
+    "window_steps": 500,
+    "has_blade": true,
+    "elapsed_s": 13.0,
+    "final_pelvis_height_error_m": 0.004191457876004279,
+    "final_pelvis_speed_m_s": 0.0002443205033441299,
+    "key_frames": {
+      "sidecar": "/mnt/c/Users/Nathan/Documents/Coding Projects/Humanoid-Combat-Fencing/motions/parry_prime_v4.json",
+      "steps": [
+        45
+      ],
+      "keys": [
+        {
+          "frame": 27,
+          "index": 1,
+          "kind": "parry",
+          "target": "parry_prime",
+          "time_s": 0.9
+        }
+      ]
+    }
+  },
+  "robustness": {
+    "push": {
+      "num_episodes": 1024,
+      "success_rate": 1.0,
+      "window_success_rate": 1.0,
+      "recovery_rate": 0.8984375,
+      "joint_angle_error_rad": 0.0613098516082635,
+      "body_pos_error_m": 0.017833393170358015,
+      "body_pos_error_global_m": 0.05346477260390255,
+      "per_body_pos_error_m": {
+        "pelvis": 0.004504252591769108,
+        "left_hip_roll_link": 0.008083170427847968,
+        "left_knee_link": 0.024902517564934334,
+        "left_ankle_roll_link": 0.05886276180158805,
+        "right_hip_roll_link": 0.007978669245103593,
+        "right_knee_link": 0.02074170312064289,
+        "right_ankle_roll_link": 0.04127316744554852,
+        "torso_link": 0.004198554955095076,
+        "left_shoulder_roll_link": 0.007664143230521519,
+        "left_elbow_link": 0.013148979310896692,
+        "left_wrist_yaw_link": 0.016070166593160757,
+        "right_shoulder_roll_link": 0.007813922722232974,
+        "right_elbow_link": 0.014995995196515751,
+        "right_wrist_yaw_link": 0.019429500179154933
+      },
+      "anchor_pos_error_m": 0.04994785350040676,
+      "anchor_ori_error_rad": 0.03265041869132931,
+      "foot_slip_m_s": 0.03115658543515332,
+      "foot_slip_samples": 409432,
+      "blade_tip_error_m": 0.018874808860560685,
+      "blade_tip_error_global_m": 0.05740972088631024,
+      "blade_tip_error_max_m": 0.34133313207314814,
+      "blade_key_frames": [
+        45
+      ],
+      "blade_tip_error_key_m": 0.03170172377597016,
+      "blade_tip_error_key_global_m": 0.03631819910967038,
+      "ground_z_m": 0.04425722606480122,
+      "scored_steps": 200,
+      "num_envs": 1024,
+      "description": "nominal + push_robot (training velocity ranges, every 1-3 s)",
+      "termination_counts": {
+        "anchor_pos": 0,
+        "anchor_ori": 0,
+        "ee_body_pos": 0
+      },
+      "mean_termination_time_s": null,
+      "step_dt": 0.02,
+      "motion_frames": 200,
+      "motion_steps": 200,
+      "hold_steps": 100,
+      "truncated": false,
+      "window_steps": 500,
+      "has_blade": true,
+      "elapsed_s": 11.5,
+      "final_pelvis_height_error_m": 0.0035573425120674074,
+      "final_pelvis_speed_m_s": 0.0793295823179516,
+      "key_frames": {
+        "sidecar": "/mnt/c/Users/Nathan/Documents/Coding Projects/Humanoid-Combat-Fencing/motions/parry_prime_v4.json",
+        "steps": [
+          45
+        ],
+        "keys": [
+          {
+            "frame": 27,
+            "index": 1,
+            "kind": "parry",
+            "target": "parry_prime",
+            "time_s": 0.9
+          }
+        ]
+      }
+    },
+    "obs_noise": {
+      "num_episodes": 1024,
+      "success_rate": 1.0,
+      "window_success_rate": 1.0,
+      "recovery_rate": 1.0,
+      "joint_angle_error_rad": 0.061390457055327315,
+      "body_pos_error_m": 0.018421433783833388,
+      "body_pos_error_global_m": 0.04021941232814666,
+      "per_body_pos_error_m": {
+        "pelvis": 0.004247800432451654,
+        "left_hip_roll_link": 0.007843066047484814,
+        "left_knee_link": 0.02716299619848521,
+        "left_ankle_roll_link": 0.06383501850380066,
+        "right_hip_roll_link": 0.008344639604911316,
+        "right_knee_link": 0.02115505450671959,
+        "right_ankle_roll_link": 0.04140753579356475,
+        "torso_link": 0.00388651924007981,
+        "left_shoulder_roll_link": 0.00806439314124048,
+        "left_elbow_link": 0.012572171706341513,
+        "left_wrist_yaw_link": 0.015349399078535216,
+        "right_shoulder_roll_link": 0.008348836031368819,
+        "right_elbow_link": 0.015484515987790631,
+        "right_wrist_yaw_link": 0.02019812670089302
+      },
+      "anchor_pos_error_m": 0.03601814128892645,
+      "anchor_ori_error_rad": 0.03460897392357665,
+      "foot_slip_m_s": 0.013231342381022547,
+      "foot_slip_samples": 409599,
+      "blade_tip_error_m": 0.025710549135154408,
+      "blade_tip_error_global_m": 0.047557834182673564,
+      "blade_tip_error_max_m": 0.34166510815034157,
+      "blade_key_frames": [
+        45
+      ],
+      "blade_tip_error_key_m": 0.03890713109251484,
+      "blade_tip_error_key_global_m": 0.04528260554064864,
+      "ground_z_m": 0.04425722606480122,
+      "scored_steps": 200,
+      "num_envs": 1024,
+      "description": "nominal + training observation noise + encoder bias",
+      "termination_counts": {
+        "anchor_pos": 0,
+        "anchor_ori": 0,
+        "ee_body_pos": 0
+      },
+      "mean_termination_time_s": null,
+      "step_dt": 0.02,
+      "motion_frames": 200,
+      "motion_steps": 200,
+      "hold_steps": 100,
+      "truncated": false,
+      "window_steps": 500,
+      "has_blade": true,
+      "elapsed_s": 10.6,
+      "final_pelvis_height_error_m": 0.003984460490755737,
+      "final_pelvis_speed_m_s": 0.04394841090331078,
+      "key_frames": {
+        "sidecar": "/mnt/c/Users/Nathan/Documents/Coding Projects/Humanoid-Combat-Fencing/motions/parry_prime_v4.json",
+        "steps": [
+          45
+        ],
+        "keys": [
+          {
+            "frame": 27,
+            "index": 1,
+            "kind": "parry",
+            "target": "parry_prime",
+            "time_s": 0.9
+          }
+        ]
+      }
+    },
+    "friction": {
+      "num_episodes": 1024,
+      "success_rate": 1.0,
+      "window_success_rate": 1.0,
+      "recovery_rate": 1.0,
+      "joint_angle_error_rad": 0.060981976178269365,
+      "body_pos_error_m": 0.01753518260247991,
+      "body_pos_error_global_m": 0.04018344388990601,
+      "per_body_pos_error_m": {
+        "pelvis": 0.004124221924774362,
+        "left_hip_roll_link": 0.007086264768055781,
+        "left_knee_link": 0.0260272151767413,
+        "left_ankle_roll_link": 0.0620865467247248,
+        "right_hip_roll_link": 0.0075330274220387055,
+        "right_knee_link": 0.019021708440534635,
+        "right_ankle_roll_link": 0.03820022636060143,
+        "torso_link": 0.003800207009584759,
+        "left_shoulder_roll_link": 0.007086862457992957,
+        "left_elbow_link": 0.012791346044515657,
+        "left_wrist_yaw_link": 0.015039885499087649,
+        "right_shoulder_roll_link": 0.007386976317364826,
+        "right_elbow_link": 0.015255326635536717,
+        "right_wrist_yaw_link": 0.020052741653165167
+      },
+      "anchor_pos_error_m": 0.03573551636120568,
+      "anchor_ori_error_rad": 0.030449007744685154,
+      "foot_slip_m_s": 0.00878760915788332,
+      "foot_slip_samples": 409599,
+      "blade_tip_error_m": 0.018702587358185415,
+      "blade_tip_error_global_m": 0.0402047904938521,
+      "blade_tip_error_max_m": 0.3413451629297134,
+      "blade_key_frames": [
+        45
+      ],
+      "blade_tip_error_key_m": 0.03233584299399399,
+      "blade_tip_error_key_global_m": 0.03663202042958627,
+      "ground_z_m": 0.04425722606480122,
+      "scored_steps": 200,
+      "num_envs": 1024,
+      "description": "nominal + foot_friction (per-env, uniform over the friction range)",
+      "termination_counts": {
+        "anchor_pos": 0,
+        "anchor_ori": 0,
+        "ee_body_pos": 0
+      },
+      "mean_termination_time_s": null,
+      "step_dt": 0.02,
+      "motion_frames": 200,
+      "motion_steps": 200,
+      "hold_steps": 100,
+      "truncated": false,
+      "window_steps": 500,
+      "has_blade": true,
+      "elapsed_s": 10.4,
+      "final_pelvis_height_error_m": 0.004262044094502926,
+      "final_pelvis_speed_m_s": 0.00025391842731193947,
+      "key_frames": {
+        "sidecar": "/mnt/c/Users/Nathan/Documents/Coding Projects/Humanoid-Combat-Fencing/motions/parry_prime_v4.json",
+        "steps": [
+          45
+        ],
+        "keys": [
+          {
+            "frame": 27,
+            "index": 1,
+            "kind": "parry",
+            "target": "parry_prime",
+            "time_s": 0.9
+          }
+        ]
+      }
+    },
+    "saber_mass": {
+      "num_episodes": 1024,
+      "success_rate": 1.0,
+      "window_success_rate": 1.0,
+      "recovery_rate": 1.0,
+      "joint_angle_error_rad": 0.060990012547486205,
+      "body_pos_error_m": 0.0175445563291408,
+      "body_pos_error_global_m": 0.039541947388159526,
+      "per_body_pos_error_m": {
+        "pelvis": 0.004105494226400187,
+        "left_hip_roll_link": 0.0070588911303278625,
+        "left_knee_link": 0.026158471838659672,
+        "left_ankle_roll_link": 0.06226827940063404,
+        "right_hip_roll_link": 0.007561387377323623,
+        "right_knee_link": 0.01882846387766103,
+        "right_ankle_roll_link": 0.037711736594593016,
+        "torso_link": 0.0037857937140015336,
+        "left_shoulder_roll_link": 0.0071142593476381,
+        "left_elbow_link": 0.01277874467007232,
+        "left_wrist_yaw_link": 0.015056193159929523,
+        "right_shoulder_roll_link": 0.007427187646570546,
+        "right_elbow_link": 0.015327843984711934,
+        "right_wrist_yaw_link": 0.020441041639447842
+      },
+      "anchor_pos_error_m": 0.03523006304006894,
+      "anchor_ori_error_rad": 0.030685328925670316,
+      "foot_slip_m_s": 0.008841633640690398,
+      "foot_slip_samples": 409600,
+      "blade_tip_error_m": 0.02043902047203241,
+      "blade_tip_error_global_m": 0.04075571867055528,
+      "blade_tip_error_max_m": 0.3250750594518118,
+      "blade_key_frames": [
+        45
+      ],
+      "blade_tip_error_key_m": 0.0465796873985241,
+      "blade_tip_error_key_global_m": 0.04833513740557947,
+      "ground_z_m": 0.04425722606480122,
+      "scored_steps": 200,
+      "num_envs": 1024,
+      "description": "nominal + saber_mass (per-env saber mass over the training range)",
+      "termination_counts": {
+        "anchor_pos": 0,
+        "anchor_ori": 0,
+        "ee_body_pos": 0
+      },
+      "mean_termination_time_s": null,
+      "step_dt": 0.02,
+      "motion_frames": 200,
+      "motion_steps": 200,
+      "hold_steps": 100,
+      "truncated": false,
+      "window_steps": 500,
+      "has_blade": true,
+      "elapsed_s": 10.4,
+      "final_pelvis_height_error_m": 0.0042412145412527025,
+      "final_pelvis_speed_m_s": 0.0002418757145745877,
+      "key_frames": {
+        "sidecar": "/mnt/c/Users/Nathan/Documents/Coding Projects/Humanoid-Combat-Fencing/motions/parry_prime_v4.json",
+        "steps": [
+          45
+        ],
+        "keys": [
+          {
+            "frame": 27,
+            "index": 1,
+            "kind": "parry",
+            "target": "parry_prime",
+            "time_s": 0.9
+          }
+        ]
+      }
+    }
+  },
+  "thresholds": [
+    {
+      "metric": "nominal.success_rate",
+      "op": ">=",
+      "threshold": 0.95,
+      "value": 1.0,
+      "status": "pass"
+    },
+    {
+      "metric": "nominal.joint_angle_error_rad",
+      "op": "<=",
+      "threshold": 0.1,
+      "value": 0.060980427231175055,
+      "status": "pass"
+    },
+    {
+      "metric": "nominal.body_pos_error_m",
+      "op": "<=",
+      "threshold": 0.05,
+      "value": 0.017595763273167888,
+      "status": "pass"
+    },
+    {
+      "metric": "nominal.anchor_pos_error_m",
+      "op": "<=",
+      "threshold": 0.25,
+      "value": 0.03490732599129398,
+      "status": "pass"
+    },
+    {
+      "metric": "nominal.anchor_ori_error_rad",
+      "op": "<=",
+      "threshold": 0.2,
+      "value": 0.030658331665748467,
+      "status": "pass"
+    },
+    {
+      "metric": "nominal.foot_slip_m_s",
+      "op": "<=",
+      "threshold": 0.1,
+      "value": 0.008719973846641383,
+      "status": "pass"
+    },
+    {
+      "metric": "nominal.recovery_rate",
+      "op": ">=",
+      "threshold": 0.9,
+      "value": 1.0,
+      "status": "pass"
+    },
+    {
+      "metric": "nominal.blade_tip_error_m",
+      "op": "<=",
+      "threshold": 0.1,
+      "value": 0.018506843314926823,
+      "status": "pass"
+    },
+    {
+      "metric": "nominal.blade_tip_error_key_m",
+      "op": "<=",
+      "threshold": 0.05,
+      "value": 0.03180249195562923,
+      "status": "pass"
+    },
+    {
+      "metric": "robustness.push.success_rate",
+      "op": ">=",
+      "threshold": 0.8,
+      "value": 1.0,
+      "status": "pass"
+    },
+    {
+      "metric": "robustness.obs_noise.success_rate",
+      "op": ">=",
+      "threshold": 0.9,
+      "value": 1.0,
+      "status": "pass"
+    },
+    {
+      "metric": "robustness.friction.success_rate",
+      "op": ">=",
+      "threshold": 0.9,
+      "value": 1.0,
+      "status": "pass"
+    },
+    {
+      "metric": "robustness.saber_mass.success_rate",
+      "op": ">=",
+      "threshold": 0.9,
+      "value": 1.0,
+      "status": "pass"
+    }
+  ],
+  "verdict": "PASS",
+  "summary": "success 1 (1024 envs) | joint 0.061 rad | body 1.76 cm (global 3.92 cm) | anchor 3.49 cm | slip 0.00872 m/s | recovery 1 | blade 1.85 cm | blade at key 3.18 cm"
+}

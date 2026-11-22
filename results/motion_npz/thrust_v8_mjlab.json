@@ -1,0 +1,7 @@
+{
+  "source_csv": "/mnt/c/Users/Nathan/Documents/Coding Projects/Humanoid-Combat-Fencing/motions/thrust_v8.csv",
+  "source_csv_sha256": "5ae1f5ade3700111c194d965ecfa3c2ebbc448015a19ce0eeb96d41ada238cdc",
+  "input_fps": 30.0,
+  "output_fps": 50,
+  "npz_sha256": "a9047e84bd5f554e63f8359b0809e728da9d6cfe281d09e0ec524eca27240b73"
+}

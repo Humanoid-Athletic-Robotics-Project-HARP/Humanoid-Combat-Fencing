@@ -1,0 +1,16 @@
+{
+  "run_name": "parry_seconde_v4_pipe",
+  "task": "Fencing-Tracking-Flat-G1-Saber",
+  "motion_npz": "/home/nathan/hcf-data/npz/parry_seconde_v4_mjlab.npz",
+  "motion_npz_sha256": "6163b4d55ccb4f7c97e46cca776c3131d73f6c22e5678a64642231e72ec5dace",
+  "motion_csv": "/mnt/c/Users/Nathan/Documents/Coding Projects/Humanoid-Combat-Fencing/motions/parry_seconde_v4.csv",
+  "motion_csv_sha256": "8ffad60030c79615ec8547c8f7a4f80868eecc6e9cebc673f3ad4a357fb0f0d9",
+  "repo_commit": "95238d9",
+  "repo_dirty": true,
+  "iterations": 3000,
+  "num_envs": 4096,
+  "started_at": "2026-11-13T09:04:12+00:00",
+  "resume_from": null,
+  "extra": {},
+  "schema_version": 1
+}

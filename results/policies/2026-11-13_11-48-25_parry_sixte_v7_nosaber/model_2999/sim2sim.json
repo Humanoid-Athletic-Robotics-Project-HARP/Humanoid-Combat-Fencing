@@ -1,0 +1,203 @@
+{
+  "kind": "sim2sim",
+  "export_dir": "/home/nathan/hcf-data/eval/2026-11-13_11-48-25_parry_sixte_v7_nosaber/model_2999",
+  "onnx": "/home/nathan/hcf-data/eval/2026-11-13_11-48-25_parry_sixte_v7_nosaber/model_2999/policy.onnx",
+  "scene_xml": "/home/nathan/hcf-data/eval/2026-11-13_11-48-25_parry_sixte_v7_nosaber/model_2999/scene/scene.xml",
+  "run_dir": "/home/nathan/hcf-data/runs/rsl_rl/g1_tracking/2026-11-13_11-48-25_parry_sixte_v7_nosaber",
+  "checkpoint": "/home/nathan/hcf-data/runs/rsl_rl/g1_tracking/2026-11-13_11-48-25_parry_sixte_v7_nosaber/model_2999.pt",
+  "iteration": 2999,
+  "task": "Mjlab-Tracking-Flat-Unitree-G1",
+  "simulator": "mujoco (CPU, python bindings)",
+  "reference_source": "onnx",
+  "pd_mode": "actuator",
+  "metadata_full_precision": true,
+  "gains_vs_metadata": {
+    "kp_max_abs_diff": 4.6195748577559925e-05,
+    "kd_max_abs_diff": 4.3134151539447885e-06
+  },
+  "physics": {
+    "timestep": 0.005,
+    "decimation": 4,
+    "step_dt": 0.02,
+    "integrator": 3
+  },
+  "motion_frames": 200,
+  "motion_steps": 200,
+  "hold_steps": 100,
+  "truncated": false,
+  "steps_run": 300,
+  "terminated_at_step": null,
+  "terminated_at_s": null,
+  "termination_terms": [],
+  "has_blade": false,
+  "video": "/home/nathan/hcf-data/eval/2026-11-13_11-48-25_parry_sixte_v7_nosaber/model_2999/sim2sim.mp4",
+  "nominal": {
+    "num_episodes": 1,
+    "success_rate": 1.0,
+    "window_success_rate": 1.0,
+    "recovery_rate": 1.0,
+    "joint_angle_error_rad": 0.06870366998669752,
+    "body_pos_error_m": 0.014544485176293724,
+    "body_pos_error_global_m": 0.029318432403371234,
+    "per_body_pos_error_m": {
+      "pelvis": 0.003673391278726671,
+      "left_hip_roll_link": 0.005824418698025401,
+      "left_knee_link": 0.020906440284788417,
+      "left_ankle_roll_link": 0.0314361674465537,
+      "right_hip_roll_link": 0.008470592782582782,
+      "right_knee_link": 0.01438772508644282,
+      "right_ankle_roll_link": 0.029558731506209912,
+      "torso_link": 0.0032765797535444724,
+      "left_shoulder_roll_link": 0.005631386487963594,
+      "left_elbow_link": 0.013176443881967816,
+      "left_wrist_yaw_link": 0.017879846710794185,
+      "right_shoulder_roll_link": 0.004608636194716853,
+      "right_elbow_link": 0.013084914529765441,
+      "right_wrist_yaw_link": 0.0317075178260301
+    },
+    "anchor_pos_error_m": 0.03202173669139281,
+    "anchor_ori_error_rad": 0.017053860325377274,
+    "foot_slip_m_s": 0.002723896966731625,
+    "foot_slip_samples": 400,
+    "blade_tip_error_m": null,
+    "blade_tip_error_global_m": null,
+    "blade_tip_error_max_m": null,
+    "blade_key_frames": [
+      45
+    ],
+    "blade_tip_error_key_m": null,
+    "blade_tip_error_key_global_m": null,
+    "ground_z_m": 0.03502360321581364,
+    "scored_steps": 200,
+    "final_pelvis_height_error_m": 0.0021862568431888496,
+    "final_pelvis_speed_m_s": 5.945513458595268e-05
+  },
+  "gap_vs_mjlab": {
+    "metrics_json": "/home/nathan/hcf-data/eval/2026-11-13_11-48-25_parry_sixte_v7_nosaber/model_2999/metrics.json",
+    "mjlab_seconds": null,
+    "mjlab_num_envs": 1024,
+    "metrics": {
+      "success_rate": {
+        "mjlab": 1.0,
+        "mujoco": 1.0,
+        "diff": 0.0
+      },
+      "joint_angle_error_rad": {
+        "mjlab": 0.07283801274608402,
+        "mujoco": 0.06870366998669752,
+        "diff": -0.004134342759386497
+      },
+      "body_pos_error_m": {
+        "mjlab": 0.017365294492282864,
+        "mujoco": 0.014544485176293724,
+        "diff": -0.00282080931598914
+      },
+      "body_pos_error_global_m": {
+        "mjlab": 0.034956490655243394,
+        "mujoco": 0.029318432403371234,
+        "diff": -0.00563805825187216
+      },
+      "anchor_pos_error_m": {
+        "mjlab": 0.03001677584190407,
+        "mujoco": 0.03202173669139281,
+        "diff": 0.0020049608494887433
+      },
+      "anchor_ori_error_rad": {
+        "mjlab": 0.02393040163303032,
+        "mujoco": 0.017053860325377274,
+        "diff": -0.006876541307653045
+      },
+      "foot_slip_m_s": {
+        "mjlab": 0.0064099887500296574,
+        "mujoco": 0.002723896966731625,
+        "diff": -0.0036860917832980326
+      },
+      "recovery_rate": {
+        "mjlab": 1.0,
+        "mujoco": 1.0,
+        "diff": 0.0
+      }
+    }
+  },
+  "thresholds": [
+    {
+      "metric": "nominal.success_rate",
+      "op": ">=",
+      "threshold": 0.95,
+      "value": 1.0,
+      "status": "pass"
+    },
+    {
+      "metric": "nominal.joint_angle_error_rad",
+      "op": "<=",
+      "threshold": 0.1,
+      "value": 0.06870366998669752,
+      "status": "pass"
+    },
+    {
+      "metric": "nominal.body_pos_error_m",
+      "op": "<=",
+      "threshold": 0.05,
+      "value": 0.014544485176293724,
+      "status": "pass"
+    },
+    {
+      "metric": "nominal.anchor_pos_error_m",
+      "op": "<=",
+      "threshold": 0.25,
+      "value": 0.03202173669139281,
+      "status": "pass"
+    },
+    {
+      "metric": "nominal.anchor_ori_error_rad",
+      "op": "<=",
+      "threshold": 0.2,
+      "value": 0.017053860325377274,
+      "status": "pass"
+    },
+    {
+      "metric": "nominal.foot_slip_m_s",
+      "op": "<=",
+      "threshold": 0.1,
+      "value": 0.002723896966731625,
+      "status": "pass"
+    },
+    {
+      "metric": "nominal.recovery_rate",
+      "op": ">=",
+      "threshold": 0.9,
+      "value": 1.0,
+      "status": "pass"
+    },
+    {
+      "metric": "nominal.blade_tip_error_m",
+      "op": "<=",
+      "threshold": 0.1,
+      "value": null,
+      "status": "skipped"
+    },
+    {
+      "metric": "nominal.blade_tip_error_key_m",
+      "op": "<=",
+      "threshold": 0.05,
+      "value": null,
+      "status": "skipped"
+    }
+  ],
+  "verdict": "PASS",
+  "key_frames": {
+    "sidecar": "/mnt/c/Users/Nathan/Documents/Coding Projects/Humanoid-Combat-Fencing/motions/parry_sixte_v7.json",
+    "steps": [
+      45
+    ],
+    "keys": [
+      {
+        "frame": 27,
+        "index": 1,
+        "kind": "parry",
+        "target": "parry_sixte",
+        "time_s": 0.9
+      }
+    ]
+  }
+}

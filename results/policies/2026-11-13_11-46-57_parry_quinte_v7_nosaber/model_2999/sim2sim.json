@@ -1,0 +1,203 @@
+{
+  "kind": "sim2sim",
+  "export_dir": "/home/nathan/hcf-data/eval/2026-11-13_11-46-57_parry_quinte_v7_nosaber/model_2999",
+  "onnx": "/home/nathan/hcf-data/eval/2026-11-13_11-46-57_parry_quinte_v7_nosaber/model_2999/policy.onnx",
+  "scene_xml": "/home/nathan/hcf-data/eval/2026-11-13_11-46-57_parry_quinte_v7_nosaber/model_2999/scene/scene.xml",
+  "run_dir": "/home/nathan/hcf-data/runs/rsl_rl/g1_tracking/2026-11-13_11-46-57_parry_quinte_v7_nosaber",
+  "checkpoint": "/home/nathan/hcf-data/runs/rsl_rl/g1_tracking/2026-11-13_11-46-57_parry_quinte_v7_nosaber/model_2999.pt",
+  "iteration": 2999,
+  "task": "Mjlab-Tracking-Flat-Unitree-G1",
+  "simulator": "mujoco (CPU, python bindings)",
+  "reference_source": "onnx",
+  "pd_mode": "actuator",
+  "metadata_full_precision": true,
+  "gains_vs_metadata": {
+    "kp_max_abs_diff": 4.6195748577559925e-05,
+    "kd_max_abs_diff": 4.3134151539447885e-06
+  },
+  "physics": {
+    "timestep": 0.005,
+    "decimation": 4,
+    "step_dt": 0.02,
+    "integrator": 3
+  },
+  "motion_frames": 200,
+  "motion_steps": 200,
+  "hold_steps": 100,
+  "truncated": false,
+  "steps_run": 300,
+  "terminated_at_step": null,
+  "terminated_at_s": null,
+  "termination_terms": [],
+  "has_blade": false,
+  "video": "/home/nathan/hcf-data/eval/2026-11-13_11-46-57_parry_quinte_v7_nosaber/model_2999/sim2sim.mp4",
+  "nominal": {
+    "num_episodes": 1,
+    "success_rate": 1.0,
+    "window_success_rate": 1.0,
+    "recovery_rate": 1.0,
+    "joint_angle_error_rad": 0.07902069797841182,
+    "body_pos_error_m": 0.011570569429855728,
+    "body_pos_error_global_m": 0.016346183491670673,
+    "per_body_pos_error_m": {
+      "pelvis": 0.0038215326958207316,
+      "left_hip_roll_link": 0.009880777824690733,
+      "left_knee_link": 0.015417607020764357,
+      "left_ankle_roll_link": 0.01850668459906308,
+      "right_hip_roll_link": 0.011351886348516051,
+      "right_knee_link": 0.005888168225233876,
+      "right_ankle_roll_link": 0.011665794962744738,
+      "torso_link": 0.0028929912671400216,
+      "left_shoulder_roll_link": 0.007270090687679804,
+      "left_elbow_link": 0.013810914957201771,
+      "left_wrist_yaw_link": 0.01845952947173356,
+      "right_shoulder_roll_link": 0.005536417855919584,
+      "right_elbow_link": 0.014121345725700387,
+      "right_wrist_yaw_link": 0.02336423037577144
+    },
+    "anchor_pos_error_m": 0.0161298641440493,
+    "anchor_ori_error_rad": 0.02893790748273975,
+    "foot_slip_m_s": 0.002526731961064857,
+    "foot_slip_samples": 400,
+    "blade_tip_error_m": null,
+    "blade_tip_error_global_m": null,
+    "blade_tip_error_max_m": null,
+    "blade_key_frames": [
+      45
+    ],
+    "blade_tip_error_key_m": null,
+    "blade_tip_error_key_global_m": null,
+    "ground_z_m": 0.03502360321581364,
+    "scored_steps": 200,
+    "final_pelvis_height_error_m": -0.003513334118576461,
+    "final_pelvis_speed_m_s": 0.00031623959310201515
+  },
+  "gap_vs_mjlab": {
+    "metrics_json": "/home/nathan/hcf-data/eval/2026-11-13_11-46-57_parry_quinte_v7_nosaber/model_2999/metrics.json",
+    "mjlab_seconds": null,
+    "mjlab_num_envs": 1024,
+    "metrics": {
+      "success_rate": {
+        "mjlab": 1.0,
+        "mujoco": 1.0,
+        "diff": 0.0
+      },
+      "joint_angle_error_rad": {
+        "mjlab": 0.08164221175125558,
+        "mujoco": 0.07902069797841182,
+        "diff": -0.002621513772843753
+      },
+      "body_pos_error_m": {
+        "mjlab": 0.016201223443309078,
+        "mujoco": 0.011570569429855728,
+        "diff": -0.004630654013453349
+      },
+      "body_pos_error_global_m": {
+        "mjlab": 0.03100778469889278,
+        "mujoco": 0.016346183491670673,
+        "diff": -0.014661601207222107
+      },
+      "anchor_pos_error_m": {
+        "mjlab": 0.02547643039170309,
+        "mujoco": 0.0161298641440493,
+        "diff": -0.00934656624765379
+      },
+      "anchor_ori_error_rad": {
+        "mjlab": 0.03286588669373679,
+        "mujoco": 0.02893790748273975,
+        "diff": -0.003927979210997037
+      },
+      "foot_slip_m_s": {
+        "mjlab": 0.006042724694866498,
+        "mujoco": 0.002526731961064857,
+        "diff": -0.003515992733801641
+      },
+      "recovery_rate": {
+        "mjlab": 1.0,
+        "mujoco": 1.0,
+        "diff": 0.0
+      }
+    }
+  },
+  "thresholds": [
+    {
+      "metric": "nominal.success_rate",
+      "op": ">=",
+      "threshold": 0.95,
+      "value": 1.0,
+      "status": "pass"
+    },
+    {
+      "metric": "nominal.joint_angle_error_rad",
+      "op": "<=",
+      "threshold": 0.1,
+      "value": 0.07902069797841182,
+      "status": "pass"
+    },
+    {
+      "metric": "nominal.body_pos_error_m",
+      "op": "<=",
+      "threshold": 0.05,
+      "value": 0.011570569429855728,
+      "status": "pass"
+    },
+    {
+      "metric": "nominal.anchor_pos_error_m",
+      "op": "<=",
+      "threshold": 0.25,
+      "value": 0.0161298641440493,
+      "status": "pass"
+    },
+    {
+      "metric": "nominal.anchor_ori_error_rad",
+      "op": "<=",
+      "threshold": 0.2,
+      "value": 0.02893790748273975,
+      "status": "pass"
+    },
+    {
+      "metric": "nominal.foot_slip_m_s",
+      "op": "<=",
+      "threshold": 0.1,
+      "value": 0.002526731961064857,
+      "status": "pass"
+    },
+    {
+      "metric": "nominal.recovery_rate",
+      "op": ">=",
+      "threshold": 0.9,
+      "value": 1.0,
+      "status": "pass"
+    },
+    {
+      "metric": "nominal.blade_tip_error_m",
+      "op": "<=",
+      "threshold": 0.1,
+      "value": null,
+      "status": "skipped"
+    },
+    {
+      "metric": "nominal.blade_tip_error_key_m",
+      "op": "<=",
+      "threshold": 0.05,
+      "value": null,
+      "status": "skipped"
+    }
+  ],
+  "verdict": "PASS",
+  "key_frames": {
+    "sidecar": "/mnt/c/Users/Nathan/Documents/Coding Projects/Humanoid-Combat-Fencing/motions/parry_quinte_v7.json",
+    "steps": [
+      45
+    ],
+    "keys": [
+      {
+        "frame": 27,
+        "index": 1,
+        "kind": "parry",
+        "target": "parry_quinte",
+        "time_s": 0.9
+      }
+    ]
+  }
+}

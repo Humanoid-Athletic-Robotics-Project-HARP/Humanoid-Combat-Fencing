@@ -1,0 +1,7 @@
+{
+  "source_csv": "/mnt/c/Users/Nathan/Documents/Coding Projects/Humanoid-Combat-Fencing/motions/lunge_v6.csv",
+  "source_csv_sha256": "22724b146fbdd569f2f961d6bb655fee6675c0374eed23d4f9c8d3ff740e94d2",
+  "input_fps": 30.0,
+  "output_fps": 50,
+  "npz_sha256": "2509fbbc1e8667c21625387750e3e485d05113e2c0e6d8cf001422bc5235d8f1"
+}

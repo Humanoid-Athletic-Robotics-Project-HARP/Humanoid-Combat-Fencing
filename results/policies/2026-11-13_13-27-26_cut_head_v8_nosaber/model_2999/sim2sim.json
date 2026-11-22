@@ -1,0 +1,203 @@
+{
+  "kind": "sim2sim",
+  "export_dir": "/home/nathan/hcf-data/eval/2026-11-13_13-27-26_cut_head_v8_nosaber/model_2999",
+  "onnx": "/home/nathan/hcf-data/eval/2026-11-13_13-27-26_cut_head_v8_nosaber/model_2999/policy.onnx",
+  "scene_xml": "/home/nathan/hcf-data/eval/2026-11-13_13-27-26_cut_head_v8_nosaber/model_2999/scene/scene.xml",
+  "run_dir": "/home/nathan/hcf-data/runs/rsl_rl/g1_tracking/2026-11-13_13-27-26_cut_head_v8_nosaber",
+  "checkpoint": "/home/nathan/hcf-data/runs/rsl_rl/g1_tracking/2026-11-13_13-27-26_cut_head_v8_nosaber/model_2999.pt",
+  "iteration": 2999,
+  "task": "Mjlab-Tracking-Flat-Unitree-G1",
+  "simulator": "mujoco (CPU, python bindings)",
+  "reference_source": "onnx",
+  "pd_mode": "actuator",
+  "metadata_full_precision": true,
+  "gains_vs_metadata": {
+    "kp_max_abs_diff": 4.6195748577559925e-05,
+    "kd_max_abs_diff": 4.3134151539447885e-06
+  },
+  "physics": {
+    "timestep": 0.005,
+    "decimation": 4,
+    "step_dt": 0.02,
+    "integrator": 3
+  },
+  "motion_frames": 185,
+  "motion_steps": 185,
+  "hold_steps": 100,
+  "truncated": false,
+  "steps_run": 285,
+  "terminated_at_step": null,
+  "terminated_at_s": null,
+  "termination_terms": [],
+  "has_blade": false,
+  "video": "/home/nathan/hcf-data/eval/2026-11-13_13-27-26_cut_head_v8_nosaber/model_2999/sim2sim.mp4",
+  "nominal": {
+    "num_episodes": 1,
+    "success_rate": 1.0,
+    "window_success_rate": 1.0,
+    "recovery_rate": 1.0,
+    "joint_angle_error_rad": 0.07814722005155987,
+    "body_pos_error_m": 0.01278032010195583,
+    "body_pos_error_global_m": 0.02212870495601552,
+    "per_body_pos_error_m": {
+      "pelvis": 0.0044425755551061935,
+      "left_hip_roll_link": 0.015394004267211651,
+      "left_knee_link": 0.012075503454012945,
+      "left_ankle_roll_link": 0.02627158510019222,
+      "right_hip_roll_link": 0.006519851261118557,
+      "right_knee_link": 0.011201089364935298,
+      "right_ankle_roll_link": 0.019708248772158533,
+      "torso_link": 0.002660044668477174,
+      "left_shoulder_roll_link": 0.005866582026077438,
+      "left_elbow_link": 0.011001418458591955,
+      "left_wrist_yaw_link": 0.017311668705006913,
+      "right_shoulder_roll_link": 0.006098405974146653,
+      "right_elbow_link": 0.01057835949300609,
+      "right_wrist_yaw_link": 0.02979514432734003
+    },
+    "anchor_pos_error_m": 0.02278386805614151,
+    "anchor_ori_error_rad": 0.021754582967494218,
+    "foot_slip_m_s": 0.004153312274745183,
+    "foot_slip_samples": 370,
+    "blade_tip_error_m": null,
+    "blade_tip_error_global_m": null,
+    "blade_tip_error_max_m": null,
+    "blade_key_frames": [
+      45
+    ],
+    "blade_tip_error_key_m": null,
+    "blade_tip_error_key_global_m": null,
+    "ground_z_m": 0.03501632772386074,
+    "scored_steps": 185,
+    "final_pelvis_height_error_m": -0.0002644254061973106,
+    "final_pelvis_speed_m_s": 0.0005957124289375289
+  },
+  "gap_vs_mjlab": {
+    "metrics_json": "/home/nathan/hcf-data/eval/2026-11-13_13-27-26_cut_head_v8_nosaber/model_2999/metrics.json",
+    "mjlab_seconds": null,
+    "mjlab_num_envs": 1024,
+    "metrics": {
+      "success_rate": {
+        "mjlab": 1.0,
+        "mujoco": 1.0,
+        "diff": 0.0
+      },
+      "joint_angle_error_rad": {
+        "mjlab": 0.08079904547330255,
+        "mujoco": 0.07814722005155987,
+        "diff": -0.002651825421742679
+      },
+      "body_pos_error_m": {
+        "mjlab": 0.016508009671548515,
+        "mujoco": 0.01278032010195583,
+        "diff": -0.003727689569592685
+      },
+      "body_pos_error_global_m": {
+        "mjlab": 0.03254153961216942,
+        "mujoco": 0.02212870495601552,
+        "diff": -0.010412834656153901
+      },
+      "anchor_pos_error_m": {
+        "mjlab": 0.027267352382229736,
+        "mujoco": 0.02278386805614151,
+        "diff": -0.004483484326088225
+      },
+      "anchor_ori_error_rad": {
+        "mjlab": 0.02938026608499796,
+        "mujoco": 0.021754582967494218,
+        "diff": -0.0076256831175037405
+      },
+      "foot_slip_m_s": {
+        "mjlab": 0.008348555928876825,
+        "mujoco": 0.004153312274745183,
+        "diff": -0.004195243654131642
+      },
+      "recovery_rate": {
+        "mjlab": 1.0,
+        "mujoco": 1.0,
+        "diff": 0.0
+      }
+    }
+  },
+  "thresholds": [
+    {
+      "metric": "nominal.success_rate",
+      "op": ">=",
+      "threshold": 0.95,
+      "value": 1.0,
+      "status": "pass"
+    },
+    {
+      "metric": "nominal.joint_angle_error_rad",
+      "op": "<=",
+      "threshold": 0.1,
+      "value": 0.07814722005155987,
+      "status": "pass"
+    },
+    {
+      "metric": "nominal.body_pos_error_m",
+      "op": "<=",
+      "threshold": 0.05,
+      "value": 0.01278032010195583,
+      "status": "pass"
+    },
+    {
+      "metric": "nominal.anchor_pos_error_m",
+      "op": "<=",
+      "threshold": 0.25,
+      "value": 0.02278386805614151,
+      "status": "pass"
+    },
+    {
+      "metric": "nominal.anchor_ori_error_rad",
+      "op": "<=",
+      "threshold": 0.2,
+      "value": 0.021754582967494218,
+      "status": "pass"
+    },
+    {
+      "metric": "nominal.foot_slip_m_s",
+      "op": "<=",
+      "threshold": 0.1,
+      "value": 0.004153312274745183,
+      "status": "pass"
+    },
+    {
+      "metric": "nominal.recovery_rate",
+      "op": ">=",
+      "threshold": 0.9,
+      "value": 1.0,
+      "status": "pass"
+    },
+    {
+      "metric": "nominal.blade_tip_error_m",
+      "op": "<=",
+      "threshold": 0.1,
+      "value": null,
+      "status": "skipped"
+    },
+    {
+      "metric": "nominal.blade_tip_error_key_m",
+      "op": "<=",
+      "threshold": 0.05,
+      "value": null,
+      "status": "skipped"
+    }
+  ],
+  "verdict": "PASS",
+  "key_frames": {
+    "sidecar": "/mnt/c/Users/Nathan/Documents/Coding Projects/Humanoid-Combat-Fencing/motions/cut_head_v8.json",
+    "steps": [
+      45
+    ],
+    "keys": [
+      {
+        "frame": 27,
+        "index": 1,
+        "kind": "cut",
+        "target": "cut_head",
+        "time_s": 0.9
+      }
+    ]
+  }
+}

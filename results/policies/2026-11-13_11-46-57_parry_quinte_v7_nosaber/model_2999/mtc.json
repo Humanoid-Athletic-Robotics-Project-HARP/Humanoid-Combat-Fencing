@@ -1,0 +1,237 @@
+{
+  "kind": "mtc_sim2sim",
+  "export_dir": "/home/nathan/hcf-data/eval/2026-11-13_11-46-57_parry_quinte_v7_nosaber/model_2999",
+  "plant": "g1",
+  "simulator": "motion_tracking_controller C++ + mujoco_sim_ros2 (ROS 2 Jazzy, rootless rootfs)",
+  "recording": "/home/nathan/hcf-data/mtc/runs/2026-11-13_11-46-57_parry_quinte_v7_nosaber_model_2999/bag.npz",
+  "recorder_status": 0,
+  "recording_dir": "/home/nathan/hcf-data/mtc/runs/2026-11-13_11-46-57_parry_quinte_v7_nosaber_model_2999",
+  "start_hold": true,
+  "hold_release_sim_s": 3.42,
+  "plant_urdf": "unitree_description robot.xacro",
+  "attempt": 1,
+  "start_from_standby": false,
+  "standby_switch_after_s": null,
+  "chain_entry_dir": null,
+  "chain_switch_after_s": null,
+  "reference_source": "onnx (placed like MotionCommandTerm::reset at step 0)",
+  "metadata_full_precision": false,
+  "physics": {
+    "step_dt": 0.02,
+    "simulator": "MTC mujoco_sim_ros2 (/home/nathan/hcf-data/mtc/noble/opt/ros/jazzy/share/unitree_description/mjcf/g1.xml)"
+  },
+  "motion_frames": 200,
+  "motion_steps": 200,
+  "hold_steps": 100,
+  "steps_run": 300,
+  "terminated_at_step": null,
+  "terminated_at_s": null,
+  "termination_terms": [],
+  "has_blade": false,
+  "truncated": false,
+  "settle_seconds": 0.0,
+  "start": {
+    "pelvis_height_at_activation_m": 0.7444195621570594,
+    "pelvis_tilt_at_activation_rad": 0.04436742764045197,
+    "anchor_moved_during_settle_m": 0.0
+  },
+  "recording_complete": true,
+  "nominal": {
+    "num_episodes": 1,
+    "success_rate": 1.0,
+    "window_success_rate": 1.0,
+    "recovery_rate": 1.0,
+    "joint_angle_error_rad": 0.0776897380571133,
+    "body_pos_error_m": 0.01158411646786987,
+    "body_pos_error_global_m": 0.016295082568586573,
+    "per_body_pos_error_m": {
+      "pelvis": 0.0035685019438635706,
+      "left_hip_roll_link": 0.009213686350186006,
+      "left_knee_link": 0.015593009464675003,
+      "left_ankle_roll_link": 0.021162563861421107,
+      "right_hip_roll_link": 0.010808861311907992,
+      "right_knee_link": 0.00581349407291338,
+      "right_ankle_roll_link": 0.01230396742435042,
+      "torso_link": 0.0025864150958126698,
+      "left_shoulder_roll_link": 0.006940550881597749,
+      "left_elbow_link": 0.013554837817922352,
+      "left_wrist_yaw_link": 0.018328750938660335,
+      "right_shoulder_roll_link": 0.005210684188439066,
+      "right_elbow_link": 0.013474353204736255,
+      "right_wrist_yaw_link": 0.023617953993692216
+    },
+    "anchor_pos_error_m": 0.016817869684549153,
+    "anchor_ori_error_rad": 0.03141954436428982,
+    "foot_slip_m_s": 0.0018018112289369405,
+    "foot_slip_samples": 400,
+    "blade_tip_error_m": null,
+    "blade_tip_error_global_m": null,
+    "blade_tip_error_max_m": null,
+    "blade_key_frames": [
+      45
+    ],
+    "blade_tip_error_key_m": null,
+    "blade_tip_error_key_global_m": null,
+    "ground_z_m": 0.03502360321581364,
+    "scored_steps": 200,
+    "final_pelvis_height_error_m": -0.0034661200212796617,
+    "final_pelvis_speed_m_s": 0.0003706387781384061
+  },
+  "timing": {
+    "activation_sim_s": 3.419999999,
+    "first_policy_tick_after_activation_s": 0.0019999999999997797,
+    "controller_reference_lag_steps": 1,
+    "joint_states_dt_median_s": 0.0019999999999997797,
+    "joint_states_gaps_over_3ms": 0,
+    "joint_states_max_gap_s": 0.0020000010000007507,
+    "mid360_max_gap_s": 0.0020000010000007507,
+    "max_state_time_mismatch_s": 1.7763568394002505e-15,
+    "max_state_time_mismatch_limit_s": 0.01,
+    "real_time_factor": 1.000018154768962,
+    "controller_periodicity_hz": {
+      "average": 49.99999999373434,
+      "min": 49.99999750000013,
+      "max": 50.0
+    }
+  },
+  "estimator": {
+    "at_first_tick": {
+      "lin_vel_m_s": 0.12361272168633075,
+      "height_error_m": 0.04955388498740021
+    },
+    "pelvis_pos_error_m": {
+      "mean": 0.00469292866889756,
+      "max": 0.049554147121687875
+    },
+    "pelvis_pos_error_xy_m": {
+      "mean": 0.0038998361316826043,
+      "max": 0.0051055430362169345
+    },
+    "pelvis_ori_error_rad": {
+      "mean": 1.7951992960637287e-09
+    },
+    "pelvis_lin_vel_error_m_s": {
+      "mean": 0.011546865263843149,
+      "max": 0.5803100023933465
+    }
+  },
+  "key_frames": {
+    "sidecar": "/mnt/c/Users/Nathan/Documents/Coding Projects/Humanoid-Combat-Fencing/motions/parry_quinte_v7.json",
+    "steps": [
+      45
+    ],
+    "keys": [
+      {
+        "frame": 27,
+        "index": 1,
+        "kind": "parry",
+        "target": "parry_quinte",
+        "time_s": 0.9
+      }
+    ]
+  },
+  "thresholds": [
+    {
+      "metric": "nominal.success_rate",
+      "op": ">=",
+      "threshold": 0.95,
+      "value": 1.0,
+      "status": "pass"
+    },
+    {
+      "metric": "nominal.joint_angle_error_rad",
+      "op": "<=",
+      "threshold": 0.1,
+      "value": 0.0776897380571133,
+      "status": "pass"
+    },
+    {
+      "metric": "nominal.body_pos_error_m",
+      "op": "<=",
+      "threshold": 0.05,
+      "value": 0.01158411646786987,
+      "status": "pass"
+    },
+    {
+      "metric": "nominal.anchor_pos_error_m",
+      "op": "<=",
+      "threshold": 0.25,
+      "value": 0.016817869684549153,
+      "status": "pass"
+    },
+    {
+      "metric": "nominal.anchor_ori_error_rad",
+      "op": "<=",
+      "threshold": 0.2,
+      "value": 0.03141954436428982,
+      "status": "pass"
+    },
+    {
+      "metric": "nominal.foot_slip_m_s",
+      "op": "<=",
+      "threshold": 0.1,
+      "value": 0.0018018112289369405,
+      "status": "pass"
+    },
+    {
+      "metric": "nominal.recovery_rate",
+      "op": ">=",
+      "threshold": 0.9,
+      "value": 1.0,
+      "status": "pass"
+    },
+    {
+      "metric": "nominal.blade_tip_error_m",
+      "op": "<=",
+      "threshold": 0.1,
+      "value": null,
+      "status": "skipped"
+    },
+    {
+      "metric": "nominal.blade_tip_error_key_m",
+      "op": "<=",
+      "threshold": 0.05,
+      "value": null,
+      "status": "skipped"
+    }
+  ],
+  "invalid_reasons": [],
+  "verdict": "PASS",
+  "gap_vs_sim2sim": {
+    "metrics": {
+      "success_rate": {
+        "mtc": 1.0,
+        "sim2sim": 1.0,
+        "diff": 0.0
+      },
+      "joint_angle_error_rad": {
+        "mtc": 0.0776897380571133,
+        "sim2sim": 0.07902069797841182,
+        "diff": -0.0013309599212985301
+      },
+      "body_pos_error_m": {
+        "mtc": 0.01158411646786987,
+        "sim2sim": 0.011570569429855728,
+        "diff": 1.3547038014141352e-05
+      },
+      "anchor_pos_error_m": {
+        "mtc": 0.016817869684549153,
+        "sim2sim": 0.0161298641440493,
+        "diff": 0.0006880055404998517
+      },
+      "anchor_ori_error_rad": {
+        "mtc": 0.03141954436428982,
+        "sim2sim": 0.02893790748273975,
+        "diff": 0.0024816368815500714
+      },
+      "foot_slip_m_s": {
+        "mtc": 0.0018018112289369405,
+        "sim2sim": 0.002526731961064857,
+        "diff": -0.0007249207321279164
+      }
+    },
+    "sim2sim_motion_steps": 200,
+    "sim2sim_truncated": false,
+    "sim2sim_verdict": "PASS"
+  }
+}

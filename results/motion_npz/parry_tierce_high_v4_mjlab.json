@@ -1,0 +1,7 @@
+{
+  "source_csv": "/mnt/c/Users/Nathan/Documents/Coding Projects/Humanoid-Combat-Fencing/motions/parry_tierce_high_v4.csv",
+  "source_csv_sha256": "6e09979de7dcb18a3411589f5bf584e8c001a30ea651ea12fab2b2f15e0599b8",
+  "input_fps": 30.0,
+  "output_fps": 50,
+  "npz_sha256": "58edd2d7282162010046e65c47fc92ceedf9660935d646bd6f24fb38c94861c9"
+}

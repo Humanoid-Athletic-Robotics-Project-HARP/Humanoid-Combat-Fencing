@@ -1,0 +1,16 @@
+{
+  "run_name": "retreat_v3_nosaber",
+  "task": "Mjlab-Tracking-Flat-Unitree-G1",
+  "motion_npz": "/home/nathan/hcf-data/npz/retreat_v3_mjlab.npz",
+  "motion_npz_sha256": "41df79bf2c9e8df369cbc108020da06a2f7cb48c71f2b21776344597aa5e3bc1",
+  "motion_csv": "/mnt/c/Users/Nathan/Documents/Coding Projects/Humanoid-Combat-Fencing/motions/retreat_v3.csv",
+  "motion_csv_sha256": "a895a5dc6fff82709e1b91404c76390a36ae5bff7c1ef3b57b357b8b8e41650e",
+  "repo_commit": "95238d9",
+  "repo_dirty": true,
+  "iterations": 3000,
+  "num_envs": 4096,
+  "started_at": "2026-11-13T10:21:26+00:00",
+  "resume_from": null,
+  "extra": {},
+  "schema_version": 1
+}

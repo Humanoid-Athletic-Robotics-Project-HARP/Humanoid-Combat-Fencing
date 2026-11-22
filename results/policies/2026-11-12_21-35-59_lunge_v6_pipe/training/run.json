@@ -1,0 +1,16 @@
+{
+  "run_name": "lunge_v6_pipe",
+  "task": "Mjlab-Tracking-Flat-Unitree-G1",
+  "motion_npz": "/home/nathan/hcf-data/npz/lunge_v6_mjlab.npz",
+  "motion_npz_sha256": "2509fbbc1e8667c21625387750e3e485d05113e2c0e6d8cf001422bc5235d8f1",
+  "motion_csv": "/mnt/c/Users/Nathan/Documents/Coding Projects/Humanoid-Combat-Fencing/motions/lunge_v6.csv",
+  "motion_csv_sha256": "22724b146fbdd569f2f961d6bb655fee6675c0374eed23d4f9c8d3ff740e94d2",
+  "repo_commit": "95238d9",
+  "repo_dirty": true,
+  "iterations": 3000,
+  "num_envs": 4096,
+  "started_at": "2026-11-13T05:36:08+00:00",
+  "resume_from": null,
+  "extra": {},
+  "schema_version": 1
+}

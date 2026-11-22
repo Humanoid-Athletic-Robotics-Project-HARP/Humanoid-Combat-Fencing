@@ -1,0 +1,7 @@
+{
+  "source_csv": "/mnt/c/Users/Nathan/Documents/Coding Projects/Humanoid-Combat-Fencing/motions/parry_sixte_v7.csv",
+  "source_csv_sha256": "e8d4209cdc9272a82c7f12aabb9f916676b612d43b778810f72068006a19f2ed",
+  "input_fps": 30.0,
+  "output_fps": 50,
+  "npz_sha256": "b146cdef154ffbd7a4ef601f716e4baa4dc807390c9e1e6ddd58871b666d65a2"
+}

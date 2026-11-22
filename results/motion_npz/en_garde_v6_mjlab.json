@@ -1,0 +1,7 @@
+{
+  "source_csv": "/mnt/c/Users/Nathan/Documents/Coding Projects/Humanoid-Combat-Fencing/motions/en_garde_v6.csv",
+  "source_csv_sha256": "9d75c393e1e56c39f140bfd3b4f376f6183f34a05c4dcfe3f6e8c44a3104ce92",
+  "input_fps": 30.0,
+  "output_fps": 50,
+  "npz_sha256": "d4ae3c885ebe2d82935a7538e0a72a3347eb73923ba7c6b8f91cd60581d30006"
+}

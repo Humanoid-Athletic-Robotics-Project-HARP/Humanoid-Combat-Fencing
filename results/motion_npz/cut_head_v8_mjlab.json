@@ -1,0 +1,7 @@
+{
+  "source_csv": "/mnt/c/Users/Nathan/Documents/Coding Projects/Humanoid-Combat-Fencing/motions/cut_head_v8.csv",
+  "source_csv_sha256": "e0b12a835c97a84963e8808339e46d9daf57309fcf1c83f6df3959f2d6d0020a",
+  "input_fps": 30.0,
+  "output_fps": 50,
+  "npz_sha256": "1b5488640db4fa248ff09943e97c41f87be8e36a39adac049055dc960394f668"
+}

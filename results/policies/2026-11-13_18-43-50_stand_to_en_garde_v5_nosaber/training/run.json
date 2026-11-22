@@ -1,0 +1,16 @@
+{
+  "run_name": "stand_to_en_garde_v5_nosaber",
+  "task": "Mjlab-Tracking-Flat-Unitree-G1",
+  "motion_npz": "/home/nathan/hcf-data/npz/stand_to_en_garde_v5_mjlab.npz",
+  "motion_npz_sha256": "c7e047a4f648e5963ffc6d869aefdc4493714e71561746618bba36af0dee9fd4",
+  "motion_csv": "/mnt/c/Users/Nathan/Documents/Coding Projects/Humanoid-Combat-Fencing/motions/stand_to_en_garde_v5.csv",
+  "motion_csv_sha256": "988097bbfc84bfbc2ab6e95227d88d7000707428229c0ef850c6a5cb255d9f51",
+  "repo_commit": "95238d9",
+  "repo_dirty": true,
+  "iterations": 3000,
+  "num_envs": 4096,
+  "started_at": "2026-11-14T02:43:58+00:00",
+  "resume_from": null,
+  "extra": {},
+  "schema_version": 1
+}

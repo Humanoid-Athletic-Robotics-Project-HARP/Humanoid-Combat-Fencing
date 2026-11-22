@@ -10,12 +10,12 @@
     "metrics": {
       "contacts": {
         "fraction": {
-          "left": 0.9174311926605505,
+          "left": 0.908256880733945,
           "right": 0.8990825688073395
         },
         "no_contact_frames": 0,
         "pattern": {
-          "left": "##########.....#############################################",
+          "left": "##########......############################################",
           "right": "################......######################################"
         },
         "phases": {
@@ -26,9 +26,9 @@
       "duration_s": 3.6,
       "foot_slip": {
         "contact_phases": 4,
-        "max_deviation_m": 0.01367366398900837,
-        "mean_slide_speed_mps": 0.011845894338761766,
-        "total_slide_m": 0.07818290263582765
+        "max_deviation_m": 0.013743211076338765,
+        "mean_slide_speed_mps": 0.014004750496971502,
+        "total_slide_m": 0.0919645282634462
       },
       "fps": 30.0,
       "frames": 109,
@@ -38,27 +38,27 @@
         "violations": 0
       },
       "joint_speed": {
-        "fastest_joint": "right_knee_joint",
-        "max_fraction_of_motor_limit": 0.23931300000000003,
-        "max_rad_s": 4.78626
+        "fastest_joint": "left_knee_joint",
+        "max_fraction_of_motor_limit": 0.25084800000000007,
+        "max_rad_s": 5.016960000000001
       },
       "penetration": {
         "frames_below_5mm": 0,
-        "max_depth_m": 0.00140394674144813
+        "max_depth_m": 0.001625031036991088
       },
-      "planted_float_p95_m": 0.01775458811777377,
+      "planted_float_p95_m": 0.017748250613904587,
       "plausibility": {
-        "pelvis_height_min_m": 0.735909,
-        "pelvis_high_sustained_m": 0.788475,
-        "pelvis_low_sustained_m": 0.744185,
+        "pelvis_height_min_m": 0.71074,
+        "pelvis_high_sustained_m": 0.770435,
+        "pelvis_low_sustained_m": 0.723264,
         "retarget_ik_error_median": null,
         "retarget_joint_limit_frac": null,
         "torso_tilt_max_deg": 26.046771859834358,
         "torso_tilt_sustained_deg": 25.725950530117014
       },
       "root": {
-        "height_max_m": 0.789781,
-        "height_min_m": 0.735909,
+        "height_max_m": 0.774017,
+        "height_min_m": 0.71074,
         "max_ground_speed_mps": 0.9131063141825273,
         "start_xy": [
           0.0,
@@ -99,7 +99,9 @@
   "steps": [
     {
       "config": {
-        "end_hold_s": 2.0
+        "end_hold_s": 2.0,
+        "flat_feet": true,
+        "flat_holds_s": 0.05
       },
       "frames": [
         7,
@@ -269,8 +271,20 @@
             "worst_ik_error_m": 0.0
           },
           {
+            "ik_solves": 148,
+            "max_root_drop_m": 0.03704229410385977,
+            "max_tilt_after_deg": 6.1531326738170895,
+            "max_tilt_before_deg": 23.327642309120233,
+            "planted_frames": [
+              24,
+              23
+            ],
+            "step": "flat_feet",
+            "worst_ik_error_m": 0.0002527975556721607
+          },
+          {
             "frames_over": 0,
-            "max_speed_before": 4.786259185025856,
+            "max_speed_before": 5.0169557214186655,
             "step": "joint_speed"
           },
           {
@@ -281,7 +295,7 @@
           },
           {
             "frames_lifted": 34,
-            "max_depth_m": 0.0073217972998722135,
+            "max_depth_m": 0.007269813927847825,
             "step": "floor_penetration"
           },
           {
@@ -292,13 +306,13 @@
           },
           {
             "ik_solves": 21,
-            "max_lowered_m": 0.025286919334793788,
+            "max_lowered_m": 0.025239729599459422,
             "planted_phases": [
               1,
               0
             ],
             "step": "plant_still_feet_final",
-            "worst_ik_error_m": 0.00012554677797319453
+            "worst_ik_error_m": 0.00019193241450465563
           },
           {
             "heading_source": "line",

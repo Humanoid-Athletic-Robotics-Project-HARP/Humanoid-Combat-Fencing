@@ -1,0 +1,7 @@
+{
+  "source_csv": "/mnt/c/Users/Nathan/Documents/Coding Projects/Humanoid-Combat-Fencing/motions/cut_chest_v7.csv",
+  "source_csv_sha256": "3bf9ab417df1b150ce286516450342555b8a15304be066d0aca88660085b4186",
+  "input_fps": 30.0,
+  "output_fps": 50,
+  "npz_sha256": "2617b5e59e707d185ad2e25bab5376b917848fb04c317b781b01bc1092297a06"
+}

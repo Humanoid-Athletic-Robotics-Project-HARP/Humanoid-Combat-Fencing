@@ -1,0 +1,7 @@
+{
+  "source_csv": "/mnt/c/Users/Nathan/Documents/Coding Projects/Humanoid-Combat-Fencing/motions/parry_quinte_v7.csv",
+  "source_csv_sha256": "54d750defdc879e11167966dcf083996d55ac49fdc8ba995eaee2fe5a550a059",
+  "input_fps": 30.0,
+  "output_fps": 50,
+  "npz_sha256": "538cb24881b9b08c1fe4af2d97f85574dec4b83d302d3df9f9f090f2c69ed796"
+}
