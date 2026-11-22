@@ -84,7 +84,7 @@ flowchart LR
 | 6 | Hits | Fast arm and wrist motion ending at a precise blade position |
 | 7 | Advance-lunge with hit | Everything above in one motion |
 
-Motions 1–4 are trained **without the saber** first. The saber is added once the grip and the sim model are settled.
+Since 2026-11-13 every tracking policy, bladework included, is trained **without the saber** in hand (plain G1, run tag `nosaber`), on the GVHMR motions with level soles ([pipeline.md](docs/pipeline.md)). Balancing with the saber is planned as a separate PPO policy afterwards. The earlier saber-task policies stay in the results as saber-task results.
 
 ### Goal 1 phases
 
@@ -94,8 +94,8 @@ Motions 1–4 are trained **without the saber** first. The saber is added once t
 | 1.1 | Environments: Mac, the WSL2 GPU PC (mjlab) and motion_tracking_controller ([mtc.md](docs/mtc.md)) done; Isaac Lab (does not run on WSL2) and SMPL-X still open | 🟡 In progress |
 | 1.2 | Train one known motion end to end to prove the pipeline: LAFAN1 `dance1_subject2` trained to the upstream 30,000 iterations; passes every gate in mjlab, CPU MuJoCo, CPU PhysX and the C++ controller (joint 0.093 vs 0.10); no Isaac Lab run | 🟡 In progress |
 | 1.3 | Saber and hardware decisions (grip, wrist range, sim model): [ADR 0002](docs/adr/0002-saber-grip-and-mount.md), [saber.md](docs/saber.md) | 🟡 Mostly done |
-| 1.4 | Fencing motion dataset: video → G1 motion ([pipeline.md](docs/pipeline.md)); all footwork (en garde, advance, retreat, lunge, advance-lunge) from video; bladework keyframed; SMPL-X/GVHMR still open | 🟡 Mostly done |
-| 1.5 | Train and evaluate all seven motions in simulation: 16 policies pass in mjlab, CPU MuJoCo, the motion_tracking_controller sim and CPU PhysX ([results](results/SUMMARY.md)); no Isaac Sim cross-check (it does not run on WSL2) | ✅ Done in MuJoCo and PhysX |
+| 1.4 | Fencing motion dataset: video → G1 motion ([pipeline.md](docs/pipeline.md)); all footwork (en garde, advance, retreat, lunge, advance-lunge) from video, GVHMR body pose with SMPL-X, planted soles levelled; bladework keyframed | 🟡 Mostly done |
+| 1.5 | Train and evaluate all seven motions in simulation: on the MediaPipe-era motions 16 policies pass in mjlab, CPU MuJoCo, the motion_tracking_controller sim and CPU PhysX ([results](results/SUMMARY.md)); the no-saber retraining of all 17 GVHMR motions is running (2026-11-13); no Isaac Sim cross-check (it does not run on WSL2) | 🟡 Retraining without the saber |
 | 1.6 | Human-supervised hardware tests | ⚪ Planned |
 
 **This week:** [week plan, 9–15 Nov 2026](docs/plans/2026-11-09-week.md). Goal: the first fencing motion (en garde) working in simulation.

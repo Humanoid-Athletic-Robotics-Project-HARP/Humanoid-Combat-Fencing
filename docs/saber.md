@@ -1,5 +1,7 @@
 # Saber model, mount and reach
 
+> **2026-11-13:** the tracking policies are now trained without a saber (plain G1, [pipeline.md, "No saber"](pipeline.md)); balancing with the saber is planned as a separate PPO policy. The saber model, the tasks and the results below stay as the record of the saber-task runs and as the basis for that stage.
+
 How the training saber is modelled and bolted to the G1, and how well the right arm can put the blade where saber parries and cuts need it. The decision and its reasons are in [ADR 0002](adr/0002-saber-grip-and-mount.md). This page holds the details and the numbers behind it.
 
 Sources: `src/fencing/saber/` (`spec.py`, `reach.py`, `blade.py`, `mjlab_task.py`, `smoke.py`, `cli.py`), the generated `src/fencing/saber/assets/g1_29dof_saber.xml`, and the run outputs in `~/hcf-data/eval/saber/` (`reach.json`, `smoke.json`, `renders/`). Every number below is copied from those files.

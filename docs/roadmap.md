@@ -143,6 +143,12 @@ For each motion:
 
 **Done when:** all seven motions pass the evaluation gate below in both simulators. *Status 2026-11-11: all seven motions (16 policies) pass in mjlab, in CPU MuJoCo and in `motion_tracking_controller`'s C++ controller and MuJoCo sim. "Both simulators" was written as Isaac Sim and MuJoCo; Isaac Sim has not been run, so that half is still open.*
 
+**Direction (2026-11-13): no saber in the tracking policies.** Every BeyondMimic tracking policy is retrained on the plain G1 (`Mjlab-Tracking-Flat-Unitree-G1`, run tag `nosaber`) from the GVHMR level-sole motions ([pipeline.md, "No saber" and "Level soles"](pipeline.md)). Balancing with the saber in hand becomes a later, separate PPO stage, not started. The saber-task results above stand as saber-task results.
+
+- [x] Train all 17 Goal 1 motions without a saber: mjlab, CPU MuJoCo, MTC, PhysX. *Done 2026-11-14: all 17 current policies (`2026-11-13_*_nosaber` from 03:21, plus `2026-11-14_01-40-20_parry_tierce_high_v8_nosaber`) pass all four. parry_tierce_high_v7 failed the joint gate everywhere on a wrist flip in the motion; v8 re-solves that key ([pipeline.md](pipeline.md)). Numbers in `log.md` and [`results/SUMMARY.md`](../results/SUMMARY.md)*
+- [x] Start from standby without a saber. *2026-11-14: `stand_to_en_garde_v5_nosaber` from standby, and standby → it → each of the ten bladework policies, all PASS in the C++ controller (`scripts/mtc/chain_nosaber.sh`, [mtc.md](mtc.md#no-saber-set-2026-11-13)). It shuffles its feet instead of stepping (trained on the plain task, no foot reward); see the limits there*
+- [ ] PPO policy that balances with the saber in hand. *Not started*
+
 ### Phase 1.6: Human-supervised hardware tests
 
 Test plan, policy files, space per motion and the decisions to make first: [hardware_tests.md](hardware_tests.md).

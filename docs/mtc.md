@@ -1507,3 +1507,69 @@ choice costs:
   and an empty value raises. The joystick mapping is read from joy.yaml, not tested. R1 + X is not interlocked
   against being pressed from standby. Everything in "Start from standby / Limits" applies (real
   standby binary, ramp, motors, estimator).
+
+## No-saber set (2026-11-13)
+
+Every Goal 1 tracking policy was retrained on the plain G1 (`Mjlab-Tracking-Flat-Unitree-G1`, run
+tag `nosaber`, [roadmap.md](roadmap.md)). The MTC plant is the plain G1 (`plant: g1`) for all of
+them. Everything below ran one MTC job at a time with no training or other MTC run going, at a
+real-time factor of 0.98-1.00, all on attempt 1 with no INVALID.
+
+### Held start (the pipeline's `--mtc` stage)
+
+All 17 current policies pass: the 16 from queue `2026-11-13_03-20-46` and
+`parry_tierce_high_v8` (queue `2026-11-14_01-39-45`). Joint 0.039-0.092 rad, body 1.1-4.1 cm,
+recovery 1.00 everywhere. lunge_v9 has the highest body error (4.1 cm; mjlab 3.1) and
+advance_lunge_cut_v9 the highest joint error (0.092). `parry_tierce_high_v7` failed on joint
+(0.111 rad), as in mjlab and PhysX; v8 passes at 0.080. Per-run scores are in each
+`model_2999/mtc.json` and in [`results/SUMMARY.md`](../results/SUMMARY.md).
+
+### Entry from standby
+
+```bash
+scripts/mtc/chain_nosaber.sh                       # entry stand_to_en_garde_v5, the ten bladework motions
+scripts/mtc/chain_nosaber.sh <entry motion> <motion> ...
+```
+
+The script takes the newest `<motion>_nosaber` eval for the entry and for each target. It runs
+the entry alone from standby (`mtc_standby.json` in the entry's eval dir), then standby → entry →
+target for each (`mtc_entry.json`, also kept as `mtc_entry_<entry>_nosaber.json`).
+
+The entry is `stand_to_en_garde_v5_nosaber`, trained on the plain tracking task: no saber, and
+none of the saber entry tasks' foot or joint rewards.
+
+| Run | Verdict | Joint (rad) | Body (cm) | Held body (cm) |
+|---|---|---|---|---|
+| standby → stand_to_en_garde_v5 | PASS | 0.062 | 1.77 | 1.7 |
+| → extension_v8 | PASS | 0.078 | 1.75 | 1.32 |
+| → parry_prime_v7 | PASS | 0.067 | 1.77 | 1.30 |
+| → parry_seconde_v7 | PASS | 0.063 | 1.61 | 1.14 |
+| → parry_tierce_high_v8 | PASS | 0.083 | 1.84 | 1.71 |
+| → parry_quinte_v7 | PASS | 0.081 | 1.80 | 1.16 |
+| → parry_sixte_v7 | PASS | 0.073 | 1.83 | 1.43 |
+| → cut_head_v8 | PASS | 0.082 | 1.74 | 1.27 |
+| → cut_flank_v8 | PASS | 0.078 | 1.79 | 1.33 |
+| → cut_chest_v7 | PASS | 0.084 | 1.76 | 1.32 |
+| → thrust_v8 | PASS | 0.092 | 1.94 | 1.29 |
+
+All runs recover (1.00), the stillness check before R1 + X reports `still: true`, and every
+motion is scored from its first step (settle 0). Chained body error is 0.13-0.64 cm above the
+held run. The saber v1_feetjoint05 chains were at 3.98-4.72 cm, so these sit about 2-3 cm
+further under the 5 cm gate.
+
+### Limits
+
+- **The entry shuffles instead of stepping.** `scripts/entry_foot_placement.py` on the standby
+  recording: the feet lift 0.2 and 0.1 cm against the reference's 6.1 and 6.0 cm, and end 6.6
+  (left) and 8.9 cm (right) off. The end stance is (0.017, −0.296) m against the reference's
+  (0.077, −0.342): the front foot 6 cm short and the feet 4.6 cm closer sideways. The chained
+  recording shows the same numbers. This is the failure the saber v1 entry had before
+  `Fencing-Tracking-Flat-G1-Saber-Entry` paid for the feet. Here the chains pass anyway, with
+  more margin than the saber chains had. The likely reasons are the lighter plant and the
+  v5 entry's own end pose, but neither was tested. No plain-G1 version of the entry tasks (feet,
+  feet + joint) exists yet. One would be the saber entry task's reward terms on
+  `Mjlab-Tracking-Flat-Unitree-G1`.
+- One run per configuration. Margins are about 0.008 rad under the joint gate at the thinnest
+  (thrust, 0.092) and 3 cm under the body gate.
+- PhysX and CPU MuJoCo score the entry policy from its own reference start, not from standby
+  (as for the saber entry).
