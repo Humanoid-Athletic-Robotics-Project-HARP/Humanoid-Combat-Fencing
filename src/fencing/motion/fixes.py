@@ -4,18 +4,21 @@ of what it changed, so the pipeline can log every step in the provenance row.
 
 from __future__ import annotations
 
+import warnings
+
 import copy
 
 import mujoco
 import numpy as np
 from scipy.interpolate import PchipInterpolator
+from scipy.ndimage import maximum_filter1d
 from scipy.spatial.transform import Rotation, Slerp
 
 from fencing.motion.contacts import clean_runs, contact_phases, foot_speeds
 from fencing.motion.filters import covering_smooth_max, interpolate_gaps, lowpass, smoothstep
 from fencing.motion.ik import LegIK
 from fencing.motion.io import JOINT_NAMES, Motion
-from fencing.motion.kinematics import FKResult, G1Model, forward_kinematics, load_g1
+from fencing.motion.kinematics import FOOT_BODIES, FOOT_SIDES, FKResult, G1Model, forward_kinematics, load_g1
 from fencing.motion.normalize import fencing_line, yaw_of
 
 # Unitree G1 actuator velocity limits (rad/s), from mjlab's g1_constants.py ElectricActuator
@@ -428,6 +431,139 @@ def plant_still_feet(
     out = motion.copy()
     out.joint_pos = qpos[:, g1.qpos_index]
     info["max_lowered_m"] = float(-corrections[..., 2].min())
+    return out, info
+
+
+def _turn_and_place_foot(
+    solver: LegIK, qpos: np.ndarray, foot_index: int, ankle: np.ndarray, current: np.ndarray,
+    turn: np.ndarray, lift: float, step_deg: float,
+) -> tuple[np.ndarray, float, int]:
+    """Turn a foot by `turn` (rotvec) about its ankle and lower its sole by `lift`, in step_deg steps.
+
+    Returns (qpos, final IK error in m, solves). A straight knee is a singular pose: the damped
+    least-squares IK cannot find the bend when the root has come down over a straight leg (the
+    front leg of advance_lunge's guard, 0.008 rad: 18 cm error, knee pushed to its -0.087 limit).
+    A near-straight knee that misses by more than 1 mm, or that the solve straightens further
+    (toward its -0.087 hyperextension limit: advance_lunge's front knee, 0.01 -> -0.09, a 9.4 rad/s
+    snap after), is solved again from a 0.3 rad bend. The closer result is kept; when both are
+    within 1 mm, the more bent one (its neighbouring frames came out bent; the hyperextended
+    one is the singular pose's artefact). Starting from a bend reaches the straight solution too
+    when that is the only one.
+    """
+    knee = solver.g1.qpos_index[solver.g1.leg_columns[FOOT_SIDES[foot_index]][3]]
+    rotation = Rotation.from_matrix(current)
+    foot = solver.g1.feet[foot_index]
+    steps = max(1, int(np.ceil(np.degrees(np.linalg.norm(turn)) / step_deg)))
+
+    def walk(start: np.ndarray) -> tuple[np.ndarray, float]:
+        q, err = start, np.inf
+        for k in range(1, steps + 1):
+            target = (Rotation.from_rotvec(turn * k / steps) * rotation).as_matrix()
+            sole = ankle + target @ foot.sole_center
+            sole[2] -= lift * k / steps
+            q, err = solver.solve(q, foot_index, sole, target, iterations=40)
+        return q, err
+
+    best, best_err = walk(qpos)
+    solves = steps
+    if qpos[knee] < 0.2 and (best_err > 1e-3 or best[knee] < qpos[knee] - 0.02):
+        bent = qpos.copy()
+        bent[knee] = 0.3
+        retry, retry_err = walk(bent)
+        solves += steps
+        both_reach = max(best_err, retry_err) <= 1e-3
+        if (both_reach and retry[knee] > best[knee]) or (
+            not both_reach and retry_err < best_err
+        ):
+            best, best_err = retry, retry_err
+    return best, best_err, solves
+
+
+def flatten_planted_feet(
+    motion: Motion,
+    contacts: np.ndarray,
+    blend_s: float = 0.15,
+    step_deg: float = 5.0,
+    g1: G1Model | None = None,
+    drop_smoothing_s: float = 0.2,
+) -> tuple[Motion, dict]:
+    """Level every planted foot's sole (heading kept); lower the root by what that lifts.
+
+    GVHMR gets foot orientation wrong while the foot is down: lunge_v6's back foot stood rolled
+    up to 42 deg on its edge through the held lunge and its front heel 22 deg up in the end hold.
+    The other fixes pin a foot's position only, so the lowest sole point touched the floor and the
+    ankle (and pelvis) stayed lifted; the robot stands on a flat sole and settled 4.8 cm below the
+    reference pelvis. Each planted foot is turned level about its ankle, which would lift its sole
+    by the ankle's excess height; the root comes down instead, and every planted sole is put back
+    at its old lowest-point height, so the planted legs bend and a swing foot stays where it was.
+    Keeping the root lengthens the legs (knees straightened to 0 rad); lowering it by the smaller
+    of two lifts leaves the other sole in the air for a later step to pull down by straightening
+    that knee (retreat_v3, 0.005 rad). The root drop follows the larger lift in each frame through
+    a max-filter and a moving average of `drop_smoothing_s`: never less than either lift, without
+    fast pelvis moves where a foot lands or lifts off.
+
+    Run on a grounded motion (floor at z = 0), after the contact fixes, which pull feet down by
+    leg IK and would straighten a knee again. A foot whose level pose is past an ankle limit turns
+    only as far as the limit (pass 1 measures how far, so its lift is not overestimated).
+    Leg IK and root height only; the turn fades over `blend_s` at each contact phase's edges and
+    is walked in `step_deg` increments (the IK's orientation error is small-angle).
+    """
+    g1 = g1 or load_g1()
+    fk = forward_kinematics(motion, g1)
+    n = motion.n_frames
+    anchors = [[np.zeros(1) for _ in contact_phases(contacts[:, f])] for f in range(2)]
+    _, weights = _slide_corrections(np.zeros((n, 2, 1)), contacts, anchors, max(1, int(round(blend_s * motion.fps))))
+    tilt_before = np.degrees(np.arccos(np.clip(fk.foot_rot[:, :, 2, 2], -1.0, 1.0)))
+    solver = LegIK(g1)
+    # Pass 1, root and ankles fixed: how far each foot can turn toward level.
+    reached = g1.qpos_from_motion(motion)
+    for t, f in zip(*np.nonzero(weights > 0)):
+        current = Rotation.from_matrix(fk.foot_rot[t, f])
+        turn = (Rotation.from_euler("z", fk.foot_yaw[t, f]) * current.inv()).as_rotvec() * weights[t, f]
+        steps = max(1, int(np.ceil(np.degrees(np.linalg.norm(turn)) / step_deg)))
+        ankle = fk.body(FOOT_BODIES[f])[t]
+        for k in range(1, steps + 1):
+            target = (Rotation.from_rotvec(turn * k / steps) * current).as_matrix()
+            reached[t], _ = solver.solve(reached[t], int(f), ankle + target @ g1.feet[f].sole_center, target, iterations=40)
+    reached_motion = motion.copy()
+    reached_motion.joint_pos = reached[:, g1.qpos_index]
+    reached_rot = forward_kinematics(reached_motion, g1).foot_rot
+    turns = np.zeros((n, 2, 3))
+    lift = np.zeros((n, 2))
+    for t, f in zip(*np.nonzero(weights > 0)):
+        turns[t, f] = (Rotation.from_matrix(reached_rot[t, f]) * Rotation.from_matrix(fk.foot_rot[t, f]).inv()).as_rotvec()
+        foot = g1.feet[f]
+        lowest = fk.body(FOOT_BODIES[f])[t, 2] + (foot.capsule_endpoints @ reached_rot[t, f].T)[:, 2].min() - foot.radius
+        lift[t, f] = lowest - fk.foot_lowest_z[t, f]
+    needed = np.maximum(lift.max(axis=1), 0.0)
+    half = max(1, int(round(drop_smoothing_s * motion.fps / 2)))
+    envelope = maximum_filter1d(needed, size=2 * half + 1, mode="nearest")
+    kernel = np.ones(2 * half + 1) / (2 * half + 1)
+    drop = np.convolve(np.pad(envelope, half, mode="edge"), kernel, mode="valid")
+    # Pass 2: root down; every planted sole to its old lowest-point height, swing feet kept.
+    qpos = g1.qpos_from_motion(motion)
+    qpos[:, 2] -= drop
+    info = {"max_tilt_before_deg": float(tilt_before[contacts].max(initial=0.0)), "max_root_drop_m": float(drop.max()),
+            "ik_solves": 0, "worst_ik_error_m": 0.0}
+    # Every foot in a frame whose root came down (a swing foot stays where it was, turn and lift 0),
+    # and planted feet whose levelling lifts nothing.
+    todo = (weights > 0) | (drop[:, None] > 1e-6)
+    for t, f in zip(*np.nonzero(todo)):
+        qpos[t], err, solves = _turn_and_place_foot(
+            solver, qpos[t], int(f), fk.body(FOOT_BODIES[f])[t], fk.foot_rot[t, f], turns[t, f], lift[t, f], step_deg)
+        info["ik_solves"] += solves
+        info["worst_ik_error_m"] = max(info["worst_ik_error_m"], err)
+    out = motion.copy()
+    out.root_pos = qpos[:, :3].copy()
+    out.joint_pos = qpos[:, g1.qpos_index]
+    after = forward_kinematics(out, g1)
+    tilt_after = np.degrees(np.arccos(np.clip(after.foot_rot[:, :, 2, 2], -1.0, 1.0)))
+    info["max_tilt_after_deg"] = float(tilt_after[contacts].max(initial=0.0))
+    info["planted_frames"] = [int(contacts[:, f].sum()) for f in range(2)]
+    if info["max_tilt_after_deg"] > 5.0:
+        warnings.warn(f"flatten_planted_feet: a planted (or held) sole is still {info['max_tilt_after_deg']:.1f} deg "
+                      f"off level (an ankle limit or an IK solve that stopped short); worst IK error over all "
+                      f"solves {info['worst_ik_error_m'] * 1000:.1f} mm", stacklevel=2)
     return out, info
 
 

@@ -48,6 +48,11 @@ class CleanConfig:
     slide_blend_s: float = 0.15
     contact_rounds: int = 3  # detect contacts -> drift/ground/slide, repeated (3: straightening moves planted feet)
     plant_hover_m: float | None = 0.02  # a still foot higher than this is put on the floor; None = off
+    flat_feet: bool = False  # level planted soles after grounding (GVHMR foot tilt); off keeps older outputs
+    # Also level both feet over the clip's first and last flat_holds_s seconds, which the start and
+    # end holds freeze, whether or not contact detection marks them planted. Only for clips that
+    # start and end with both feet down. None = off.
+    flat_holds_s: float | None = None
     velocity_fraction: float | None = 0.5  # of the motor no-load limit
     max_joint_speed: float | None = None  # extra global cap, rad/s
     hold_s: float = 0.5
@@ -152,9 +157,11 @@ def clean_motion(
         log("smooth", info)
     motion, info = fixes.clamp_joint_limits(motion, config.joint_limit_margin_rad, g1)
     log("joint_limits", info)
-
     for round_index in range(config.contact_rounds):
         motion = _contact_fixes(motion, config, g1, log, round_index)
+    # After the contact rounds, on the grounded motion: the rounds pull a foot down by leg IK and
+    # straightened knees that levelling had bent (retreat_v4, advance_lunge_v7).
+    motion = _flatten_feet(motion, config, g1, log)
     if config.velocity_fraction or config.max_joint_speed:
         motion, info = fixes.clamp_joint_velocity(motion, config.velocity_fraction or 1.0, config.max_joint_speed)
         log("joint_speed", {k: v for k, v in info.items() if k != "limits_rad_s"})
@@ -176,6 +183,21 @@ def clean_motion(
     motion.meta.update({"hand": "R" if mirrored else hand, "cleaned": True})
     report = quality_report(motion, config.thresholds, g1=g1)
     return CleanResult(motion, steps, report, raw_report, hand, hand_source, mirrored, segment)
+
+
+def _flatten_feet(motion: Motion, config: CleanConfig, g1, log) -> Motion:
+    """fixes.flatten_planted_feet on detected contacts plus the flat_holds_s windows."""
+    if not (config.flat_feet or config.flat_holds_s):
+        return motion
+    contacts, _ = contacts_from_fk(forward_kinematics(motion, g1), motion.fps, config.contact, floor_known=True)
+    if not config.flat_feet:
+        contacts[:] = False
+    if config.flat_holds_s:
+        window = max(1, int(round(config.flat_holds_s * motion.fps)))
+        contacts[:window] = contacts[-window:] = True
+    motion, info = fixes.flatten_planted_feet(motion, contacts, config.slide_blend_s, g1=g1)
+    log("flat_feet", info)
+    return motion
 
 
 def _contact_fixes(motion: Motion, config: CleanConfig, g1, log, round_index: int) -> Motion:

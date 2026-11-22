@@ -1,3 +1,4 @@
+import warnings
 from functools import lru_cache
 from types import SimpleNamespace
 
@@ -8,6 +9,7 @@ from scipy.spatial.transform import Rotation
 from fencing import paths
 from fencing.motion import fixes
 from fencing.motion.contacts import contacts_from_fk
+from fencing.motion.ik import LegIK
 from fencing.motion.io import JOINT_NAMES, read_csv
 from fencing.motion.kinematics import forward_kinematics, load_g1
 from fencing.motion.normalize import fencing_line, rotate_about_z, yaw_of
@@ -136,6 +138,175 @@ def test_still_hovering_foot_is_put_on_the_floor():
     np.testing.assert_array_equal(fixed.root_pos, motion.root_pos)
     assert info["planted_phases"] == [0, 1]
 
+
+def foot_tilt_deg(fk):
+    """(T, 2) angle between each sole's normal and vertical."""
+    return np.degrees(np.arccos(np.clip(fk.foot_rot[:, :, 2, 2], -1.0, 1.0)))
+
+
+@lru_cache(maxsize=1)
+def tilted_feet():
+    """truth() with GVHMR-like foot tilt: back (left) foot rolled 0.25 rad, front foot pitched
+    0.35 rad toe-down (lunge_v6: back foot rolled up to 42 deg, front heel 22 deg up in the end hold),
+    the lowest sole point put back on the floor as the retarget's grounding does."""
+    motion = truth().copy()
+    motion.joint_pos[:, JOINT_NAMES.index("left_ankle_roll_joint")] += 0.25
+    motion.joint_pos[:, JOINT_NAMES.index("right_ankle_pitch_joint")] += 0.35
+    motion.root_pos[:, 2] -= forward_kinematics(motion).foot_lowest_z.min(axis=1)
+    return motion
+
+
+def test_flatten_planted_feet_levels_soles_by_lowering_the_root_never_by_lengthening_a_leg():
+    motion = tilted_feet()
+    fk = forward_kinematics(motion)
+    contacts, _ = contacts_from_fk(fk, motion.fps, floor_known=False)
+    fixed, info = fixes.flatten_planted_feet(motion, contacts)
+    after = forward_kinematics(fixed)
+    assert foot_tilt_deg(fk)[contacts].min() > 10
+    # Front (right) foot: level, on its old lowest-point height. Back (left) foot: truth() rolls it in
+    # the lunge and its ankle is at its pitch and roll limits, so it levels only part way and the IK
+    # compromises (worst_ik_error_m); it never ends up more tilted than it was.
+    right, left = contacts[:, 1], contacts[:, 0]
+    assert foot_tilt_deg(after)[right, 1].max() < 1.0, info
+    np.testing.assert_allclose(after.foot_lowest_z[right, 1], fk.foot_lowest_z[right, 1], atol=0.002)
+    assert (foot_tilt_deg(after)[left, 0] <= foot_tilt_deg(fk)[left, 0] + 0.5).all(), info
+    sink = fk.foot_lowest_z[left, 0] - after.foot_lowest_z[left, 0]
+    assert sink.max() <= info["worst_ik_error_m"] + 0.002 and sink.min() > -0.002, (sink.max(), info)
+    roll = fixed.joint_pos[:, JOINT_NAMES.index("left_ankle_roll_joint")]
+    assert roll.min() >= -0.2618 - 1e-3
+    assert info["max_tilt_before_deg"] > 14 and info["max_tilt_after_deg"] < info["max_tilt_before_deg"] - 10
+    np.testing.assert_allclose(np.degrees(after.foot_yaw[right, 1]), np.degrees(fk.foot_yaw[right, 1]), atol=1.0)
+    np.testing.assert_allclose(np.degrees(after.foot_yaw[left, 0]), np.degrees(fk.foot_yaw[left, 0]), atol=5.0)
+    # The root comes down by the larger lift; no planted leg is stretched to reach the floor
+    # (retreat_v3's front knee was straightened to 0.005 rad that way).
+    drop = motion.root_pos[:, 2] - fixed.root_pos[:, 2]
+    assert drop.min() >= 0.0 and np.isclose(drop.max(), info["max_root_drop_m"]) and drop.max() > 0.01
+    np.testing.assert_array_equal(fixed.root_pos[:, :2], motion.root_pos[:, :2])
+    for f, side in enumerate(("left", "right")):
+        hip, ankle = f"{side}_hip_pitch_link", f"{side}_ankle_roll_link"
+        before_len = np.linalg.norm(fk.body(hip) - fk.body(ankle), axis=-1)
+        after_len = np.linalg.norm(after.body(hip) - after.body(ankle), axis=-1)
+        assert (after_len[contacts[:, f]] <= before_len[contacts[:, f]] + 0.002).all(), side
+    # A swing foot (outside its contact phases' edge blends) stays where it was while the root drops.
+    blend = int(round(0.15 * motion.fps))
+    near_contact = np.convolve(contacts[:, 0].astype(float), np.ones(2 * blend + 1), mode="same") > 0
+    swing = ~near_contact & (drop > 0.005)
+    assert swing.any()
+    # (truth()'s back leg sits at its ankle-pitch limit, -0.873 rad, so the IK keeps it to a few mm.)
+    moved = np.linalg.norm(after.sole_center[swing, 0] - fk.sole_center[swing, 0], axis=-1)
+    assert moved.max() <= info["worst_ik_error_m"] + 0.001 and moved.max() < 0.012, moved.max()
+    legs = np.concatenate([load_g1().leg_columns["left"], load_g1().leg_columns["right"]])
+    others = np.setdiff1d(np.arange(motion.joint_pos.shape[1]), legs)
+    np.testing.assert_array_equal(fixed.joint_pos[:, others], motion.joint_pos[:, others])
+
+
+def test_flatten_planted_feet_lowers_the_root_smoothly_where_a_contact_phase_starts_and_ends():
+    """The drop follows the larger lift through a max-filter and moving average: never under it in a
+    planted frame, and no one-frame step at a phase edge (the first same_floor version stepped
+    retreat_v4's pelvis 1.2 cm in one frame, left knee +5.6 rad/s)."""
+    motion = tilted_feet()
+    fk = forward_kinematics(motion)
+    contacts = np.zeros((motion.n_frames, 2), dtype=bool)
+    contacts[-20:, 1] = True  # the front foot planted over the clip's last 20 frames only
+    fixed, info = fixes.flatten_planted_feet(motion, contacts, blend_s=0.0)
+    after = forward_kinematics(fixed)
+    drop = motion.root_pos[:, 2] - fixed.root_pos[:, 2]
+    assert drop.max() > 0.01, info
+    assert np.abs(np.diff(drop)).max() < 0.4 * drop.max(), np.abs(np.diff(drop)).max()
+    # Planted soles stay on their old lowest-point height: the root never comes down by less.
+    np.testing.assert_allclose(after.foot_lowest_z[-20:, 1], fk.foot_lowest_z[-20:, 1], atol=0.003)
+    assert foot_tilt_deg(after)[-20:, 1].max() < 1.0
+
+
+def test_flatten_planted_feet_warns_only_when_a_planted_sole_stays_off_level():
+    motion = tilted_feet()
+    front_only = np.zeros((motion.n_frames, 2), dtype=bool)
+    front_only[-20:, 1] = True  # the front ankle has the range to level its sole
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        fixes.flatten_planted_feet(motion, front_only)
+    # The back ankle sits at its pitch and roll limits in the lunge, so its sole levels only part way.
+    contacts, _ = contacts_from_fk(forward_kinematics(motion), motion.fps, floor_known=False)
+    with pytest.warns(UserWarning, match=r"still [0-9.]+ deg off level") as caught:
+        _, info = fixes.flatten_planted_feet(motion, contacts)
+    assert info["max_tilt_after_deg"] > 5.0
+    assert f"{info['worst_ik_error_m'] * 1000:.1f} mm" in str(caught[0].message)
+
+
+def test_turn_and_place_foot_bends_a_straight_knee_when_the_root_comes_down():
+    """A straight knee is a singular pose for the damped least-squares leg IK: with the root lowered
+    over it, a plain solve left advance_lunge's front foot 18 cm off and its knee at the -0.087 limit."""
+    g1 = load_g1()
+    motion = truth().copy()  # truth() is cached
+    motion.joint_pos[:, JOINT_NAMES.index("right_knee_joint")] = 0.0
+    fk = forward_kinematics(motion, g1)
+    t, foot = 0, 1
+    qpos = g1.qpos_from_motion(motion)[t]
+    qpos[2] -= 0.015
+    knee = g1.qpos_index[g1.leg_columns["right"][3]]
+    solver = LegIK(g1)
+    ankle, rotation = fk.body("right_ankle_roll_link")[t], fk.foot_rot[t, foot]
+    sole = ankle + rotation @ g1.feet[foot].sole_center
+    plain, plain_err = solver.solve(qpos, foot, sole, rotation, iterations=40)
+    assert plain_err > 0.01 and plain[knee] < -0.08  # the singular pose: the plain solve hyperextends
+    placed, err, _ = fixes._turn_and_place_foot(solver, qpos, foot, ankle, rotation, np.zeros(3), 0.0, 5.0)
+    assert err < 1e-3, err
+    assert placed[knee] > 0.1, placed[knee]
+    reached, _ = solver.foot_pose(placed, foot)
+    np.testing.assert_allclose(reached, sole, atol=1e-3)
+
+
+def test_flatten_planted_feet_leaves_a_flat_foot_alone():
+    motion = truth()  # front (right) sole level throughout; the synthetic back foot rolls in the lunge
+    fk = forward_kinematics(motion)
+    contacts, _ = contacts_from_fk(fk, motion.fps, floor_known=False)
+    assert foot_tilt_deg(fk)[:, 1].max() < 0.5
+    fixed, _ = fixes.flatten_planted_feet(motion, contacts)
+    right_leg = load_g1().leg_columns["right"]
+    np.testing.assert_allclose(fixed.joint_pos[:, right_leg], motion.joint_pos[:, right_leg], atol=1e-3)
+
+
+def test_clean_with_flat_holds_levels_only_the_start_and_end_hold_windows():
+    """flat_holds_s without flat_feet: the soles are levelled in the first and last flat_holds_s
+    of the clip, which the start and end holds then copy, and nowhere else."""
+    motion = tilted_feet()
+    config = CleanConfig(straighten=False, flat_holds_s=0.05)
+    plain = clean_motion(motion, CleanConfig(straighten=False)).motion
+    held = clean_motion(motion, config).motion
+    fk_plain, fk_held = forward_kinematics(plain), forward_kinematics(held)
+    hold = int(round(config.hold_s * motion.fps))  # the holds are appended after levelling
+    window = hold + int(round(0.05 * motion.fps))
+    for frames in (slice(0, window), slice(-window, None)):
+        assert foot_tilt_deg(fk_plain)[frames].max() > 10
+        assert foot_tilt_deg(fk_held)[frames, 1].max() < 1.0  # the front sole levels fully
+        # back ankle at its pitch and roll limits: never more tilted, and clearly less
+        assert foot_tilt_deg(fk_held)[frames, 0].max() < foot_tilt_deg(fk_plain)[frames, 0].max() - 5
+    # Away from the windows and their slide_blend_s ramp, the feet keep their old orientation.
+    ramp = int(round(2 * config.slide_blend_s * motion.fps))
+    middle = slice(window + ramp, -window - ramp)
+    np.testing.assert_allclose(foot_tilt_deg(fk_held)[middle], foot_tilt_deg(fk_plain)[middle], atol=0.5)
+
+
+def test_clean_with_flat_feet_stands_on_flat_soles():
+    """The robot stands on flat soles; a foot on its edge lifts the ankle and the reference pelvis
+    with it (lunge_v6: robot pelvis 4.8 cm under the reference's at the end of the eval hold).
+    Levelled, the root comes down and the legs stay bent: no knee is straightened to reach the floor."""
+    motion = tilted_feet()
+    plain = clean_motion(motion, CleanConfig(straighten=False)).motion
+    flat = clean_motion(motion, CleanConfig(straighten=False, flat_feet=True)).motion
+    fk_plain, fk_flat = forward_kinematics(plain), forward_kinematics(flat)
+    end = slice(-10, None)
+    assert foot_tilt_deg(fk_plain)[end].max() > 10
+    assert foot_tilt_deg(fk_flat)[end].max() < 2.0  # back ankle at its pitch and roll limits
+    assert np.abs(fk_flat.foot_lowest_z[end]).max() < 0.01
+    ankles = [JOINT_NAMES.index(f"{side}_ankle_roll_joint") for side in ("left", "right")]
+    assert flat.root_pos[-1, 2] < plain.root_pos[-1, 2] - 0.01  # the ankle came down, the root with it
+    for side in ("left", "right"):
+        knee = JOINT_NAMES.index(f"{side}_knee_joint")
+        # retreat_v3 (ankle-pivot levelling) pulled a lifted sole down by straightening the knee to 0.005 rad.
+        assert plain.joint_pos[end, knee].min() > 0.5 and flat.joint_pos[end, knee].min() > 0.5, side
+    for ankle in ankles:
+        assert np.abs(flat.joint_pos[:, ankle]).max() <= 0.2618 + 1e-3
 
 
 @pytest.mark.parametrize("target_deg", [-45.0, 30.0])

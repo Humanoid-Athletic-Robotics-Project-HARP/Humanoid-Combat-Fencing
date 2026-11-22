@@ -63,7 +63,7 @@ OPS: dict[str, tuple[frozenset, frozenset]] = {
 # Ops that make a motion from its source rather than change one: first step only, and they need
 # this kind of source.
 FIRST_STEP_OPS = {"clean": "clip", "blade": "motion", "entry": "motion"}
-MOTION_KEYS = frozenset({"source", "steps", "reproduces", "allow_warn", "tuned_on", "tied_to_mediapipe"})
+MOTION_KEYS = frozenset({"source", "steps", "reproduces", "allow_warn", "tuned_on", "tied_to_mediapipe", "thresholds"})
 
 
 class RecipeError(ValueError):
@@ -98,6 +98,9 @@ class MotionRecipe:
     allow_warn: bool = False
     tuned_on: str | None = None
     tied_to_mediapipe: list[str] = field(default_factory=list)
+    # QualityThresholds overrides for this motion's check (the publish gate), e.g. a level-soled
+    # lunge's lower pelvis. Every other check stays at its default and every warning still counts.
+    thresholds: dict = field(default_factory=dict)
 
 
 @dataclass
@@ -214,8 +217,16 @@ def load_recipe(path: Path | str = DEFAULT_RECIPE) -> Recipe:
             need = FIRST_STEP_OPS.get(step.op)
             if need and (i != 0 or kind != need):
                 raise RecipeError(f"{where}.steps[{i}]: {step.op!r} must be the first step of a motion with a {need}: source")
+        thresholds = raw.get("thresholds") or {}
+        if not isinstance(thresholds, dict):
+            raise RecipeError(f"{where}: thresholds must be a table of name = number, got {thresholds!r}")
+        thresholds = dict(thresholds)
+        try:
+            quality_thresholds(thresholds)
+        except RecipeError as exc:
+            raise RecipeError(f"{where}: {exc}") from None
         motions[name] = MotionRecipe(name, kind, source, steps, raw.get("reproduces"), bool(raw.get("allow_warn", False)),
-                                     raw.get("tuned_on"), list(raw.get("tied_to_mediapipe") or []))
+                                     raw.get("tuned_on"), list(raw.get("tied_to_mediapipe") or []), thresholds)
     if not motions:
         raise RecipeError(f"{path}: no [motions.<name>] tables")
     recipe = Recipe(path, motions)
@@ -233,6 +244,32 @@ def load_recipe(path: Path | str = DEFAULT_RECIPE) -> Recipe:
         recipe.dependencies(m.name)  # every pose_from resolves
     recipe.order()  # no cycles
     return recipe
+
+
+def quality_thresholds(values: dict):
+    """QualityThresholds with recipe overrides; unknown names, non-numbers and warn lines past their fail line refused."""
+    from fencing.motion.quality import QualityThresholds
+
+    known = {f.name for f in fields(QualityThresholds)}
+    unknown = sorted(set(values) - known)
+    if unknown:
+        raise RecipeError(f"unknown thresholds {unknown}; known: {sorted(known)}")
+    for key, value in values.items():
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
+            raise RecipeError(f"threshold {key} must be a number, got {value!r}")
+    thresholds = QualityThresholds(**{k: float(v) for k, v in values.items()})
+    # A warn line on the far side of its fail line can never fire: the override would switch the warning off.
+    for warn in sorted(known):
+        if "_warn" not in warn:
+            continue
+        fail = warn.replace("_warn", "_fail")
+        if fail not in known or (warn not in values and fail not in values):
+            continue
+        warn_value, fail_value = getattr(thresholds, warn), getattr(thresholds, fail)
+        lower_is_worse = warn.startswith("pelvis_low")
+        if (warn_value < fail_value) if lower_is_worse else (warn_value > fail_value):
+            raise RecipeError(f"threshold {warn} = {warn_value:g} is past {fail} = {fail_value:g}, so it would never warn")
+    return thresholds
 
 
 def clean_config(values: dict):
@@ -397,7 +434,8 @@ class Rebuild:
         self.outputs[name] = outcome.csv
         from fencing.motion.quality import quality_report
 
-        outcome.quality = quality_report(motion)  # what `fencing motion check` reports
+        # What `fencing motion check` reports, with the recipe's per-motion threshold overrides.
+        outcome.quality = quality_report(motion, quality_thresholds(m.thresholds))
         if self.do_compare:
             outcome.compare = self._comparisons(m, outcome)
         if m.tuned_on and outcome.pose_method and outcome.pose_method != m.tuned_on:

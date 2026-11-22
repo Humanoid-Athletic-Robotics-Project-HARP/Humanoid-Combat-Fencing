@@ -106,7 +106,8 @@ def test_goal1_clean_configs_match_the_published_sidecars(goal1):
             assert effective[key] == recorded[key], (m.name, key)
         # Keys the sidecar lacks were added to the cleaner later; the recipe must switch them off.
         for key in set(effective) - set(recorded):
-            assert key in ("plant_hover_m", "end_hold_s") and effective[key] is None, (m.name, key)
+            assert (key in ("plant_hover_m", "end_hold_s", "flat_holds_s") and effective[key] is None) or (
+                key == "flat_feet" and effective[key] is False), (m.name, key)
         assert record["segment"]["start"] == step.params["frames"][0], m.name
         assert record["segment"]["end"] == step.params["frames"][1], m.name
         assert record["segment"]["label"] == step.params["label"], m.name
@@ -203,15 +204,15 @@ def test_gvhmr_recipe_builds_the_same_17_motions_from_gvhmr_clips(goal1, gvhmr):
 def test_gvhmr_recipe_moves_only_thrust_cut_flank_and_extension_along_the_blade_line(gvhmr, gvhmr_published):
     # thrust_v4 / cut_flank_v4 were joint-space moves on the side-on GVHMR guard (tip down to 0.07 m /
     # 0.34 m) and extension_v4 detoured 2.24x the straight distance (v3: 1.22); their v5s are the
-    # blade_path="line" rebuild. The other bladework keeps the joint-space default, so its published
-    # files stay what is being trained.
+    # blade_path="line" rebuild (v8 since en_garde_v7's level soles). The other bladework keeps the
+    # joint-space default.
     line = {name for name, m in gvhmr.motions.items()
             if m.steps[0].op == "blade" and rebuild.blade_config(m.steps[0].params.get("config") or {}).blade_path == "line"}
     assert line == {"thrust", "cut_flank", "extension"}
     assert rebuild.blade_paths(gvhmr) == dict.fromkeys(line, "line")
     for name in line:
         path, record = gvhmr_published[name]
-        assert path.name == f"{name}_v5.csv", name
+        assert path.name == f"{name}_v8.csv", name
         assert record["blade"]["summary"]["config"]["blade_path"] == "line", name
         assert all(move["used"] for move in record["blade"]["summary"]["line_moves"]), name
 
@@ -259,14 +260,16 @@ def test_gvhmr_entry_ends_exactly_in_the_guard_every_saber_motion_starts_from(gv
         first = read_csv(gvhmr_published[name][0])
         np.testing.assert_allclose(motion.joint_pos[-1], first.joint_pos[0], atol=1e-5, err_msg=name)
         np.testing.assert_allclose(motion.root_pos[-1], first.root_pos[0], atol=1e-5, err_msg=name)
-        assert abs(float(np.dot(motion.root_quat[-1], first.root_quat[0]))) > 1 - 1e-9, name
+        q_end, q_first = motion.root_quat[-1], first.root_quat[0]  # 6-decimal CSV quats are not unit length
+        assert abs(float(np.dot(q_end, q_first))) / (np.linalg.norm(q_end) * np.linalg.norm(q_first)) > 1 - 1e-9, name
 
 
 def test_gvhmr_motions_pass_the_motion_check_as_the_recipe_allows(gvhmr, gvhmr_published):
     from fencing.motion.quality import quality_report
 
     for name, (path, _) in gvhmr_published.items():
-        verdict = quality_report(read_csv(path))["verdict"]
+        thresholds = rebuild.quality_thresholds(gvhmr.motions[name].thresholds)  # lunge: pelvis bound 0.53 m
+        verdict = quality_report(read_csv(path), thresholds)["verdict"]
         assert verdict in (("pass", "warn") if gvhmr.motions[name].allow_warn else ("pass",)), (name, verdict)
 
 
@@ -305,10 +308,33 @@ def _write_recipe(tmp_path: Path, body: str) -> Path:
     ('[motions.lunge]\nsource = "video:x"\n[[motions.lunge.steps]]\nop = "neutralize_wrists"\n', "source must be"),
     ('[motions.lunge]\nsource = "clip:x"\ncolour = "red"\n[[motions.lunge.steps]]\nop = "neutralize_wrists"\n',
      "unknown keys"),
+    ('[motions.lunge]\nsource = "clip:x"\nthresholds = { pelvis_low = 0.5 }\n[[motions.lunge.steps]]\n'
+     'op = "neutralize_wrists"\n', "unknown thresholds"),
+    ('[motions.lunge]\nsource = "clip:x"\nthresholds = { pelvis_low_warn_m = "low" }\n[[motions.lunge.steps]]\n'
+     'op = "neutralize_wrists"\n', "must be a number"),
+    ('[motions.lunge]\nsource = "clip:x"\nthresholds = 5\n[[motions.lunge.steps]]\n'
+     'op = "neutralize_wrists"\n', "must be a table"),
+    ('[motions.lunge]\nsource = "clip:x"\nthresholds = { pelvis_low_warn_m = 0.45 }\n[[motions.lunge.steps]]\n'
+     'op = "neutralize_wrists"\n', "would never warn"),
+    ('[motions.lunge]\nsource = "clip:x"\nthresholds = { slip_fail_m = 0.01 }\n[[motions.lunge.steps]]\n'
+     'op = "neutralize_wrists"\n', "would never warn"),
 ])
 def test_bad_recipes_are_refused_with_the_reason(tmp_path, body, message):
     with pytest.raises(rebuild.RecipeError, match=message):
         rebuild.load_recipe(_write_recipe(tmp_path, body))
+
+
+def test_motion_thresholds_change_only_the_named_check_of_the_publish_gate(gvhmr):
+    # lunge: the level soles put the held lunge's pelvis at 0.543 m, under the 0.55 m warning bound.
+    from fencing.motion.quality import QualityThresholds
+
+    lunge = gvhmr.motions["lunge"]
+    assert lunge.thresholds == {"pelvis_low_warn_m": 0.53} and not lunge.allow_warn
+    custom, default = rebuild.quality_thresholds(lunge.thresholds), QualityThresholds()
+    assert custom.pelvis_low_warn_m == 0.53
+    assert {k: v for k, v in vars(custom).items() if k != "pelvis_low_warn_m"} == {
+        k: v for k, v in vars(default).items() if k != "pelvis_low_warn_m"}
+    assert all(not m.thresholds for name, m in gvhmr.motions.items() if name != "lunge")
 
 
 def test_clean_config_false_switches_a_number_off_and_unknown_keys_fail():
@@ -385,6 +411,25 @@ def test_rebuild_writes_scratch_outputs_and_never_touches_motions(mini):
     assert outcomes["lunge"].pose_method == "gvhmr"
     assert outcomes["lunge"].retune == ["frames picked on MediaPipe"]  # tuned on MediaPipe, source is GVHMR
     assert outcomes["en_garde"].retune == []
+
+
+def test_rebuild_grades_each_motion_with_its_own_recipe_thresholds(mini, tmp_path):
+    plain = {o.name: o for o in rebuild.Rebuild(mini["recipe"], mini["out"] / "plain", csv_dir=mini["csv_dir"],
+                                                motions_dir=mini["motions"]).run()}
+    body = MINI.replace('tuned_on = "fallback_mediapipe"\n',
+                        'tuned_on = "fallback_mediapipe"\nthresholds = { min_duration_s = 1000.0 }\n')
+    strict_dir = tmp_path / "strict"
+    strict_dir.mkdir()
+    recipe = rebuild.load_recipe(_write_recipe(strict_dir, body))
+    strict = {o.name: o for o in rebuild.Rebuild(recipe, mini["out"] / "strict", csv_dir=mini["csv_dir"],
+                                                 motions_dir=mini["motions"]).run()}
+
+    def duration_warned(outcome):
+        return any(r.startswith("duration") for r in outcome.quality["reasons"])
+
+    assert not duration_warned(plain["lunge"]) and duration_warned(strict["lunge"])
+    assert strict["lunge"].quality["verdict"] in ("warn", "fail")
+    assert not duration_warned(strict["en_garde"])  # the override stays on its own motion
 
 
 def test_compare_reports_identical_checkpoints_and_the_size_and_place_of_a_difference(mini):
@@ -598,3 +643,28 @@ def test_cli_rebuild_rejects_publish_with_from_published(capsys):
 
     assert cli.main(["rebuild", "--publish", "--from-published", "en_garde_v1"]) == 2
     assert "verification only" in capsys.readouterr().err
+
+
+def test_flat_feet_motions_stand_on_level_soles_in_their_holds(gvhmr, gvhmr_published):
+    # GVHMR left planted feet 7-44 deg off level (en_garde_v4's back foot 14 deg on its edge); the robot
+    # stands on a flat sole, so the lunge_v6 policy settled 4.8 cm under the reference pelvis. The
+    # recipe levels planted soles on the footwork, and the bladework and the entry inherit en_garde's legs.
+    from fencing.motion.kinematics import forward_kinematics
+
+    configs = {name: m.steps[0].params.get("config") or {} for name, m in gvhmr.motions.items() if m.steps[0].op == "clean"}
+    assert {name for name, c in configs.items() if c.get("flat_feet")} == {"en_garde", "advance", "retreat", "lunge",
+                                                                            "advance_lunge"}
+    # The start and end frames, which the holds freeze, are levelled too where contact detection
+    # misses them (too few planted frames in advance's 23; retreat's start; lunge's ends).
+    assert {name for name, c in configs.items() if c.get("flat_holds_s")} == {"advance", "retreat", "lunge"}
+    for name in ("en_garde", "advance", "retreat", "lunge", "advance_lunge", "parry_quinte", "thrust",
+                 "stand_to_en_garde"):
+        path, _ = gvhmr_published[name]
+        motion = read_csv(path)
+        fk = forward_kinematics(motion)
+        tilt = np.degrees(np.arccos(np.clip(fk.foot_rot[:, :, 2, 2], -1.0, 1.0)))
+        assert tilt[-25:].max() < 1.0, (path.name, tilt[-25:].max())  # last 0.5 s: the end hold
+        # Within plant_hover_m (2 cm): advance's back foot ends 1.6 cm up, as in advance_v2.
+        assert np.abs(fk.foot_lowest_z[-25:]).max() < 0.02, path.name
+        # The start hold too (lunge's back foot floats 1.3 cm there, as in lunge_v6: height not checked).
+        assert tilt[:10].max() < 1.0, (path.name, tilt[:10].max())

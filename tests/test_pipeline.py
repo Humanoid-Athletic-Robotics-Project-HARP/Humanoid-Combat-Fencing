@@ -398,13 +398,14 @@ def test_queue_goal1_includes_the_entry_motion(queue_dirs, monkeypatch, capsys):
 def test_goal1_picks_the_blade_line_thrust_flank_and_extension_not_the_v4s():
     # thrust_v4 swept its tip to 7 cm above the floor, cut_flank_v4 to 0.34 m, and extension_v4
     # detoured 2.24x the straight distance (docs/saber.md, GVHMR set); `queue --goal1`, `train --goal1`
-    # and `all` take the newest version, which must be the blade_path="line" rebuild.
+    # and `all` take the newest version, which must be a blade_path="line" rebuild (v8: on the
+    # level-soled en_garde_v7).
     csvs = pipeline._queue_csvs(argparse.Namespace(motions=[], goal1=True))
     names = {path.stem for path in csvs}
-    assert {"thrust_v5", "cut_flank_v5", "extension_v5"} <= names
+    assert {"thrust_v8", "cut_flank_v8", "extension_v8"} <= names
     assert not names & {f"{n}_v{v}" for n in ("thrust", "cut_flank", "extension") for v in (3, 4)}
     for name in ("thrust", "cut_flank", "extension"):
-        record = json.loads((pipeline.paths.MOTIONS_DIR / f"{name}_v5.json").read_text())
+        record = json.loads((pipeline.paths.MOTIONS_DIR / f"{name}_v8.json").read_text())
         assert record["blade"]["summary"]["config"]["blade_path"] == "line", name
 
 
