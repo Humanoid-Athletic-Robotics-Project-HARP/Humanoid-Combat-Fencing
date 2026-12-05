@@ -21,18 +21,18 @@ scripts/hcf sim2sim      <run> --checkpoint N [--video] [--pd explicit] [--motio
 | `play.mp4` | `train play` |
 
 **Tests.** Two commands, both needed. The main suite runs in the fencing venv. It skips the
-mjlab task tests (`tests/test_saber_mjlab.py`), because that venv has no torch or mjlab:
+mjlab task tests (`tests/test_saber_mjlab.py`) and the warm-start checkpoint tests (`tests/test_train_warm_start.py`, torch), because that venv has no torch or mjlab:
 
 ```bash
 UV_PROJECT_ENVIRONMENT=$HOME/hcf-data/venvs/fencing UV_LINK_MODE=copy uv run --project <repo> pytest -q <repo>/tests
-PYTHONPATH=src ~/hcf-data/venvs/mjlab/bin/python -m pytest -q -p no:cacheprovider tests/test_saber_mjlab.py   # from <repo>
+PYTHONPATH=src ~/hcf-data/venvs/mjlab/bin/python -m pytest -q -p no:cacheprovider tests/test_saber_mjlab.py tests/test_train_warm_start.py   # from <repo>
 ```
 
 The second command is the only one that checks the training tasks. That includes the check
 that the entry task leaves the existing saber tasks exactly as committed
 (`tests/data/saber_task_cfgs.json`, [saber.md, mjlab tasks](saber.md#mjlab-tasks)).
 
-Useful options: `--seconds S` scores only the first S seconds (quick checks on long motions); `--hold-seconds` (default 2) sets the recovery hold; `--passes nominal push` picks passes; `--friction-range 0.2 1.5` widens the friction pass; `--threshold nominal.success_rate=0.9` or `--thresholds file.json` override thresholds. All commands exit 0 and print the verdict; read `verdict` in the JSON to gate on it.
+Useful options: `--seconds S` scores only the first S seconds (quick checks on long motions); `--hold-seconds` (default 2) sets the recovery hold; `--passes nominal push` picks passes; `--friction-range 0.2 1.5` widens the friction pass; `--saber-mass-kg 0.75` fixes every env's saber at that mass in the saber_mass pass (mass and inertia scaled together; read back from the sim, the eval stops if it differs) and `--push-scale 2` multiplies every axis of the push pass's velocity range, both off by default and recorded in the JSON when used (`scripts/saber_probe.sh`); `--threshold nominal.success_rate=0.9` or `--thresholds file.json` override thresholds. All commands exit 0 and print the verdict; read `verdict` in the JSON to gate on it.
 
 ## Protocol
 

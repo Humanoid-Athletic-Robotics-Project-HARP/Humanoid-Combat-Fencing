@@ -1,6 +1,6 @@
 # Saber model, mount and reach
 
-> **2026-11-13:** the tracking policies are now trained without a saber (plain G1, [pipeline.md, "No saber"](pipeline.md)); balancing with the saber is planned as a separate PPO policy. The saber model, the tasks and the results below stay as the record of the saber-task runs and as the basis for that stage.
+> **2026-11-13:** the tracking policies are now trained without a saber (plain G1, [pipeline.md, "No saber"](pipeline.md)); balancing with the saber is a separate stage. **2026-12-02:** that stage is done in simulation: saber policies fine-tuned from the no-saber ones, [Saber policies from the no-saber policies](#saber-policies-from-the-no-saber-policies-2026-12-02). The saber model, the tasks and the earlier results below stay as the record of the saber-task runs.
 
 How the training saber is modelled and bolted to the G1, and how well the right arm can put the blade where saber parries and cuts need it. The decision and its reasons are in [ADR 0002](adr/0002-saber-grip-and-mount.md). This page holds the details and the numbers behind it.
 
@@ -349,3 +349,118 @@ The per-joint breakdown (scratch rollout over `fencing.sim2sim`) shows where the
 The Payload section above guessed 100 rad/s² for a fast wrist cut. `keyframes.move_torque_ratio` computes the demand instead. It runs inverse dynamics with the nominal saber along a keyed minimum-jerk move, with the body pinned, and returns peak |torque| / effort limit per arm joint. The blade summary reports the worst as `max_torque_ratio`. Values for the `*_v3` attack and parry moves, as shoulder pitch / wrist pitch / wrist yaw: cut_head 1.94 / 5.20 / 2.71 (0.2 s), cut_flank 0.73 / 1.37 / 1.32, cut_chest 0.87 / 0.95 / 2.07, thrust 0.62 / 0.24 / 0.35, parry_seconde 0.97 / 2.27 / 1.40, parry_prime 1.24 / 1.19 / 1.17.
 
 Every fast move asks the 5 Nm wrists for more than they have, so the reference is not exactly trackable at its fastest instants. The policies cope at about 2x, and cut_head at 5x is where key-frame placement broke down. `cut_head_v4` takes 0.3 s and demands 0.81 / 2.35 / 1.20 ([pipeline.md](pipeline.md), known errors). These are reference demands, not what a policy draws: in sim2sim cut_head_v3 peaked at 22.8 of 25 Nm on the shoulder pitch and at the 5 Nm limit on the wrist pitch.
+
+## Saber policies from the no-saber policies (2026-12-02)
+
+The saber stage that the 2026-11-13 direction left open. Two questions, in order: do the no-saber policies still work with the saber bolted on, and how to get from them to policies that balance with the saber and place the blade. Sources: `scripts/saber_zero_shot.sh`, `src/fencing/train/warm_start.py`, `tests/test_train_warm_start.py`; outputs in `~/hcf-data/eval/saber_zero_shot/` and `~/hcf-data/eval/2026-12-02_*_saberft*/` (copied to `results/policies/`).
+
+### Zero-shot: the no-saber policies with the saber attached
+
+All 17 final `*_nosaber` policies (`model_2999`), unchanged, on the robot with the nominal 0.20 kg saber: mjlab (1024 envs, every robustness pass, `train eval <run> --task Fencing-Tracking-Flat-G1-Saber`; the eval keeps the wrist action scale the policy trained with), CPU MuJoCo, CPU PhysX and the C++ controller (`scripts/saber_zero_shot.sh --mtc`).
+
+| motion | no saber: joint (rad) / body (cm) | with saber, mjlab: joint / body | success, recovery | push / noise / friction / saber mass | tip (cm) mjlab / MuJoCo / PhysX / MTC | tip at key (cm) mjlab / MuJoCo / PhysX / MTC |
+|---|---|---|---|---|---|---|
+| en_garde_v7 | 0.044 / 1.5 | 0.047 / 1.6 | 1.00, 1.00 | 1.00 / 1.00 / 1.00 / 1.00 | 18.7 / 18.2 / 18.4 / 18.4 | no key frame |
+| advance_v5 | 0.071 / 2.4 | 0.073 / 2.7 | 1.00, 1.00 | 1.00 / 1.00 / 1.00 / 1.00 | 24.1 / 24.2 / 24.6 / 24.6 | no key frame |
+| retreat_v5 | 0.059 / 2.3 | 0.061 / 2.6 | 1.00, 1.00 | 1.00 / 1.00 / 1.00 / 1.00 | 24.3 / 23.9 / 21.0 / 23.4 | no key frame |
+| extension_v8 | 0.075 / 1.7 | 0.076 / 1.6 | 1.00, 1.00 | 1.00 / 1.00 / 1.00 / 1.00 | 31.8 / 31.8 / 32.8 / 31.4 | 5.1 / 6.0 / 6.3 / 5.2 |
+| lunge_v9 | 0.066 / 3.1 | 0.069 / 3.5 | 1.00, 1.00 | 1.00 / 1.00 / 1.00 / 1.00 | 20.0 / 19.7 / 20.0 / 19.1 | no key frame |
+| parry_prime_v7 | 0.068 / 1.7 | 0.070 / 1.7 | 1.00, 1.00 | 1.00 / 1.00 / 1.00 / 1.00 | 24.9 / 24.6 / 24.8 / 23.8 | 14.3 / 18.6 / 18.7 / 19.0 |
+| parry_seconde_v7 | 0.063 / 1.5 | 0.066 / 1.6 | 1.00, 1.00 | 1.00 / 1.00 / 1.00 / 1.00 | 24.0 / 24.0 / 24.5 / 22.9 | 30.1 / 36.4 / 38.6 / 35.9 |
+| parry_tierce_high_v8 | 0.084 / 1.9 | 0.084 / 1.9 | 1.00, 1.00 | 1.00 / 1.00 / 1.00 / 1.00 | 28.5 / 27.5 / 28.0 / 27.2 | 28.7 / 30.3 / 31.6 / 30.9 |
+| parry_quinte_v7 | 0.082 / 1.6 | 0.083 / 1.7 | 1.00, 1.00 | 1.00 / 1.00 / 1.00 / 1.00 | 29.1 / 28.6 / 29.5 / 28.1 | 57.0 / 62.7 / 65.8 / 61.9 |
+| parry_sixte_v7 | 0.073 / 1.7 | 0.074 / 1.8 | 1.00, 1.00 | 1.00 / 1.00 / 1.00 / 1.00 | 30.1 / 29.8 / 30.8 / 29.0 | 30.6 / 31.7 / 32.6 / 32.1 |
+| cut_head_v8 | 0.081 / 1.7 | 0.083 / 1.7 | 1.00, 1.00 | 1.00 / 1.00 / 1.00 / 1.00 | 32.6 / 32.4 / 33.1 / 32.2 | 17.8 / 21.1 / 22.6 / 21.6 |
+| cut_flank_v8 | 0.077 / 1.7 | 0.077 / 1.8 | 1.00, 1.00 | 1.00 / 1.00 / 1.00 / 1.00 | 32.4 / 32.1 / 32.2 / 31.5 | 20.1 / 20.9 / 21.6 / 19.5 |
+| cut_chest_v7 | 0.081 / 1.7 | 0.082 / 1.8 | 1.00, 1.00 | 1.00 / 1.00 / 1.00 / 1.00 | 32.6 / 32.3 / 33.7 / 31.3 | 39.1 / 42.3 / 42.7 / 42.0 |
+| thrust_v8 | 0.087 / 1.7 | 0.087 / 1.8 | 1.00, 1.00 | 1.00 / 1.00 / 1.00 / 1.00 | 31.8 / 31.2 / 31.7 / 30.7 | 4.3 / 4.2 / 4.5 / 4.8 |
+| advance_lunge_v8 | 0.050 / 2.1 | 0.054 / 2.2 | 1.00, 1.00 | 1.00 / 1.00 / 1.00 / 1.00 | 19.5 / 19.2 / 19.0 / 18.8 | no key frame |
+| advance_lunge_cut_v9 | 0.092 / 2.6 | 0.093 / 2.7 | 1.00, 1.00 | 1.00 / 1.00 / 1.00 / 1.00 | 29.1 / 28.9 / 28.5 / 28.6 | 28.4 / 30.2 / 28.8 / 29.8 |
+| stand_to_en_garde_v5 | 0.063 / 1.8 | 0.063 / 1.9 | 1.00, 1.00 | 1.00 / 1.00 / 1.00 / 1.00 | 19.5 / 19.0 / 17.8 / 18.7 | no key frame |
+
+- **Balance is unaffected.** Success and recovery (nominal pass) and the success rate of the push, observation-noise, friction and saber-mass (0.12–0.35 kg) passes are 1.00 for all 17 in mjlab; body error changes by −0.04 to +0.36 cm and joint error by at most 0.004 rad. CPU MuJoCo, PhysX and the C++ controller agree (success 1.00 everywhere).
+- **The blade is not placed.** Every policy fails the blade gates in all four simulators: mean tip error 18–34 cm (gate 10), and up to 57–66 cm at the parry instant (parry_quinte). Only thrust (4.2–4.8 cm) and extension (5.1–6.3 cm) are near the 5 cm key-frame gate.
+- **Why (thrust; from a one-off diagnostic rollout whose script is not in the repo, so these numbers cannot be re-derived from it):** with a massless saber the tip is still 24.7 cm off (right wrist pitch error 0.54 rad, elbow 0.31 rad). The plain task has no term that makes the policy place the wrist, and its 0.075 rad wrist action scale is too small to reach the keyed wrist angles ([Wrist action scale](#wrist-action-scale)). The real 0.20 kg load adds about 6 cm, 0.35 kg about 14 cm. So the miss is mostly wrist tracking, not the load.
+- The reference blades are clear of the floor (at least 22 cm) and of the body in all 17 motions, so the saber task is feasible for each.
+
+### Warm start
+
+Each saber policy starts from its own no-saber checkpoint and trains on `Fencing-Tracking-Flat-G1-Saber` (blade-tip reward, saber mass randomized 0.12–0.35 kg, wrist scale 0.25): `fencing train run <csv> --task Fencing-Tracking-Flat-G1-Saber --warm-start <motion>_nosaber`, or for a set `fencing pipeline queue --goal1 --task Fencing-Tracking-Flat-G1-Saber --tag saberft --warm-start-tag nosaber --iterations 1500 --mtc`.
+
+The two tasks differ in the right wrist pitch/yaw action scale (0.075 vs 0.25), so the weights cannot be loaded as they are. `warm_start.rescale_actions` rewrites the checkpoint so the new policy commands exactly the joint targets the old one did (r = old scale / new scale per joint): the actor's last layer and action std are multiplied by r; the last-action inputs of the actor and critic observation normalizers are rescaled (mean × r, std' = r (std + eps) − eps); the Adam moments of the rescaled rows follow (÷ r, ÷ r²); the iteration and env step counters restart at 0. The new run's `run.json` records the source run, checkpoint hash and the rescale (`warm_start`). Check end to end: the pilots' iteration-0 checkpoints evaluated on the saber task match the zero-shot numbers above in joint and body error and within 0.4 cm on the blade tip (thrust 31.4 vs 31.8 cm, advance_lunge_cut 28.8 vs 29.1). The exact equivalence is what `tests/test_train_warm_start.py` asserts.
+
+What does not carry over is the reward (the new `blade_tip_pos` term), so the critic re-fits in training.
+
+Pilots (mjlab, 1024 envs; `~/hcf-data/runs_pilot/`, copied to `results/pilot_runs/`). The two warm-start pilots ran before the Adam-moment rescale was added; the final runs below use it.
+
+| run | iterations | joint (rad) | body (cm) | tip (cm) | tip at key (cm) |
+|---|---|---|---|---|---|
+| thrust_v8, warm start | 0 / 500 / 1000 / 1499 | 0.087 / 0.062 / 0.053 / 0.057 | 1.8 / 1.8 / 1.5 / 1.6 | 31.4 / 2.2 / 1.5 / 1.3 | 3.9 / 2.1 / 1.8 / 1.3 |
+| thrust_v8, from scratch (`thrust_v8_saberscratch`) | 500 / 1000 / 1499 | 0.086 / 0.058 / 0.047 | 2.3 / 1.7 / 1.6 | 2.8 / 1.6 / 1.5 | 3.1 / 3.2 / 2.0 |
+| advance_lunge_cut_v9, warm start | 0 / 500 / 1000 / 1499 | 0.092 / 0.096 / 0.090 / 0.077 | 2.7 / 2.6 / 2.4 / 2.4 | 28.8 / 2.6 / 1.9 / 1.7 | 28.1 / 4.5 / 2.8 / 2.6 |
+| advance_lunge_cut_v9, from scratch (`advance_lunge_cut_v9_saberscratch`) | 500 / 1000 / 1499 | 0.159 / 0.104 / 0.087 | 4.2 / 2.8 / 2.8 | 25.3 / 2.7 / 1.9 | 33.9 / 4.7 / 4.9 |
+
+On thrust, a stationary motion, the warm start is ahead at 500 iterations and about level with a from-scratch run at 1500 (from scratch passes every gate at 500, 1000 and 1499). On advance_lunge_cut, footwork with a cut, it matters: from scratch fails at 500 (tip 25.3 cm, joint 0.159 rad) and at 1000 (joint 0.104 vs 0.10) and passes at 1499 with little margin (tip at key 4.9 cm vs 5.0, joint 0.087), where the warm start has the tip at 2.6 cm by 500 and ends at joint 0.077 rad, tip at key 2.6 cm. One run each, one seed. The earlier from-scratch saber runs used 3000 iterations.
+
+### Results: 17 saber policies
+
+`*_saberft`, 1500 iterations each from the no-saber checkpoint, 4096 envs, two trainings at a time. Evaluated at `model_1499` in mjlab (1024 envs, all passes), CPU MuJoCo, CPU PhysX and the C++ controller (held start).
+
+| motion | verdict mjlab / MuJoCo / PhysX / MTC | joint (rad) | body (cm) | slip (m/s) | recovery | tip (cm) mjlab / MuJoCo / PhysX / MTC | tip at key (cm) | push / noise / friction / saber mass |
+|---|---|---|---|---|---|---|---|---|
+| en_garde_v7 | PASS / PASS / PASS / PASS | 0.039 | 1.5 | 0.006 | 1.00 | 0.7 / 0.5 / 0.8 / 0.5 | no key frame | 1.00 / 1.00 / 1.00 / 1.00 |
+| advance_v5 | PASS / PASS / PASS / PASS | 0.067 | 2.4 | 0.021 | 1.00 | 0.9 / 0.6 / 0.7 / 0.7 | no key frame | 1.00 / 1.00 / 1.00 / 1.00 |
+| retreat_v5 | PASS / PASS / PASS / PASS | 0.053 | 2.3 | 0.009 | 1.00 | 1.1 / 0.8 / 0.9 / 0.8 | no key frame | 1.00 / 1.00 / 1.00 / 1.00 |
+| extension_v8 | PASS / PASS / PASS / PASS | 0.047 | 1.6 | 0.005 | 1.00 | 1.3 / 1.3 / 1.1 / 1.2 | 1.8 / 2.0 / 1.4 / 1.6 | 1.00 / 1.00 / 1.00 / 1.00 |
+| lunge_v9 | PASS / PASS / PASS / PASS | 0.070 | 3.0 | 0.019 | 1.00 | 2.0 / 1.8 / 2.3 / 2.0 | no key frame | 1.00 / 1.00 / 1.00 / 1.00 |
+| parry_prime_v7 | PASS / PASS / PASS / PASS | 0.053 | 1.6 | 0.005 | 1.00 | 2.0 / 1.9 / 1.6 / 1.8 | 3.5 / 4.1 / 3.9 / 4.2 | 1.00 / 1.00 / 1.00 / 1.00 |
+| parry_seconde_v7 | PASS / PASS / PASS / PASS | 0.048 | 1.5 | 0.004 | 1.00 | 2.5 / 2.3 / 1.9 / 2.4 | 2.8 / 2.9 / 4.0 / 2.3 | 1.00 / 1.00 / 1.00 / 1.00 |
+| parry_tierce_high_v8 | PASS / PASS / PASS / PASS | 0.052 | 1.6 | 0.004 | 1.00 | 1.6 / 1.6 / 1.5 / 1.5 | 1.5 / 1.5 / 1.2 / 2.0 | 1.00 / 1.00 / 1.00 / 1.00 |
+| parry_quinte_v7 | PASS / PASS / PASS / PASS | 0.058 | 1.5 | 0.005 | 1.00 | 2.0 / 1.9 / 2.0 / 1.8 | 0.9 / 0.8 / 1.4 / 1.0 | 1.00 / 1.00 / 1.00 / 1.00 |
+| parry_sixte_v7 | PASS / PASS / PASS / PASS | 0.046 | 1.5 | 0.005 | 1.00 | 0.9 / 0.7 / 0.7 / 0.7 | 1.2 / 1.2 / 1.0 / 1.2 | 1.00 / 1.00 / 1.00 / 1.00 |
+| cut_head_v8 | PASS / PASS / PASS / PASS | 0.067 | 1.8 | 0.007 | 1.00 | 1.6 / 1.5 / 1.4 / 1.5 | 1.8 / 2.1 / 1.5 / 1.5 | 1.00 / 1.00 / 1.00 / 1.00 |
+| cut_flank_v8 | PASS / PASS / PASS / PASS | 0.044 | 1.4 | 0.005 | 1.00 | 1.4 / 1.3 / 0.9 / 1.2 | 1.6 / 1.6 / 1.1 / 0.8 | 1.00 / 1.00 / 1.00 / 1.00 |
+| cut_chest_v7 | PASS / PASS / PASS / PASS | 0.070 | 1.6 | 0.006 | 1.00 | 1.6 / 1.5 / 1.5 / 1.5 | 2.0 / 2.2 / 2.8 / 2.0 | 1.00 / 1.00 / 1.00 / 1.00 |
+| thrust_v8 | PASS / PASS / PASS / PASS | 0.055 | 1.5 | 0.005 | 1.00 | 1.3 / 1.0 / 1.0 / 0.9 | 1.8 / 1.7 / 1.8 / 1.8 | 1.00 / 1.00 / 1.00 / 1.00 |
+| advance_lunge_v8 | PASS / PASS / PASS / PASS | 0.051 | 2.1 | 0.013 | 1.00 | 1.3 / 1.2 / 1.2 / 1.2 | no key frame | 1.00 / 1.00 / 1.00 / 1.00 |
+| advance_lunge_cut_v9, 1500 it (`saberft`, superseded) | PASS / PASS / FAIL / PASS | 0.077 | 2.3 | 0.013 | 1.00 | 1.6 / 1.5 / 1.5 / 1.4 | 3.6 / 4.5 / 5.4 / 4.4 | 1.00 / 1.00 / 1.00 / 1.00 |
+| advance_lunge_cut_v9, 3000 it (`saberft2`) | PASS / PASS / PASS / PASS | 0.070 | 2.2 | 0.013 | 1.00 | 1.6 / 1.5 / 1.5 / 1.5 | 2.7 / 2.8 / 2.7 / 3.2 | 1.00 / 1.00 / 1.00 / 1.00 |
+| stand_to_en_garde_v5 | PASS / PASS / PASS / PASS | 0.049 | 1.7 | 0.004 | 1.00 | 1.1 / 0.9 / 0.9 / 1.0 | no key frame | 1.00 / 1.00 / 1.00 / 1.00 |
+
+- **All 17 pass in all four simulators** with the final checkpoints: `saberft` for 16 motions and `2026-12-02_12-38-15_advance_lunge_cut_v9_saberft2` for advance_lunge_cut. Blade tip 0.5–2.5 cm (zero-shot: 18–34 cm), at the key frame at most 4.2 cm. Against the no-saber policies on the plain robot, joint error is lower for 15 of 17 (up to 0.032 rad lower; lunge and advance_lunge are 0.004 and 0.001 rad higher) and body error is lower or within 0.2 cm (cut_head is 0.17 cm higher). Push, noise, friction and saber-mass passes are 1.00 throughout; those passes score success only, and blade accuracy does degrade toward the heavy end of the trained mass range ([Outside the trained range](#outside-the-trained-range)).
+- **advance_lunge_cut needed 1500 more iterations.** At 1500 it passed mjlab, MuJoCo and MTC but failed PhysX on one check, tip at the cut 5.4 cm vs 5.0. `saberft2` continues from `saberft` (`--warm-start`, rescale 1) for 1500 more: 2.7 / 2.8 / 2.7 / 3.2 cm.
+- **parry_seconde and the MTC plant.** With the plant as first built, parry_seconde failed MTC alone (tip at the parry 6.2 cm vs 2.9 in MuJoCo). Cause: Unitree's forearm and hand collision capsules in the MTC plant overlap at the seconde's wrist flexion (3.9 mm) although the link meshes are 20 mm apart, so the hand rested on the forearm; mjlab's capsules never touch there. The saber plant now excludes that one body pair ([mtc.md](mtc.md), 2026-12-02 note). All MTC numbers in the table are from the corrected plant; the first runs are kept as `mtc_unitree_capsules.json` (parry_quinte's mean tip changed by 0.3 cm, the other 15 by at most 0.02 cm). Whether the real hand can touch the forearm at the wrist limits is not checked on hardware.
+- **From standby (C++ controller, `CHAIN_TAG=saberft scripts/mtc/chain_nosaber.sh`):** `stand_to_en_garde_v5_saberft` from standby PASS (joint 0.048 rad, body 1.6 cm, tip 1.0 cm), and standby → it → each of the ten bladework policies PASS (tip 0.7–2.5 cm, tip at key 0.4–3.4 cm). That entry policy is trained on the plain saber task, without the foot or joint reward of the entry tasks above.
+- **Entry-task variant:** `2026-12-02_15-25-01_stand_to_en_garde_v5_saberentry`, 1500 more iterations from `stand_to_en_garde_v5_saberft` on `Fencing-Tracking-Flat-G1-Saber-Entry-Joint05` (foot-position and joint-position reward terms). PASS in mjlab, CPU MuJoCo, PhysX and MTC (held start and from standby). Joint error 0.028 rad in mjlab and 0.027 in MTC, against 0.049 and 0.048 for the plain-task entry; body 1.3 vs 1.7 cm (mjlab); tip 1.2 cm (1.1 for the plain-task entry). Standby → it → each of the ten bladework policies PASS (`CHAIN_TAG=saberft CHAIN_ENTRY_TAG=saberentry scripts/mtc/chain_nosaber.sh`; tip 0.7–2.3 cm, at key 0.8–4.0 cm; reports `mtc_entry_stand_to_en_garde_v5_saberentry.json`). It is the better entry by joint error; both pass.
+
+### Outside the trained range
+
+The 17 final policies (`model_1499`; `saberft2` for advance_lunge_cut) in mjlab beyond what they trained on, 512 envs per condition, seed 0 (`scripts/saber_probe.sh`; JSON in `~/hcf-data/eval/saber_probe/<motion>/<condition>.json`). Mass: the saber_mass pass with every env's saber fixed at that mass (`train eval --saber-mass-kg M`), mass and inertia scaled together as the training DR does (trained on 0.12–0.35 kg, nominal 0.20); the eval reads mass and inertia back from the sim and stops if they differ from the request. 0.35 kg is the heavy edge of the trained range, as a reference. Push: the push pass with every axis of the training velocity range times S (`--push-scale S`); 2x is up to 1.0 m/s in x/y, 0.4 m/s in z and 1.04/1.04/1.56 rad/s roll/pitch/yaw, every 1–3 s. Cell: success rate / mean blade tip error (cm).
+
+| motion | 0.35 kg | 0.50 kg | 0.75 kg | 1.00 kg | push 1.5x | push 2x |
+|---|---|---|---|---|---|---|
+| en_garde_v7 | 1.00 / 1.7 | 1.00 / 3.3 | 1.00 / 6.5 | 1.00 / 11.3 | 1.00 / 0.9 | 1.00 / 1.1 |
+| advance_v5 | 1.00 / 2.4 | 1.00 / 4.0 | 1.00 / 6.8 | 1.00 / 10.2 | 1.00 / 1.1 | 1.00 / 1.2 |
+| retreat_v5 | 1.00 / 2.4 | 1.00 / 4.4 | 1.00 / 7.7 | 1.00 / 11.3 | 1.00 / 1.3 | 1.00 / 1.4 |
+| extension_v8 | 1.00 / 3.3 | 1.00 / 5.7 | 1.00 / 9.7 | 1.00 / 13.9 | 1.00 / 1.5 | 1.00 / 1.8 |
+| lunge_v9 | 1.00 / 3.8 | 1.00 / 6.4 | 1.00 / 10.9 | 0.25 / 27.5 | 1.00 / 2.3 | 0.98 / 2.5 |
+| parry_prime_v7 | 1.00 / 3.0 | 1.00 / 5.7 | 1.00 / 10.2 | 1.00 / 15.0 | 1.00 / 2.3 | 1.00 / 2.5 |
+| parry_seconde_v7 | 1.00 / 3.5 | 1.00 / 7.0 | 1.00 / 13.9 | 1.00 / 17.7 | 1.00 / 2.7 | 0.99 / 2.9 |
+| parry_tierce_high_v8 | 1.00 / 3.3 | 1.00 / 5.5 | 1.00 / 9.3 | 1.00 / 13.1 | 1.00 / 1.7 | 0.99 / 1.9 |
+| parry_quinte_v7 | 1.00 / 3.7 | 1.00 / 6.5 | 1.00 / 11.5 | 1.00 / 16.0 | 1.00 / 2.2 | 1.00 / 2.3 |
+| parry_sixte_v7 | 1.00 / 2.1 | 1.00 / 3.9 | 1.00 / 7.0 | 1.00 / 10.1 | 1.00 / 1.1 | 0.99 / 1.3 |
+| cut_head_v8 | 1.00 / 3.1 | 1.00 / 5.1 | 1.00 / 8.3 | 1.00 / 11.5 | 1.00 / 1.8 | 0.99 / 2.0 |
+| cut_flank_v8 | 1.00 / 2.8 | 1.00 / 5.0 | 1.00 / 8.9 | 1.00 / 12.8 | 1.00 / 1.6 | 0.99 / 1.9 |
+| cut_chest_v7 | 1.00 / 3.6 | 1.00 / 6.2 | 1.00 / 10.3 | 1.00 / 14.5 | 1.00 / 1.8 | 1.00 / 2.0 |
+| thrust_v8 | 1.00 / 2.4 | 1.00 / 4.4 | 1.00 / 8.1 | 1.00 / 11.9 | 1.00 / 1.5 | 0.99 / 1.8 |
+| advance_lunge_v8 | 1.00 / 3.0 | 1.00 / 5.3 | 1.00 / 9.7 | 1.00 / 17.0 | 0.99 / 1.6 | 0.95 / 2.0 |
+| advance_lunge_cut_v9 | 1.00 / 3.1 | 1.00 / 5.6 | 1.00 / 10.1 | 1.00 / 15.1 | 1.00 / 1.9 | 0.98 / 2.1 |
+| stand_to_en_garde_v5 | 1.00 / 3.1 | 1.00 / 5.6 | 1.00 / 10.0 | 1.00 / 14.3 | 1.00 / 1.3 | 1.00 / 1.6 |
+
+- **The blade goes before the balance, and it starts inside the trained range.** Mean tip error grows with mass: 1.7–3.8 cm at 0.35 kg, 3.3–7.0 at 0.50, 6.5–13.9 at 0.75 (6 of 17 over the 10 cm gate), 10.1–27.5 at 1.00 (all 17 over). Tip at the key frame (5 cm gate, 11 keyed motions) is already over the gate for 4 at 0.35 kg (parry_quinte 8.4, parry_seconde 8.2, parry_prime 7.8, cut_chest 6.6 cm), for 10 at 0.50 kg (all but parry_sixte, 2.5) and for all 11 at 0.75 kg (up to 60.5 cm, parry_seconde). The in-range saber_mass pass draws masses uniformly over 0.12–0.35 kg and gates only on success, so its 1.00 does not show this.
+- **Balance holds to 0.75 kg for all 17** (success and recovery 1.00; joint 0.048–0.079 rad, body 1.6–3.7 cm; against 0.35 kg, joint error changes by -0.002 to +0.011 rad and body error rises 0.2–0.6 cm, while the tip error grows 2.7–4.0 times): the error at those masses sits at the blade, not the body. **At 1.00 kg lunge_v9 falls**: success 0.25, recovery 0.00 (termination terms over motion and hold, several can fire on one step: 457 anchor-position and 63 end-effector of 512), joint 0.133 rad, body 6.7 cm. The other 16 stay up (advance_lunge_v8 recovery 0.97).
+- **Stronger pushes barely touch the blade.** Tip 0.9–2.7 cm at 1.5x and 1.1–2.9 cm at 2x, tip at key at most 3.5 and 3.8 cm. Success is at least 0.986 at 1.5x and 0.949 at 2x; the lowest are the footwork lunges at 2x: advance_lunge_v8 0.95 (termination terms over motion and hold: 13 anchor-position and 36 end-effector), lunge_v9 0.98, advance_lunge_cut_v9 0.98.
+- **Recovery drops with push strength**: 0.79–0.86 at 1.5x and 0.61–0.80 at 2x, against 0.88–0.91 at 1x in the policies' own push pass (1024 envs). Recovery is judged at the last step of the 2 s hold while kicks keep coming, so part of this is a recent kick, not a fall; the probe does not separate the two.
+- mjlab only, one seed; the pushes are mjlab's instantaneous, mass-independent root velocity kicks, scaled on all six axes. No other simulator, no training at these settings.
+
+Not done: training for a heavier saber or stronger pushes (probed above, not trained), Isaac Sim, hardware.

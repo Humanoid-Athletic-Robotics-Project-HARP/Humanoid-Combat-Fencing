@@ -379,7 +379,9 @@ There is no override flag.
   `unitree_description/mjcf/g1.xml` goes through `MjSpec` + `attach_saber` (venv MuJoCo 3.11).
   Only the resulting `<body name="saber">` element (explicit inertial, three visual geoms with
   contype/conaffinity 0, `guard` and `blade_tip` sites) is copied into the original XML under
-  `right_wrist_yaw_link`. Everything else stays what the rootfs's MuJoCo 3.2.7 already loads.
+  `right_wrist_yaw_link`, plus one `<exclude body1="right_elbow_link" body2="right_wrist_yaw_link"/>`
+  in `<contact>` (since 2026-12-02, see "Forearm-hand contact excluded" below). Everything else
+  stays what the rootfs's MuJoCo 3.2.7 already loads.
   `meshdir` is rebased to a relative path (`../noble/opt/ros/jazzy/share/unitree_description/meshes/g1`),
   so the same file loads on the host (start qpos, scoring) and in the rootfs (`/hostdata/...`).
   The weld adds no qpos, so the hold plugin's start vector is unchanged.
@@ -415,6 +417,41 @@ already apply to plain-G1 runs: MTC steps at 2 ms with MuJoCo's Euler integrator
 implicitfast; `g1.xml` has 0.1 N m joint frictionloss where the mjlab scene has 0; armature
 agrees to 2.5e-8. Training randomized the saber mass (0.12-0.35 kg, `MASS_RANDOMIZATION_KG`). MTC,
 like `hcf sim2sim`, uses the nominal 0.20 kg in the scene.
+
+**Forearm-hand contact excluded (2026-12-02).** `g1.xml`'s right forearm capsule
+(`right_elbow_yaw_collision`, r 0.035) and hand capsule (`right_hand_collision`, r 0.05 from
+x 0.05; mjlab's is r 0.035 from x ≈ 0.07) are larger than mjlab's, and at the wrists of the parries
+they touch: in the reference motions (ONNX-bundled, joints set in the plant) they overlap in
+parry_prime (1.1 mm), seconde (3.9 mm, frame 52, wrist roll/pitch/yaw +1.74/-1.40/-1.33 rad),
+tierce_high (7.9 mm), quinte (4.4 mm) and sixte (3.6 mm), 40-50 frames each. The parts themselves
+do not: on every one of those frames the convex hulls of the two links' visual meshes
+(`mj_geomDistance`; a hull contains its mesh, so this is a lower bound) are at least 20.1 mm
+apart (seconde frame 52: 20.1 mm; minimum vertex-vertex distance 20.15 mm, no vertex of either
+link inside the other's hull). mjlab's capsules, which every policy trained on, never touch:
+45.6 mm at seconde frame 52 and at least 27.9 mm over a 33³ grid of the full wrist range. In MTC
+this contact pushed the hand off the forearm: parry_seconde_v7_saberft scored 6.18 cm key-frame
+blade-tip error against 2.95 cm in python sim2sim and failed the 5 cm key gate.
+
+The saber plant therefore excludes that one body pair (`mtc_plant.SABER_CONTACT_EXCLUDES`); no
+geom changes, and the plain plant is unchanged. Rejected: copying mjlab's right-arm capsules,
+which would also change the hand's contacts with every other body and add mjlab's wrist capsule
+and its own exclude. No other body pair, left arm included, has a capsule contact in any of the
+17 `2026-12-02_*_saberft` reference motions (old plant; with the exclude: none at all), and in the
+MTC recordings only seconde and quinte showed this one. Backup of the previous file:
+`$HCF_DATA/mtc/models/g1_saber_unitree_capsules.xml` (the regenerated file differs by that one
+line). Python counterfactual (export scene with `g1.xml`'s arm capsules, 2 ms Euler, explicit PD,
+0.1 N m frictionloss), key-frame blade-tip error:
+
+| export | mjlab arm geometry | Unitree capsules (old plant) | Unitree capsules + exclude (new plant) | MTC recorded (old plant) |
+|---|---|---|---|---|
+| parry_seconde_v7_saberft | 2.43 cm | 6.18 cm | 2.43 cm | 6.18 cm |
+| parry_quinte_v7_saberft | 0.98 cm | 1.06 cm | 0.98 cm | 0.98 cm |
+
+MTC rerun on the new plant (2026-12-02, all 17 saber policies): parry_seconde tip at key 2.35 cm, PASS (was 6.18, FAIL); parry_quinte 1.01 cm; the others are unchanged (first runs kept as `mtc_unitree_capsules.json`). Whether the real hand can reach the forearm at the wrist
+limits is not settled by this: the hulls overlap near the wrist joint even at a neutral wrist,
+so they cannot answer it. `tests/test_mtc_plant.py` asserts the exclusion, the upstream overlap
+and the ≥ 15 mm hull clearance at the seconde wrist, so a change in Unitree's geometry fails the
+gate.
 
 **Blade tip.** Scoring writes the recorded states into the export's mjlab scene, so the
 blade-tip error comes from the same `rollout.TrackingScorer` code as `blade_tip_error_m` in
