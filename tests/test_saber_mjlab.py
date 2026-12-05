@@ -386,6 +386,72 @@ def test_feet_reward_tracks_only_the_two_ankle_roll_links_with_a_tight_std():
     assert term.weight == FEET_REWARD_WEIGHT and term.params["std"] == FEET_REWARD_STD_M < 0.3
 
 
+PROBE_MOTION = __import__("pathlib").Path(__file__).parents[1] / "results" / "motion_npz" / "en_garde_v7_mjlab.npz"
+
+
+def _saber_mass_env(saber_mass_kg):
+    """A 2-env saber_mass-pass env, configured exactly as `fencing train eval` does."""
+    from fencing.saber.mjlab_task import TASK_ID
+    from fencing.train import evaluate, mjlab_env
+
+    configure, _ = evaluate.configure_pass("saber_mass", TASK_ID, 0, None, saber_mass_kg=saber_mass_kg)
+    env, _, _ = mjlab_env.make_env(TASK_ID, PROBE_MOTION, 2, play=True, device=mjlab_env.default_device(),
+                                   configure=configure)
+    return env
+
+
+@pytest.mark.parametrize("mass", [0.5, 1.0])
+def test_fixed_saber_mass_is_what_the_sim_runs(mass):
+    """--saber-mass-kg must change the simulated saber, not just the config: read it back."""
+    from fencing.train import evaluate
+
+    env = _saber_mass_env(mass)
+    try:
+        measured = evaluate.measured_saber_mass(env.unwrapped, mass)
+        assert measured["saber_mass_kg_measured"] == pytest.approx([mass, mass], rel=1e-4)
+        assert measured["saber_inertia_scale_measured"] == pytest.approx([mass / 0.2, mass / 0.2], rel=1e-4)
+        with pytest.raises(ValueError, match="not the requested 0.2 kg"):
+            evaluate.measured_saber_mass(env.unwrapped, 0.2)
+    finally:
+        env.close()
+
+
+def test_default_saber_mass_pass_still_randomizes_over_the_training_range():
+    from types import SimpleNamespace
+
+    from fencing.saber.mjlab_task import TASK_ID
+    from fencing.saber.spec import MASS_RANDOMIZATION_KG
+    from fencing.train import evaluate
+
+    configure, train_cfg = evaluate.configure_pass("saber_mass", TASK_ID, 0, None)
+    cfg = SimpleNamespace(events={}, seed=None, observations={"actor": SimpleNamespace(enable_corruption=True)})
+    configure(cfg)
+    assert cfg.events["saber_mass"].params == train_cfg.events["saber_mass"].params
+    low, high = MASS_RANDOMIZATION_KG
+    assert cfg.events["saber_mass"].params["alpha_range"] == pytest.approx(
+        (evaluate.fixed_mass_alpha(low, 0.2), evaluate.fixed_mass_alpha(high, 0.2)))
+
+
+def test_push_scale_scales_the_training_push_and_the_default_is_unchanged():
+    from types import SimpleNamespace
+
+    from fencing.saber.mjlab_task import TASK_ID
+    from fencing.train import evaluate
+
+    def push_params(push_scale):
+        configure, train_cfg = evaluate.configure_pass("push", TASK_ID, 0, None, push_scale=push_scale)
+        cfg = SimpleNamespace(events={}, seed=None, observations={"actor": SimpleNamespace(enable_corruption=True)})
+        configure(cfg)
+        return cfg.events["push_robot"], train_cfg.events["push_robot"]
+
+    default, training = push_params(None)
+    assert default.params == training.params and default.interval_range_s == training.interval_range_s
+    scaled, _ = push_params(2.0)
+    assert scaled.interval_range_s == training.interval_range_s
+    for axis, (low, high) in training.params["velocity_range"].items():
+        assert scaled.params["velocity_range"][axis] == pytest.approx((2 * low, 2 * high))
+
+
 if __name__ == "__main__":
     # Write SNAPSHOT from the mjlab_task.py given on the command line (a copy of the committed one),
     # or with --entry, ENTRY_SNAPSHOT (the entry task) from the given copy.

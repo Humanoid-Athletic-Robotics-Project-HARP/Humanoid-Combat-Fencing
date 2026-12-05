@@ -118,6 +118,10 @@ def collect(c: Collector) -> None:
             dst.mkdir(parents=True, exist_ok=True)
             (dst / "task.txt").write_text(run.parent.name + "\n")
 
+    # Pilot runs set aside from runs/rsl_rl so the training queue does not count them (every
+    # checkpoint kept: the point of a pilot is the curve over iterations).
+    c.tree(DATA / "runs_pilot", OUT / "pilot_runs")
+
     # Reference motions as mjlab reads them (50 Hz NPZ + provenance).
     c.tree(DATA / "npz", OUT / "motion_npz", skip=lambda p: bool(LAFAN_RUN.search(p.name)))
 

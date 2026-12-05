@@ -23,7 +23,9 @@ SABER_TASK = "Fencing-Tracking-Flat-G1-Saber"
 PLAIN_TASK = "Mjlab-Tracking-Flat-Unitree-G1"
 
 # Shaped like unitree_description's g1.xml where it matters: relative meshdir, a childclass on
-# the root body, and the saber's parent link at the end of an arm.
+# the root body, and the saber's parent link at the end of an arm. The hand geom overlaps the
+# forearm capsule across a geom-less intermediate link (not parent-child, so MuJoCo collides it),
+# as Unitree's capsules do at the parry-seconde wrist.
 WRIST_MJCF = """<mujoco model="g1">
   <compiler angle="radian" meshdir="../meshes/g1"/>
   <default><default class="g1"><joint damping="0.1"/><geom contype="1" conaffinity="1"/></default></default>
@@ -34,9 +36,13 @@ WRIST_MJCF = """<mujoco model="g1">
       <body name="right_elbow_link" pos="0 -0.2 0">
         <joint name="right_elbow_joint" axis="0 1 0"/>
         <geom type="capsule" fromto="0 0 0 0.2 0 0" size="0.02" mass="1"/>
-        <body name="right_wrist_yaw_link" pos="0.2 0 0" quat="0.9238795 0 0 0.3826834">
-          <joint name="right_wrist_yaw_joint" axis="0 0 1"/>
-          <geom size="0.03" mass="0.5"/>
+        <body name="right_wrist_pitch_link" pos="0.2 0 0">
+          <inertial pos="0 0 0" mass="0.1" diaginertia="1e-4 1e-4 1e-4"/>
+          <joint name="right_wrist_pitch_joint" axis="0 1 0"/>
+          <body name="right_wrist_yaw_link" pos="0 0 0" quat="0.9238795 0 0 0.3826834">
+            <joint name="right_wrist_yaw_joint" axis="0 0 1"/>
+            <geom size="0.03" mass="0.5"/>
+          </body>
         </body>
       </body>
     </body>
@@ -145,6 +151,39 @@ def test_saber_mjcf_refuses_a_model_that_already_has_a_saber(tmp_path):
     once = mtc_plant.write_saber_mjcf(src, tmp_path / "once.xml")
     with pytest.raises(ValueError, match="saber"):
         mtc_plant.write_saber_mjcf(once, tmp_path / "twice.xml")
+
+
+FOREARM_HAND = ("right_elbow_link", "right_wrist_yaw_link")
+
+
+def _contact_body_pairs(model, joints: dict[str, float] | None = None) -> set[tuple[str, str]]:
+    import mujoco
+
+    data = mujoco.MjData(model)
+    for name, q in (joints or {}).items():
+        data.qpos[model.joint(name).qposadr[0]] = q
+    mujoco.mj_forward(model, data)
+    body = lambda g: model.body(int(model.geom_bodyid[g])).name.split("/")[-1]
+    return {tuple(sorted((body(g1), body(g2))))
+            for g1, g2 in zip(data.contact.geom1[:data.ncon], data.contact.geom2[:data.ncon])}
+
+
+def test_saber_mjcf_excludes_the_forearm_hand_capsule_contact_and_nothing_else(tmp_path):
+    import mujoco
+
+    src = _write_wrist_mjcf(tmp_path)
+    plain = mujoco.MjModel.from_xml_path(str(src))
+    model = mujoco.MjModel.from_xml_path(str(mtc_plant.write_saber_mjcf(src, tmp_path / "models" / "g1_saber.xml")))
+    assert FOREARM_HAND in _contact_body_pairs(plain)  # the fixture overlaps them on purpose
+    assert FOREARM_HAND not in _contact_body_pairs(model)
+    assert model.nexclude == plain.nexclude + 1
+
+
+def test_saber_mjcf_refuses_a_model_without_the_excluded_bodies(tmp_path):
+    src = tmp_path / "g1.xml"
+    src.write_text(WRIST_MJCF.replace('"right_elbow_link"', '"right_forearm"'))
+    with pytest.raises(ValueError, match="right_elbow_link"):
+        mtc_plant.write_saber_mjcf(src, tmp_path / "g1_saber.xml")
 
 
 def test_saber_urdf_adds_the_fixed_saber_link_under_the_right_wrist():
@@ -260,3 +299,37 @@ def test_mtc_saber_urdf_matches_the_mjlab_scene_to_its_printed_precision(plants)
                                rtol=1e-5)
     np.testing.assert_allclose(np.array(inertial.find("origin").get("xyz").split(), float), mjlab.body_ipos[b],
                                atol=1e-5)
+
+
+# parry_seconde_v7 reference frame 52, where Unitree's forearm and hand capsules overlap most
+# (3.9 mm); docs/mtc.md, "Forearm-hand contact excluded".
+SECONDE_WRIST = {"right_wrist_roll_joint": 1.743, "right_wrist_pitch_joint": -1.396, "right_wrist_yaw_joint": -1.333}
+
+
+def _mesh_hull_distance(model, joints: dict[str, float], body1: str, body2: str) -> float:
+    import mujoco
+
+    data = mujoco.MjData(model)
+    for name, q in joints.items():
+        data.qpos[model.joint(name).qposadr[0]] = q
+    mujoco.mj_kinematics(model, data)
+    meshes = lambda b: [g for g in range(model.ngeom) if model.geom_bodyid[g] == model.body(b).id
+                        and model.geom_type[g] == mujoco.mjtGeom.mjGEOM_MESH]
+    # MuJoCo measures meshes as their convex hulls, which contain the meshes: a lower bound on
+    # the distance between the parts themselves.
+    return min(mujoco.mj_geomDistance(model, data, a, b, 0.2, np.zeros(6)) for a in meshes(body1) for b in meshes(body2))
+
+
+def test_saber_plant_has_no_forearm_hand_contact_where_the_meshes_are_clear(tmp_path):
+    import mujoco
+
+    if not mtc_plant.ROOTFS_G1_MJCF.is_file():
+        pytest.skip(f"needs {mtc_plant.ROOTFS_G1_MJCF} (docs/mtc.md)")
+    upstream = mujoco.MjModel.from_xml_path(str(mtc_plant.ROOTFS_G1_MJCF))
+    plant = mujoco.MjModel.from_xml_path(str(mtc_plant.write_saber_mjcf(mtc_plant.ROOTFS_G1_MJCF,
+                                                                        tmp_path / "g1_saber.xml")))
+    # If Unitree's capsules stop overlapping here, or the meshes come closer, the exclusion's
+    # justification has changed and must be re-checked.
+    assert FOREARM_HAND in _contact_body_pairs(upstream, SECONDE_WRIST)
+    assert _mesh_hull_distance(plant, SECONDE_WRIST, *FOREARM_HAND) > 0.015
+    assert FOREARM_HAND not in _contact_body_pairs(plant, SECONDE_WRIST)

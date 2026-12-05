@@ -36,6 +36,12 @@ BASE_URDF = MTC_DIR / "g1_mujoco.urdf"  # xacro robot.xacro robot_type:=g1 simul
 MODELS_DIR = MTC_DIR / "models"
 SABER_MJCF_NAME = "g1_saber.xml"
 SABER_URDF_NAME = "g1_saber.urdf"
+# g1.xml's forearm and hand capsules (hand radius 0.05, mjlab's 0.035) overlap by up to 7.9 mm (tierce_high; seconde 3.9) at
+# the reference wrists of five saber parries, while the convex hulls of the two links' meshes
+# stay at least 20 mm apart; mjlab's capsules, which every policy trained on, never touch over
+# the whole wrist range. Only this body pair is excluded: every other contact stays Unitree's
+# (docs/mtc.md, "Forearm-hand contact excluded").
+SABER_CONTACT_EXCLUDES = (("right_elbow_link", "right_wrist_yaw_link"),)
 
 
 class PlantError(ValueError):
@@ -99,6 +105,7 @@ def write_saber_mjcf(g1_xml: Path, out: Path) -> Path:
     root = tree.getroot()
     parent = next(b for b in root.iter("body") if b.get("name") == PARENT_BODY)
     parent.append(saber)
+    _add_contact_excludes(root, SABER_CONTACT_EXCLUDES, g1_xml)
     compiler = root.find("compiler")
     if compiler is None:
         compiler = ET.Element("compiler")
@@ -110,6 +117,21 @@ def write_saber_mjcf(g1_xml: Path, out: Path) -> Path:
     out.parent.mkdir(parents=True, exist_ok=True)
     tree.write(out, encoding="unicode")
     return out
+
+
+def _add_contact_excludes(root: ET.Element, pairs: tuple[tuple[str, str], ...], source: Path) -> None:
+    bodies = {b.get("name") for b in root.iter("body")}
+    for pair in pairs:
+        missing = [name for name in pair if name not in bodies]
+        if missing:
+            # A renamed link would otherwise turn the exclusion into a MuJoCo load error in the
+            # rootfs, or silently into a no-op if it were matched loosely.
+            raise ValueError(f"{source} has no body {', '.join(missing)} for the contact exclusion {pair}")
+    contact = root.find("contact")
+    if contact is None:
+        contact = ET.SubElement(root, "contact")
+    for body1, body2 in pairs:
+        ET.SubElement(contact, "exclude", body1=body1, body2=body2)
 
 
 def saber_urdf(base_urdf: str) -> str:

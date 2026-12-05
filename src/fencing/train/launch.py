@@ -32,7 +32,10 @@ def add_arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--num-envs", type=int, default=4096)
     parser.add_argument("--task", default=paths.TRACKING_TASK)
     parser.add_argument("--resume", help="run dir/name to resume from (loads its latest or --checkpoint)")
-    parser.add_argument("--checkpoint", help="checkpoint to resume from (iteration or model_<N>.pt)")
+    parser.add_argument("--checkpoint", help="checkpoint to resume or warm-start from (iteration or model_<N>.pt)")
+    parser.add_argument("--warm-start", metavar="RUN",
+                        help="start from this run's weights (any task with the same observations), rescaled to "
+                             "--task's action scale; iterations count from 0 (fencing.train.warm_start)")
     parser.add_argument("--input-fps", type=float, default=30.0, help="CSV frame rate (CSV input only)")
     parser.add_argument("--foreground", action="store_true", help="train in this process")
     parser.add_argument("--log-root", type=Path, default=paths.RUNS_LOG_ROOT)
@@ -91,7 +94,12 @@ def train_foreground(args: argparse.Namespace, motion_npz: Path, motion_csv: Pat
         cfg.agent.max_iterations = args.iterations
 
     resume_from = None
-    if args.resume:
+    warm_start_source = None
+    if args.warm_start:
+        source_run = naming.resolve_run_dir(args.warm_start, args.log_root)
+        warm_start_source = (source_run, naming.resolve_checkpoint(source_run, args.checkpoint))
+        resume_from = warm_start_source[1]
+    elif args.resume:
         resume_dir = naming.resolve_run_dir(args.resume, args.log_root)
         resume_from = naming.resolve_checkpoint(resume_dir, args.checkpoint)
         cfg.agent.resume = True
@@ -105,9 +113,20 @@ def train_foreground(args: argparse.Namespace, motion_npz: Path, motion_csv: Pat
     log_dir = (Path(cfg.log_root) / cfg.agent.experiment_name).resolve() / (
         datetime.now().strftime("%Y-%m-%d_%H-%M-%S") + f"_{run_name}"
     )
+    extra = {}
+    if warm_start_source:
+        from fencing.train import warm_start
+
+        # The rescaled checkpoint lives in the new run dir, and mjlab resumes from it there.
+        warm_file, extra["warm_start"] = warm_start.prepare(*warm_start_source, cfg.env, log_dir)
+        cfg.agent.resume = True
+        # mjlab matches both with re.match (a prefix match), hence the "$".
+        cfg.agent.load_run = re.escape(log_dir.name) + "$"
+        cfg.agent.load_checkpoint = re.escape(warm_file.name) + "$"
+        print(f"[run] warm start from {warm_start_source[1]} -> {warm_file}", flush=True)
     record = provenance.build_run_record(
         run_name=run_name, task=args.task, motion_npz=motion_npz, motion_csv=motion_csv,
-        iterations=cfg.agent.max_iterations, num_envs=args.num_envs, resume_from=resume_from,
+        iterations=cfg.agent.max_iterations, num_envs=args.num_envs, resume_from=resume_from, extra=extra,
     )
     print(f"[run] run.json -> {provenance.write_run_json(log_dir, record)}", flush=True)
 
@@ -124,6 +143,10 @@ def run(args: argparse.Namespace) -> int:
     run_name = resolve_run_name(naming.motion_name_from_path(motion_npz), args.name)
     if args.num_envs <= 0:
         raise ValueError(f"--num-envs must be positive, got {args.num_envs}")
+    if args.warm_start and args.resume:
+        raise ValueError("--warm-start and --resume are two ways to start from a checkpoint: pass one")
+    if args.checkpoint and not (args.warm_start or args.resume):
+        raise ValueError("--checkpoint names a checkpoint of the --resume or --warm-start run: pass one of them")
     if not args.foreground:
         passthrough = [str(motion_npz), "--name", run_name, "--num-envs", str(args.num_envs),
                        "--task", args.task, "--log-root", str(args.log_root)]
@@ -131,6 +154,8 @@ def run(args: argparse.Namespace) -> int:
             passthrough += ["--iterations", str(args.iterations)]
         if args.resume:
             passthrough += ["--resume", args.resume]
+        if args.warm_start:
+            passthrough += ["--warm-start", args.warm_start]
         if args.checkpoint:
             passthrough += ["--checkpoint", args.checkpoint]
         return spawn_background(passthrough, run_name)

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import math
 from types import SimpleNamespace
 
 import pytest
@@ -81,6 +82,87 @@ def test_summary_line_handles_missing_metrics():
     assert "success 0.5 (8 envs)" in line
     assert "body 3.12 cm" in line
     assert "blade n/a" in line
+
+
+def _eval_args(*argv):
+    import argparse
+
+    parser = argparse.ArgumentParser()
+    evaluate.add_arguments(parser)
+    return parser.parse_args(["some_run", *argv])
+
+
+def test_probe_options_default_to_off():
+    args = _eval_args()
+    assert args.saber_mass_kg is None and args.push_scale is None
+    assert evaluate.probe_option_errors(evaluate.ALL_PASSES, args.saber_mass_kg, args.push_scale) == []
+
+
+def test_probe_options_parse_as_floats():
+    args = _eval_args("--saber-mass-kg", "0.75", "--push-scale", "1.5")
+    assert args.saber_mass_kg == 0.75 and args.push_scale == 1.5
+
+
+@pytest.mark.parametrize("value", [0.0, -0.5, float("nan"), float("inf")])
+def test_probe_options_must_be_positive_and_finite(value):
+    with pytest.raises(ValueError, match="--push-scale must be a positive finite number"):
+        evaluate.positive_finite("--push-scale", value)
+
+
+def test_a_probe_option_without_its_pass_is_refused_before_mjlab_loads():
+    # evaluate() would import torch/mjlab after this check; the fencing venv has neither.
+    with pytest.raises(ValueError, match="--saber-mass-kg 0.5 needs the saber_mass pass"):
+        evaluate.evaluate(_eval_args("--passes", "push", "--saber-mass-kg", "0.5"))
+    with pytest.raises(ValueError, match="--push-scale 2.0 needs the push pass"):
+        evaluate.evaluate(_eval_args("--passes", "saber_mass", "--push-scale", "2"))
+    with pytest.raises(ValueError, match="--saber-mass-kg must be a positive"):
+        evaluate.evaluate(_eval_args("--passes", "saber_mass", "--saber-mass-kg", "0"))
+
+
+def test_scaled_velocity_range_scales_every_axis_and_leaves_the_input_alone():
+    training = {"x": (-0.5, 0.5), "y": (-0.5, 0.5), "z": (-0.2, 0.2), "yaw": (-0.78, 0.78)}
+    doubled = evaluate.scaled_velocity_range(training, 2.0)
+    assert doubled == {"x": (-1.0, 1.0), "y": (-1.0, 1.0), "z": (-0.4, 0.4), "yaw": (-1.56, 1.56)}
+    assert training["x"] == (-0.5, 0.5)
+
+
+@pytest.mark.parametrize("mass", [0.12, 0.2, 0.35, 0.5, 0.75, 1.0])
+def test_fixed_mass_alpha_inverts_the_pseudo_inertia_mass_scale(mass):
+    alpha = evaluate.fixed_mass_alpha(mass, 0.2)
+    assert 0.2 * math.exp(2 * alpha) == pytest.approx(mass)
+
+
+def test_fixed_mass_alpha_matches_the_saber_task_training_range_endpoints():
+    pytest.importorskip("mujoco")
+    from fencing.saber.mjlab_task import saber_alpha_range
+    from fencing.saber.spec import MASS_RANDOMIZATION_KG, NOMINAL_SABER
+
+    low, high = saber_alpha_range()
+    assert evaluate.fixed_mass_alpha(MASS_RANDOMIZATION_KG[0], NOMINAL_SABER.total_mass) == pytest.approx(low)
+    assert evaluate.fixed_mass_alpha(MASS_RANDOMIZATION_KG[1], NOMINAL_SABER.total_mass) == pytest.approx(high)
+
+
+NOMINAL_INERTIA = (5.2325e-05, 1.3945525e-02, 1.3932775e-02)
+
+
+def test_check_saber_mass_accepts_a_correct_read_back_in_any_principal_order():
+    scale = 0.75 / 0.2
+    # pseudo_inertia re-diagonalizes: the principal moments can come back sorted.
+    inertias = [sorted(i * scale for i in NOMINAL_INERTIA)] * 3
+    measured = evaluate.check_saber_mass([0.75, 0.75, 0.7501], inertias, 0.2, NOMINAL_INERTIA, 0.75)
+    assert measured["saber_mass_kg_measured"] == [0.75, 0.7501]
+    assert measured["saber_inertia_scale_measured"] == pytest.approx([scale, scale])
+
+
+def test_check_saber_mass_refuses_a_sim_still_at_the_nominal_saber():
+    """The failure the probe guards against: asking for 0.75 kg and simulating 0.20 kg."""
+    with pytest.raises(ValueError, match=r"0\.2-0\.2 kg, not the requested 0\.75 kg"):
+        evaluate.check_saber_mass([0.2, 0.2], [NOMINAL_INERTIA] * 2, 0.2, NOMINAL_INERTIA, 0.75)
+
+
+def test_check_saber_mass_refuses_mass_scaled_without_inertia():
+    with pytest.raises(ValueError, match="saber inertia read back"):
+        evaluate.check_saber_mass([0.5, 0.5], [NOMINAL_INERTIA] * 2, 0.2, NOMINAL_INERTIA, 0.5)
 
 
 def test_mjlab_gap_diffs_shared_metrics(tmp_path):

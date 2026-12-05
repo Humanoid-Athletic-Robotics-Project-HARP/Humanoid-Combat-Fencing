@@ -462,3 +462,24 @@ def test_blade_paths_refuses_a_recipe_that_disagrees_with_itself(tmp_path):
     (tmp_path / "r.toml").write_text(text)
     with pytest.raises(rebuild.RecipeError, match="blade_path"):
         rebuild.blade_paths(rebuild.load_recipe(tmp_path / "r.toml"))
+
+
+def test_warm_start_tag_starts_each_motion_from_its_own_run_under_that_tag(queue_dirs, capsys, tmp_path):
+    csv = queue_dirs / "thrust_v8.csv"
+    csv.write_text("")
+    code = pipeline.main(["--dry-run", "queue", str(csv), "--task", pipeline.SABER_TASK, "--tag", "saberft",
+                          "--iterations", "1500", "--warm-start-tag", "nosaber"])
+    train = next(line for line in capsys.readouterr().out.splitlines() if "train run" in line)
+    assert code == 0
+    assert "--name thrust_v8_saberft " in train and "--iterations 1500 " in train
+    assert train.endswith("--foreground --warm-start thrust_v8_nosaber")
+    without = pipeline.train_args(csv, "thrust_v8_pipe", pipeline.SABER_TASK, _queue_args())
+    assert "--warm-start" not in without
+
+    log_md = tmp_path / "log.md"
+    log_md.write_text("| | | | | | | | |\n")
+    result = pipeline.new_result(csv, _queue_args(warm_start_tag="nosaber"), pipeline.SABER_TASK, "thrust_v8_saberft")
+    assert result["warm_start"] == "thrust_v8_nosaber"
+    pipeline.append_log_row(result, log_md)
+    assert "warm start from `thrust_v8_nosaber`" in log_md.read_text()
+    assert "warm_start" not in pipeline.new_result(csv, _queue_args(), pipeline.SABER_TASK)

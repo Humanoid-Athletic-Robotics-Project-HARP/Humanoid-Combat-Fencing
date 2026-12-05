@@ -15,6 +15,11 @@ Passes (docs/evaluation.md):
     friction    + mjlab's foot_friction startup event (per-env friction in --friction-range)
     saber_mass  + the saber task's saber_mass startup event (saber task only)
 
+Out-of-range probes (opt-in; without them the passes and the JSON are exactly as above):
+    --saber-mass-kg M   the saber_mass pass with every env's saber at M kg (mass and inertia
+                        scaled together, as the training DR does), read back from the sim
+    --push-scale S      the push pass with every axis of the training velocity range times S
+
 Output: paths.EVAL/<run dir>/<checkpoint>/metrics.json, plus a PASS/FAIL against the
 provisional thresholds in fencing.train.thresholds.
 """
@@ -23,6 +28,7 @@ from __future__ import annotations
 
 import argparse
 import copy
+import math
 import time
 from pathlib import Path
 
@@ -62,6 +68,11 @@ def add_arguments(parser: argparse.ArgumentParser) -> None:
                         help="hold the last reference frame this long to measure recovery (0: skip)")
     parser.add_argument("--friction-range", type=float, nargs=2, default=None, metavar=("LOW", "HIGH"),
                         help="foot friction range for the friction pass (default: the training range)")
+    parser.add_argument("--saber-mass-kg", type=float, default=None, metavar="M",
+                        help="saber_mass pass with a fixed saber mass of M kg in every env, mass and inertia "
+                             "scaled together (default: the training range)")
+    parser.add_argument("--push-scale", type=float, default=None, metavar="S",
+                        help="push pass with the training push velocity range times S on every axis (default: 1)")
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--device", help="default: cuda:0 if available")
     parser.add_argument("--out", type=Path, help="output JSON (default: paths.EVAL/<run>/<checkpoint>/metrics.json)")
@@ -87,8 +98,63 @@ def hold_last_frame(command, last_frame: int) -> None:
     command._update_command = update
 
 
-def configure_pass(name: str, task: str, seed: int, friction_range: tuple[float, float] | None):
-    """env_cfg editor for one pass; robustness terms are copied from the training config."""
+def positive_finite(option: str, value: float | None) -> float | None:
+    """`value` unchanged if it is None or a positive finite number; else ValueError naming `option`."""
+    if value is not None and not (math.isfinite(value) and value > 0):
+        raise ValueError(f"{option} must be a positive finite number, got {value!r}")
+    return value
+
+
+def scaled_velocity_range(velocity_range: dict[str, tuple[float, float]],
+                          scale: float) -> dict[str, tuple[float, float]]:
+    """push_by_setting_velocity's per-axis ranges times `scale`. Every axis, linear and angular,
+    so each sampled kick is the training kick's twist scaled by `scale` (same direction law)."""
+    return {axis: (float(low) * scale, float(high) * scale) for axis, (low, high) in velocity_range.items()}
+
+
+def fixed_mass_alpha(mass_kg: float, nominal_kg: float) -> float:
+    """dr.pseudo_inertia's alpha for a saber of `mass_kg`: it scales mass and inertia by exp(2*alpha)."""
+    positive_finite("saber mass", mass_kg)
+    positive_finite("nominal saber mass", nominal_kg)
+    return 0.5 * math.log(mass_kg / nominal_kg)
+
+
+# The fixed-mass probe must fail loudly rather than score a saber of the wrong weight; float32
+# round-trips through exp/log and the Cholesky/eigendecomposition in pseudo_inertia stay well under this.
+SABER_MASS_RTOL = 1e-3
+
+
+def check_saber_mass(masses_kg, inertias, nominal_kg: float, nominal_inertia, target_kg: float,
+                     rtol: float = SABER_MASS_RTOL) -> dict:
+    """Read-back of the saber's per-env mass and principal inertia against a fixed `target_kg`.
+
+    Inertia must scale by the same factor as mass (uniform density change). pseudo_inertia
+    rediagonalizes, so its principal moments may come back in another order: compare sorted.
+    Returns the measured ranges for the report; ValueError if any env is off by more than rtol.
+    """
+    masses = np.asarray(masses_kg, dtype=np.float64).reshape(-1)
+    inertias = np.sort(np.asarray(inertias, dtype=np.float64).reshape(len(masses), 3), axis=-1)
+    nominal = np.sort(np.asarray(nominal_inertia, dtype=np.float64).reshape(3))
+    scale = target_kg / nominal_kg
+    worst_mass = float(np.max(np.abs(masses - target_kg)))
+    if worst_mass > rtol * target_kg:
+        raise ValueError(f"saber mass read back from the sim is {masses.min():.6g}-{masses.max():.6g} kg, "
+                         f"not the requested {target_kg} kg (worst env off by {worst_mass:.3g} kg)")
+    inertia_scale = inertias / nominal
+    worst_inertia = float(np.max(np.abs(inertia_scale - scale)))
+    if worst_inertia > rtol * scale:
+        raise ValueError(f"saber inertia read back from the sim is {inertia_scale.min():.6g}-{inertia_scale.max():.6g}"
+                         f" x nominal, not the {scale:.6g} x that a {target_kg} kg saber needs")
+    return {
+        "saber_mass_kg_measured": [float(masses.min()), float(masses.max())],
+        "saber_inertia_scale_measured": [float(inertia_scale.min()), float(inertia_scale.max())],
+    }
+
+
+def configure_pass(name: str, task: str, seed: int, friction_range: tuple[float, float] | None,
+                   saber_mass_kg: float | None = None, push_scale: float | None = None):
+    """env_cfg editor for one pass; robustness terms are copied from the training config.
+    `saber_mass_kg` fixes the saber_mass pass's mass, `push_scale` scales the push pass."""
     from mjlab.tasks.registry import load_env_cfg
 
     from fencing.train import mjlab_env
@@ -102,7 +168,10 @@ def configure_pass(name: str, task: str, seed: int, friction_range: tuple[float,
             env_cfg.events.pop(event, None)
         env_cfg.observations["actor"].enable_corruption = False
         if name == "push":
-            env_cfg.events["push_robot"] = copy.deepcopy(train_cfg.events["push_robot"])
+            event = copy.deepcopy(train_cfg.events["push_robot"])
+            if push_scale is not None:
+                event.params["velocity_range"] = scaled_velocity_range(event.params["velocity_range"], push_scale)
+            env_cfg.events["push_robot"] = event
         elif name == "obs_noise":
             env_cfg.observations["actor"].enable_corruption = True
             env_cfg.events["encoder_bias"] = copy.deepcopy(train_cfg.events["encoder_bias"])
@@ -112,7 +181,14 @@ def configure_pass(name: str, task: str, seed: int, friction_range: tuple[float,
                 event.params["ranges"] = tuple(friction_range)
             env_cfg.events["foot_friction"] = event
         elif name == "saber_mass":
-            env_cfg.events["saber_mass"] = copy.deepcopy(train_cfg.events["saber_mass"])
+            event = copy.deepcopy(train_cfg.events["saber_mass"])
+            if saber_mass_kg is not None:
+                from fencing.saber.spec import NOMINAL_SABER
+
+                # Same event and parameterization as training, with a zero-width range.
+                alpha = fixed_mass_alpha(saber_mass_kg, NOMINAL_SABER.total_mass)
+                event.params["alpha_range"] = (alpha, alpha)
+            env_cfg.events["saber_mass"] = event
 
     return configure, train_cfg
 
@@ -129,9 +205,35 @@ def _np(tensor) -> np.ndarray:
     return tensor.detach().cpu().numpy().astype(np.float64)
 
 
+def probe_option_errors(passes, saber_mass_kg: float | None, push_scale: float | None) -> list[str]:
+    """A probe option whose pass is not run would leave the report looking like a probe that
+    was never made: refuse it instead."""
+    errors = []
+    if saber_mass_kg is not None and "saber_mass" not in passes:
+        errors.append(f"--saber-mass-kg {saber_mass_kg} needs the saber_mass pass (passes: {list(passes)})")
+    if push_scale is not None and "push" not in passes:
+        errors.append(f"--push-scale {push_scale} needs the push pass (passes: {list(passes)})")
+    return errors
+
+
+def measured_saber_mass(base, target_kg: float) -> dict:
+    """check_saber_mass on the saber body of the running sim (per-env model fields)."""
+    import mujoco
+
+    from fencing.saber.spec import SABER_BODY
+    from fencing.sim2sim.observation import resolve_id
+
+    host = base.sim.mj_model  # compiled spec: the nominal saber, untouched by startup events
+    body = resolve_id(host, mujoco.mjtObj.mjOBJ_BODY, SABER_BODY)
+    masses = _np(base.sim.model.body_mass).reshape(-1, host.nbody)[:, body]
+    inertias = _np(base.sim.model.body_inertia).reshape(-1, host.nbody, 3)[:, body]
+    return check_saber_mass(masses, inertias, float(host.body_mass[body]), host.body_inertia[body], target_kg)
+
+
 def evaluate_pass(name: str, task: str, motion_file: Path, checkpoint: Path, num_envs: int, device: str,
                   seconds: float | None, hold_seconds: float, seed: int,
-                  friction_range: tuple[float, float] | None, run_dir: Path | None = None) -> dict:
+                  friction_range: tuple[float, float] | None, run_dir: Path | None = None,
+                  saber_mass_kg: float | None = None, push_scale: float | None = None) -> dict:
     import mujoco
     import torch
 
@@ -140,13 +242,31 @@ def evaluate_pass(name: str, task: str, motion_file: Path, checkpoint: Path, num
     from fencing.sim2sim.rollout import find_site, tip_offset_in_body
     from fencing.train import metrics, mjlab_env
 
-    configure, train_cfg = configure_pass(name, task, seed, friction_range)
+    saber_mass_kg = saber_mass_kg if name == "saber_mass" else None
+    push_scale = push_scale if name == "push" else None
+    configure, train_cfg = configure_pass(name, task, seed, friction_range,
+                                          saber_mass_kg=saber_mass_kg, push_scale=push_scale)
     if not pass_available(name, train_cfg):
+        if saber_mass_kg is not None or push_scale is not None:
+            raise ValueError(f"task {task} has no {name} randomization to probe "
+                             f"(--saber-mass-kg {saber_mass_kg}, --push-scale {push_scale})")
         return {"skipped": f"task {task} has no {name} randomization"}
     started = time.time()
     env, env_cfg, agent_cfg = mjlab_env.make_env(task, motion_file, num_envs, play=True, device=device,
                                                  configure=configure, run_dir=run_dir)
     try:
+        probe: dict = {}
+        if saber_mass_kg is not None:
+            probe = {"saber_mass_kg": saber_mass_kg, **measured_saber_mass(env.unwrapped, saber_mass_kg),
+                     "description": (f"nominal + saber_mass fixed at {saber_mass_kg} kg in every env "
+                                     "(mass and inertia scaled together)")}
+            print(f"[eval:{name}] saber mass read back from the sim: {probe['saber_mass_kg_measured']} kg, "
+                  f"inertia x{probe['saber_inertia_scale_measured']}", flush=True)
+        if push_scale is not None:
+            probe = {"push_scale": push_scale,
+                     "push_velocity_range": {axis: list(r) for axis, r in
+                                             env_cfg.events["push_robot"].params["velocity_range"].items()},
+                     "description": f"nominal + push_robot (training velocity ranges x{push_scale}, every 1-3 s)"}
         policy = mjlab_env.load_runner(env, task, agent_cfg, checkpoint, device).get_inference_policy(device=device)
         base = env.unwrapped
         command = base.command_manager.get_term("motion")
@@ -253,6 +373,7 @@ def evaluate_pass(name: str, task: str, motion_file: Path, checkpoint: Path, num
             result["final_pelvis_speed_m_s"] = float(final_speed[active].mean())
         if key_frames:
             result["key_frames"] = key_frames.report()
+        result.update(probe)
         return result
     finally:
         env.close()
@@ -273,16 +394,23 @@ def summary_line(nominal: dict) -> str:
 
 
 def evaluate(args: argparse.Namespace) -> tuple[dict, Path]:
+    if args.passes:
+        passes = list(args.passes)
+    else:
+        passes = ["nominal"] if args.no_robustness else list(ALL_PASSES)
+    # Checked before mjlab loads, so a mistyped probe fails in a second, not after env setup.
+    saber_mass_kg = positive_finite("--saber-mass-kg", args.saber_mass_kg)
+    push_scale = positive_finite("--push-scale", args.push_scale)
+    errors = probe_option_errors(passes, saber_mass_kg, push_scale)
+    if errors:
+        raise ValueError("; ".join(errors))
+
     from fencing.train import mjlab_env
 
     run_dir, checkpoint = mjlab_env.resolve(args.run, args.checkpoint)
     task = args.task or mjlab_env.run_task(run_dir)
     motion_file = (args.motion.expanduser() if args.motion else mjlab_env.run_motion_file(run_dir))
     device = args.device or mjlab_env.default_device()
-    if args.passes:
-        passes = list(args.passes)
-    else:
-        passes = ["nominal"] if args.no_robustness else list(ALL_PASSES)
     report: dict = {
         "kind": "mjlab_eval",
         "run_dir": str(run_dir),
@@ -297,12 +425,17 @@ def evaluate(args: argparse.Namespace) -> tuple[dict, Path]:
         "nominal": None,
         "robustness": {},
     }
+    # Only when asked for, so a default eval's JSON keeps exactly its old keys.
+    if saber_mass_kg is not None:
+        report["saber_mass_kg"] = saber_mass_kg
+    if push_scale is not None:
+        report["push_scale"] = push_scale
     for name in passes:
         num_envs = args.num_envs if name == "nominal" else (args.robustness_num_envs or args.num_envs)
         print(f"[eval] pass {name}: {num_envs} envs ({PASS_DESCRIPTIONS[name]})", flush=True)
         result = evaluate_pass(name, task, motion_file, checkpoint, num_envs, device, args.seconds,
                                args.hold_seconds, args.seed, tuple(args.friction_range) if args.friction_range else None,
-                               run_dir=run_dir)
+                               run_dir=run_dir, saber_mass_kg=saber_mass_kg, push_scale=push_scale)
         if name == "nominal":
             report["nominal"] = result
         else:

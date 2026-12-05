@@ -223,7 +223,8 @@ def append_log_row(result: dict, log_md: Path = paths.DOCS_DIR / "log.md") -> No
         commit=result.get("commit", "?"),
         run=run_dir.name,
         res=summarize_result(result),
-        notes=f"`fencing pipeline train`, task {result['task']}, {result['iterations']} it, {result['num_envs']} envs",
+        notes=(f"`fencing pipeline train`, task {result['task']}, {result['iterations']} it, {result['num_envs']} envs"
+               + (f", warm start from `{result['warm_start']}`" if result.get("warm_start") else "")),
     )
     text = log_md.read_text(encoding="utf-8")
     placeholder = "| | | | | | | | |"
@@ -235,8 +236,14 @@ def append_log_row(result: dict, log_md: Path = paths.DOCS_DIR / "log.md") -> No
 
 
 def train_args(csv: Path, run_name: str, task: str, args: argparse.Namespace) -> list[str]:
-    return ["train", "run", str(csv), "--name", run_name, "--task", task, "--num-envs", str(args.num_envs),
-            "--iterations", str(args.iterations), "--foreground"]
+    cmd = ["train", "run", str(csv), "--name", run_name, "--task", task, "--num-envs", str(args.num_envs),
+           "--iterations", str(args.iterations), "--foreground"]
+    warm_tag = getattr(args, "warm_start_tag", None)
+    if warm_tag:  # the same motion file's run under that tag, e.g. thrust_v8_nosaber for thrust_v8.csv
+        from fencing.train.naming import motion_name_from_path
+
+        cmd += ["--warm-start", f"{motion_name_from_path(csv)}_{warm_tag}"]
+    return cmd
 
 
 def export_args(run_dir: Path | str, ckpt: str) -> list[str]:
@@ -257,9 +264,12 @@ def new_result(csv: Path, args: argparse.Namespace, task: str | None = None, run
 
     motion = motion_name_from_path(csv)
     task = task or (args.task if args.task != "auto" else task_for(motion))
-    return {"motion": motion, "csv": str(csv), "task": task, "run_name": run_name or make_run_name(motion, args.tag),
-            "iterations": args.iterations, "num_envs": args.num_envs, "commit": git_short_sha(),
-            "started": datetime.now().isoformat(timespec="seconds"), "stages": {}}
+    result = {"motion": motion, "csv": str(csv), "task": task, "run_name": run_name or make_run_name(motion, args.tag),
+              "iterations": args.iterations, "num_envs": args.num_envs, "commit": git_short_sha(),
+              "started": datetime.now().isoformat(timespec="seconds"), "stages": {}}
+    if getattr(args, "warm_start_tag", None):
+        result["warm_start"] = f"{motion}_{args.warm_start_tag}"
+    return result
 
 
 def train_one(csv: Path, args: argparse.Namespace, log_path: Path | None = None, task: str | None = None,
@@ -671,6 +681,9 @@ def _add_train_options(p: argparse.ArgumentParser, iterations: int = 5000) -> No
     p.add_argument("--eval-envs", type=int, default=1024, help="episodes per eval pass (default 1024)")
     p.add_argument("--task", default="auto", help="task id, or auto (saber task for bladework motions)")
     p.add_argument("--tag", default="pipe", help="run version tag: run name <motion>_<tag> (default pipe)")
+    p.add_argument("--warm-start-tag", metavar="TAG",
+                   help="start each motion from its own run <motion>_<TAG> (e.g. nosaber) instead of from "
+                        "scratch; --iterations then counts the new run's iterations (fencing.train.warm_start)")
     p.add_argument("--no-log", action="store_true", help="don't append rows to docs/log.md")
 
 
