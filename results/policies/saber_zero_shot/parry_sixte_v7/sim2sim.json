@@ -1,0 +1,213 @@
+{
+  "kind": "sim2sim",
+  "export_dir": "/home/nathan/hcf-data/eval/saber_zero_shot/parry_sixte_v7",
+  "onnx": "/home/nathan/hcf-data/eval/saber_zero_shot/parry_sixte_v7/policy.onnx",
+  "scene_xml": "/home/nathan/hcf-data/eval/saber_zero_shot/parry_sixte_v7/scene/scene.xml",
+  "run_dir": "/home/nathan/hcf-data/runs/rsl_rl/g1_tracking/2026-11-13_11-48-25_parry_sixte_v7_nosaber",
+  "checkpoint": "/home/nathan/hcf-data/runs/rsl_rl/g1_tracking/2026-11-13_11-48-25_parry_sixte_v7_nosaber/model_2999.pt",
+  "iteration": 2999,
+  "task": "Fencing-Tracking-Flat-G1-Saber",
+  "simulator": "mujoco (CPU, python bindings)",
+  "reference_source": "onnx",
+  "pd_mode": "actuator",
+  "metadata_full_precision": true,
+  "gains_vs_metadata": {
+    "kp_max_abs_diff": 4.6195748577559925e-05,
+    "kd_max_abs_diff": 4.3134151539447885e-06
+  },
+  "physics": {
+    "timestep": 0.005,
+    "decimation": 4,
+    "step_dt": 0.02,
+    "integrator": 3
+  },
+  "motion_frames": 200,
+  "motion_steps": 200,
+  "hold_steps": 100,
+  "truncated": false,
+  "steps_run": 300,
+  "terminated_at_step": null,
+  "terminated_at_s": null,
+  "termination_terms": [],
+  "has_blade": true,
+  "video": "/home/nathan/hcf-data/eval/saber_zero_shot/parry_sixte_v7/sim2sim.mp4",
+  "nominal": {
+    "num_episodes": 1,
+    "success_rate": 1.0,
+    "window_success_rate": 1.0,
+    "recovery_rate": 1.0,
+    "joint_angle_error_rad": 0.07063238006851227,
+    "body_pos_error_m": 0.015305740837024674,
+    "body_pos_error_global_m": 0.03179424925672321,
+    "per_body_pos_error_m": {
+      "pelvis": 0.0030179375431189383,
+      "left_hip_roll_link": 0.0061974685851859035,
+      "left_knee_link": 0.025163443596055556,
+      "left_ankle_roll_link": 0.03665274553237207,
+      "right_hip_roll_link": 0.008349905028872298,
+      "right_knee_link": 0.019234843301999063,
+      "right_ankle_roll_link": 0.03461833878416932,
+      "torso_link": 0.002405600368784073,
+      "left_shoulder_roll_link": 0.006471791921343066,
+      "left_elbow_link": 0.013876983855609572,
+      "left_wrist_yaw_link": 0.017269394191532884,
+      "right_shoulder_roll_link": 0.005679322158982281,
+      "right_elbow_link": 0.012344603123560956,
+      "right_wrist_yaw_link": 0.022997993726759532
+    },
+    "anchor_pos_error_m": 0.03634369361536255,
+    "anchor_ori_error_rad": 0.02401679258772655,
+    "foot_slip_m_s": 0.0031590506914754473,
+    "foot_slip_samples": 400,
+    "blade_tip_error_m": 0.298145597482932,
+    "blade_tip_error_global_m": 0.2941816437320299,
+    "blade_tip_error_max_m": 0.5569222186701707,
+    "blade_key_frames": [
+      45
+    ],
+    "blade_tip_error_key_m": 0.3173234948987314,
+    "blade_tip_error_key_global_m": 0.3226026150288451,
+    "ground_z_m": 0.03502360321581364,
+    "scored_steps": 200,
+    "final_pelvis_height_error_m": 0.0005696394296406115,
+    "final_pelvis_speed_m_s": 0.0001661876694326143
+  },
+  "gap_vs_mjlab": {
+    "metrics_json": "/home/nathan/hcf-data/eval/saber_zero_shot/parry_sixte_v7/metrics.json",
+    "mjlab_seconds": null,
+    "mjlab_num_envs": 1024,
+    "metrics": {
+      "success_rate": {
+        "mjlab": 1.0,
+        "mujoco": 1.0,
+        "diff": 0.0
+      },
+      "joint_angle_error_rad": {
+        "mjlab": 0.07436469668639027,
+        "mujoco": 0.07063238006851227,
+        "diff": -0.003732316617877998
+      },
+      "body_pos_error_m": {
+        "mjlab": 0.01784087460591608,
+        "mujoco": 0.015305740837024674,
+        "diff": -0.0025351337688914073
+      },
+      "body_pos_error_global_m": {
+        "mjlab": 0.03634218735570892,
+        "mujoco": 0.03179424925672321,
+        "diff": -0.00454793809898571
+      },
+      "anchor_pos_error_m": {
+        "mjlab": 0.03245538372596751,
+        "mujoco": 0.03634369361536255,
+        "diff": 0.0038883098893950363
+      },
+      "anchor_ori_error_rad": {
+        "mjlab": 0.02888878035469387,
+        "mujoco": 0.02401679258772655,
+        "diff": -0.004871987766967321
+      },
+      "foot_slip_m_s": {
+        "mjlab": 0.006687543486670181,
+        "mujoco": 0.0031590506914754473,
+        "diff": -0.003528492795194734
+      },
+      "recovery_rate": {
+        "mjlab": 1.0,
+        "mujoco": 1.0,
+        "diff": 0.0
+      },
+      "blade_tip_error_m": {
+        "mjlab": 0.3011401374971782,
+        "mujoco": 0.298145597482932,
+        "diff": -0.0029945400142462053
+      },
+      "blade_tip_error_key_m": {
+        "mjlab": 0.3062617633126856,
+        "mujoco": 0.3173234948987314,
+        "diff": 0.011061731586045787
+      }
+    }
+  },
+  "thresholds": [
+    {
+      "metric": "nominal.success_rate",
+      "op": ">=",
+      "threshold": 0.95,
+      "value": 1.0,
+      "status": "pass"
+    },
+    {
+      "metric": "nominal.joint_angle_error_rad",
+      "op": "<=",
+      "threshold": 0.1,
+      "value": 0.07063238006851227,
+      "status": "pass"
+    },
+    {
+      "metric": "nominal.body_pos_error_m",
+      "op": "<=",
+      "threshold": 0.05,
+      "value": 0.015305740837024674,
+      "status": "pass"
+    },
+    {
+      "metric": "nominal.anchor_pos_error_m",
+      "op": "<=",
+      "threshold": 0.25,
+      "value": 0.03634369361536255,
+      "status": "pass"
+    },
+    {
+      "metric": "nominal.anchor_ori_error_rad",
+      "op": "<=",
+      "threshold": 0.2,
+      "value": 0.02401679258772655,
+      "status": "pass"
+    },
+    {
+      "metric": "nominal.foot_slip_m_s",
+      "op": "<=",
+      "threshold": 0.1,
+      "value": 0.0031590506914754473,
+      "status": "pass"
+    },
+    {
+      "metric": "nominal.recovery_rate",
+      "op": ">=",
+      "threshold": 0.9,
+      "value": 1.0,
+      "status": "pass"
+    },
+    {
+      "metric": "nominal.blade_tip_error_m",
+      "op": "<=",
+      "threshold": 0.1,
+      "value": 0.298145597482932,
+      "status": "fail"
+    },
+    {
+      "metric": "nominal.blade_tip_error_key_m",
+      "op": "<=",
+      "threshold": 0.05,
+      "value": 0.3173234948987314,
+      "status": "fail"
+    }
+  ],
+  "verdict": "FAIL",
+  "key_frames": {
+    "sidecar": "/mnt/c/Users/Nathan/Documents/Coding Projects/Humanoid-Combat-Fencing/motions/parry_sixte_v7.json",
+    "steps": [
+      45
+    ],
+    "keys": [
+      {
+        "frame": 27,
+        "index": 1,
+        "kind": "parry",
+        "target": "parry_sixte",
+        "time_s": 0.9
+      }
+    ]
+  }
+}

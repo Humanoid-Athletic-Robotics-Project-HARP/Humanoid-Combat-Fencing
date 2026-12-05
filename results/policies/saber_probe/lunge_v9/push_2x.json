@@ -1,0 +1,183 @@
+{
+  "kind": "mjlab_eval",
+  "run_dir": "/home/nathan/hcf-data/runs/rsl_rl/g1_saber_tracking/2026-12-02_06-33-26_lunge_v9_saberft",
+  "checkpoint": "/home/nathan/hcf-data/runs/rsl_rl/g1_saber_tracking/2026-12-02_06-33-26_lunge_v9_saberft/model_1499.pt",
+  "iteration": 1499,
+  "task": "Fencing-Tracking-Flat-G1-Saber",
+  "motion_file": "/home/nathan/hcf-data/npz/lunge_v9_mjlab.npz",
+  "seed": 0,
+  "device": "cuda:0",
+  "seconds": null,
+  "hold_seconds": 2.0,
+  "nominal": null,
+  "robustness": {
+    "push": {
+      "num_episodes": 512,
+      "success_rate": 0.982421875,
+      "window_success_rate": 0.982421875,
+      "recovery_rate": 0.6640625,
+      "joint_angle_error_rad": 0.07414654074550597,
+      "body_pos_error_m": 0.034260368374549266,
+      "body_pos_error_global_m": 0.1662167405240967,
+      "per_body_pos_error_m": {
+        "pelvis": 0.01473118683420615,
+        "left_hip_roll_link": 0.026767433804380115,
+        "left_knee_link": 0.057916200678102936,
+        "left_ankle_roll_link": 0.08220690116058012,
+        "right_hip_roll_link": 0.02039183884893285,
+        "right_knee_link": 0.04557583489499519,
+        "right_ankle_roll_link": 0.0818363079514016,
+        "torso_link": 0.014230021837333968,
+        "left_shoulder_roll_link": 0.018814868641530803,
+        "left_elbow_link": 0.02133117216804012,
+        "left_wrist_yaw_link": 0.028597396340436794,
+        "right_shoulder_roll_link": 0.01930355045125752,
+        "right_elbow_link": 0.022855962335945744,
+        "right_wrist_yaw_link": 0.02508648129654589
+      },
+      "anchor_pos_error_m": 0.157008468970455,
+      "anchor_ori_error_rad": 0.06606089052786035,
+      "foot_slip_m_s": 0.08231493128431909,
+      "foot_slip_samples": 214675,
+      "blade_tip_error_m": 0.024916638166324313,
+      "blade_tip_error_global_m": 0.1838082013816283,
+      "blade_tip_error_max_m": 0.4551554064495278,
+      "ground_z_m": 0.03503585234284401,
+      "scored_steps": 299,
+      "num_envs": 512,
+      "description": "nominal + push_robot (training velocity ranges x2.0, every 1-3 s)",
+      "termination_counts": {
+        "anchor_pos": 4,
+        "anchor_ori": 0,
+        "ee_body_pos": 19
+      },
+      "mean_termination_time_s": 5.955238095238095,
+      "step_dt": 0.02,
+      "motion_frames": 299,
+      "motion_steps": 299,
+      "hold_steps": 100,
+      "truncated": false,
+      "window_steps": 500,
+      "has_blade": true,
+      "elapsed_s": 22.4,
+      "final_pelvis_height_error_m": 0.009572893441815968,
+      "final_pelvis_speed_m_s": 0.2192388845266764,
+      "push_scale": 2.0,
+      "push_velocity_range": {
+        "x": [
+          -1.0,
+          1.0
+        ],
+        "y": [
+          -1.0,
+          1.0
+        ],
+        "z": [
+          -0.4,
+          0.4
+        ],
+        "roll": [
+          -1.04,
+          1.04
+        ],
+        "pitch": [
+          -1.04,
+          1.04
+        ],
+        "yaw": [
+          -1.56,
+          1.56
+        ]
+      }
+    }
+  },
+  "push_scale": 2.0,
+  "thresholds": [
+    {
+      "metric": "nominal.success_rate",
+      "op": ">=",
+      "threshold": 0.95,
+      "value": null,
+      "status": "skipped"
+    },
+    {
+      "metric": "nominal.joint_angle_error_rad",
+      "op": "<=",
+      "threshold": 0.1,
+      "value": null,
+      "status": "skipped"
+    },
+    {
+      "metric": "nominal.body_pos_error_m",
+      "op": "<=",
+      "threshold": 0.05,
+      "value": null,
+      "status": "skipped"
+    },
+    {
+      "metric": "nominal.anchor_pos_error_m",
+      "op": "<=",
+      "threshold": 0.25,
+      "value": null,
+      "status": "skipped"
+    },
+    {
+      "metric": "nominal.anchor_ori_error_rad",
+      "op": "<=",
+      "threshold": 0.2,
+      "value": null,
+      "status": "skipped"
+    },
+    {
+      "metric": "nominal.foot_slip_m_s",
+      "op": "<=",
+      "threshold": 0.1,
+      "value": null,
+      "status": "skipped"
+    },
+    {
+      "metric": "nominal.recovery_rate",
+      "op": ">=",
+      "threshold": 0.9,
+      "value": null,
+      "status": "skipped"
+    },
+    {
+      "metric": "nominal.blade_tip_error_m",
+      "op": "<=",
+      "threshold": 0.1,
+      "value": null,
+      "status": "skipped"
+    },
+    {
+      "metric": "robustness.push.success_rate",
+      "op": ">=",
+      "threshold": 0.8,
+      "value": 0.982421875,
+      "status": "pass"
+    },
+    {
+      "metric": "robustness.obs_noise.success_rate",
+      "op": ">=",
+      "threshold": 0.9,
+      "value": null,
+      "status": "skipped"
+    },
+    {
+      "metric": "robustness.friction.success_rate",
+      "op": ">=",
+      "threshold": 0.9,
+      "value": null,
+      "status": "skipped"
+    },
+    {
+      "metric": "robustness.saber_mass.success_rate",
+      "op": ">=",
+      "threshold": 0.9,
+      "value": null,
+      "status": "skipped"
+    }
+  ],
+  "verdict": "PARTIAL",
+  "summary": null
+}

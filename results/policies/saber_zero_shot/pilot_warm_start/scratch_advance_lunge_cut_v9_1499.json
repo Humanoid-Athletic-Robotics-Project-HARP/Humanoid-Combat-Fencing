@@ -1,0 +1,469 @@
+{
+  "kind": "mjlab_eval",
+  "run_dir": "/home/nathan/hcf-data/runs_pilot/saber_scratch/g1_saber_tracking/2026-12-02_15-25-01_advance_lunge_cut_v9_saberscratch",
+  "checkpoint": "/home/nathan/hcf-data/runs_pilot/saber_scratch/g1_saber_tracking/2026-12-02_15-25-01_advance_lunge_cut_v9_saberscratch/model_1499.pt",
+  "iteration": 1499,
+  "task": "Fencing-Tracking-Flat-G1-Saber",
+  "motion_file": "/home/nathan/hcf-data/npz/advance_lunge_cut_v9_mjlab.npz",
+  "seed": 0,
+  "device": "cuda:0",
+  "seconds": null,
+  "hold_seconds": 2.0,
+  "nominal": {
+    "num_episodes": 1024,
+    "success_rate": 1.0,
+    "window_success_rate": 1.0,
+    "recovery_rate": 1.0,
+    "joint_angle_error_rad": 0.08668102154510943,
+    "body_pos_error_m": 0.0280277642238784,
+    "body_pos_error_global_m": 0.06869615404939013,
+    "per_body_pos_error_m": {
+      "pelvis": 0.012638735544578976,
+      "left_hip_roll_link": 0.014466584107554463,
+      "left_knee_link": 0.025326965693893186,
+      "left_ankle_roll_link": 0.04705518999651897,
+      "right_hip_roll_link": 0.016913668370084366,
+      "right_knee_link": 0.04906226404035556,
+      "right_ankle_roll_link": 0.09209506667772335,
+      "torso_link": 0.012630695731437684,
+      "left_shoulder_roll_link": 0.013359552164350336,
+      "left_elbow_link": 0.018697464953573852,
+      "left_wrist_yaw_link": 0.022647561759170855,
+      "right_shoulder_roll_link": 0.01568793410651495,
+      "right_elbow_link": 0.02571922151210995,
+      "right_wrist_yaw_link": 0.026087794476431093
+    },
+    "anchor_pos_error_m": 0.056273623537623566,
+    "anchor_ori_error_rad": 0.079838612343024,
+    "foot_slip_m_s": 0.013711253486070345,
+    "foot_slip_samples": 585691,
+    "blade_tip_error_m": 0.019125966517525815,
+    "blade_tip_error_global_m": 0.09073407600204558,
+    "blade_tip_error_max_m": 0.32510240920373457,
+    "blade_key_frames": [
+      128
+    ],
+    "blade_tip_error_key_m": 0.049093310181904146,
+    "blade_tip_error_key_global_m": 0.13022991445319393,
+    "ground_z_m": 0.035133300721645354,
+    "scored_steps": 330,
+    "num_envs": 1024,
+    "description": "play config, no obs noise, no pushes, no startup randomization",
+    "termination_counts": {
+      "anchor_pos": 0,
+      "anchor_ori": 0,
+      "ee_body_pos": 0
+    },
+    "mean_termination_time_s": null,
+    "step_dt": 0.02,
+    "motion_frames": 330,
+    "motion_steps": 330,
+    "hold_steps": 100,
+    "truncated": false,
+    "window_steps": 500,
+    "has_blade": true,
+    "elapsed_s": 9.6,
+    "final_pelvis_height_error_m": 0.016462836880236864,
+    "final_pelvis_speed_m_s": 0.0005601572497698999,
+    "key_frames": {
+      "sidecar": "/mnt/c/Users/Nathan/Documents/Coding Projects/Humanoid-Combat-Fencing/motions/advance_lunge_cut_v9.json",
+      "steps": [
+        128
+      ],
+      "keys": [
+        {
+          "frame": 77,
+          "index": 1,
+          "kind": "cut",
+          "target": "cut_head",
+          "time_s": 2.566667
+        }
+      ]
+    }
+  },
+  "robustness": {
+    "push": {
+      "num_episodes": 1024,
+      "success_rate": 1.0,
+      "window_success_rate": 1.0,
+      "recovery_rate": 0.8916015625,
+      "joint_angle_error_rad": 0.08914929150532344,
+      "body_pos_error_m": 0.027387311010464002,
+      "body_pos_error_global_m": 0.0942659689677284,
+      "per_body_pos_error_m": {
+        "pelvis": 0.01208897717171509,
+        "left_hip_roll_link": 0.013922234901554618,
+        "left_knee_link": 0.03013708027774044,
+        "left_ankle_roll_link": 0.049720945592628886,
+        "right_hip_roll_link": 0.016982119205517794,
+        "right_knee_link": 0.04329518490664523,
+        "right_ankle_roll_link": 0.08397521220533269,
+        "torso_link": 0.012090238848690666,
+        "left_shoulder_roll_link": 0.013365012525830078,
+        "left_elbow_link": 0.018292305846448087,
+        "left_wrist_yaw_link": 0.021594320206758853,
+        "right_shoulder_roll_link": 0.015201763245092141,
+        "right_elbow_link": 0.025571782004819084,
+        "right_wrist_yaw_link": 0.02718517720772241
+      },
+      "anchor_pos_error_m": 0.0854092335075071,
+      "anchor_ori_error_rad": 0.06541109952201898,
+      "foot_slip_m_s": 0.04184009674630198,
+      "foot_slip_samples": 582958,
+      "blade_tip_error_m": 0.020398691867460735,
+      "blade_tip_error_global_m": 0.11174986831430209,
+      "blade_tip_error_max_m": 0.3369024599409336,
+      "blade_key_frames": [
+        128
+      ],
+      "blade_tip_error_key_m": 0.04992834144009559,
+      "blade_tip_error_key_global_m": 0.14606815284006416,
+      "ground_z_m": 0.035133300721645354,
+      "scored_steps": 330,
+      "num_envs": 1024,
+      "description": "nominal + push_robot (training velocity ranges, every 1-3 s)",
+      "termination_counts": {
+        "anchor_pos": 0,
+        "anchor_ori": 0,
+        "ee_body_pos": 0
+      },
+      "mean_termination_time_s": null,
+      "step_dt": 0.02,
+      "motion_frames": 330,
+      "motion_steps": 330,
+      "hold_steps": 100,
+      "truncated": false,
+      "window_steps": 500,
+      "has_blade": true,
+      "elapsed_s": 8.4,
+      "final_pelvis_height_error_m": 0.00797207874711603,
+      "final_pelvis_speed_m_s": 0.07849938249847095,
+      "key_frames": {
+        "sidecar": "/mnt/c/Users/Nathan/Documents/Coding Projects/Humanoid-Combat-Fencing/motions/advance_lunge_cut_v9.json",
+        "steps": [
+          128
+        ],
+        "keys": [
+          {
+            "frame": 77,
+            "index": 1,
+            "kind": "cut",
+            "target": "cut_head",
+            "time_s": 2.566667
+          }
+        ]
+      }
+    },
+    "obs_noise": {
+      "num_episodes": 1024,
+      "success_rate": 1.0,
+      "window_success_rate": 1.0,
+      "recovery_rate": 1.0,
+      "joint_angle_error_rad": 0.08805351609438394,
+      "body_pos_error_m": 0.027664276252475105,
+      "body_pos_error_global_m": 0.067768280518579,
+      "per_body_pos_error_m": {
+        "pelvis": 0.012411940281215407,
+        "left_hip_roll_link": 0.014071584156284442,
+        "left_knee_link": 0.0278197426399755,
+        "left_ankle_roll_link": 0.046691241945317125,
+        "right_hip_roll_link": 0.016966024321148902,
+        "right_knee_link": 0.04455788709000037,
+        "right_ankle_roll_link": 0.08862553255933218,
+        "torso_link": 0.012425430061321845,
+        "left_shoulder_roll_link": 0.014048467590364731,
+        "left_elbow_link": 0.018552029219761505,
+        "left_wrist_yaw_link": 0.02232469262186404,
+        "right_shoulder_roll_link": 0.01597058051975018,
+        "right_elbow_link": 0.025501890233936175,
+        "right_wrist_yaw_link": 0.027332824294379034
+      },
+      "anchor_pos_error_m": 0.058209743375354665,
+      "anchor_ori_error_rad": 0.06546195088348869,
+      "foot_slip_m_s": 0.025207810505348295,
+      "foot_slip_samples": 585635,
+      "blade_tip_error_m": 0.028343739761957514,
+      "blade_tip_error_global_m": 0.08401340899656831,
+      "blade_tip_error_max_m": 0.3359236338898409,
+      "blade_key_frames": [
+        128
+      ],
+      "blade_tip_error_key_m": 0.04931615434205544,
+      "blade_tip_error_key_global_m": 0.11280250189774954,
+      "ground_z_m": 0.035133300721645354,
+      "scored_steps": 330,
+      "num_envs": 1024,
+      "description": "nominal + training observation noise + encoder bias",
+      "termination_counts": {
+        "anchor_pos": 0,
+        "anchor_ori": 0,
+        "ee_body_pos": 0
+      },
+      "mean_termination_time_s": null,
+      "step_dt": 0.02,
+      "motion_frames": 330,
+      "motion_steps": 330,
+      "hold_steps": 100,
+      "truncated": false,
+      "window_steps": 500,
+      "has_blade": true,
+      "elapsed_s": 8.5,
+      "final_pelvis_height_error_m": 0.014713858079630882,
+      "final_pelvis_speed_m_s": 0.04759510015269931,
+      "key_frames": {
+        "sidecar": "/mnt/c/Users/Nathan/Documents/Coding Projects/Humanoid-Combat-Fencing/motions/advance_lunge_cut_v9.json",
+        "steps": [
+          128
+        ],
+        "keys": [
+          {
+            "frame": 77,
+            "index": 1,
+            "kind": "cut",
+            "target": "cut_head",
+            "time_s": 2.566667
+          }
+        ]
+      }
+    },
+    "friction": {
+      "num_episodes": 1024,
+      "success_rate": 1.0,
+      "window_success_rate": 1.0,
+      "recovery_rate": 1.0,
+      "joint_angle_error_rad": 0.08750072352319344,
+      "body_pos_error_m": 0.02873676450378572,
+      "body_pos_error_global_m": 0.07980490424704263,
+      "per_body_pos_error_m": {
+        "pelvis": 0.013366503094019547,
+        "left_hip_roll_link": 0.015440527316131769,
+        "left_knee_link": 0.026737746966877467,
+        "left_ankle_roll_link": 0.05001546705351864,
+        "right_hip_roll_link": 0.01745708146557634,
+        "right_knee_link": 0.04861848237369863,
+        "right_ankle_roll_link": 0.09140083277439379,
+        "torso_link": 0.013322830823009675,
+        "left_shoulder_roll_link": 0.014163011696218539,
+        "left_elbow_link": 0.019212929874341977,
+        "left_wrist_yaw_link": 0.02345327833607738,
+        "right_shoulder_roll_link": 0.016338823992322206,
+        "right_elbow_link": 0.02593789359932676,
+        "right_wrist_yaw_link": 0.026849293687487386
+      },
+      "anchor_pos_error_m": 0.0675935246957633,
+      "anchor_ori_error_rad": 0.078385896172384,
+      "foot_slip_m_s": 0.015540115733999368,
+      "foot_slip_samples": 585699,
+      "blade_tip_error_m": 0.01982186451284378,
+      "blade_tip_error_global_m": 0.09923600054784683,
+      "blade_tip_error_max_m": 0.3368222631871442,
+      "blade_key_frames": [
+        128
+      ],
+      "blade_tip_error_key_m": 0.051180801759638496,
+      "blade_tip_error_key_global_m": 0.14268035794269157,
+      "ground_z_m": 0.035133300721645354,
+      "scored_steps": 330,
+      "num_envs": 1024,
+      "description": "nominal + foot_friction (per-env, uniform over the friction range)",
+      "termination_counts": {
+        "anchor_pos": 0,
+        "anchor_ori": 0,
+        "ee_body_pos": 0
+      },
+      "mean_termination_time_s": null,
+      "step_dt": 0.02,
+      "motion_frames": 330,
+      "motion_steps": 330,
+      "hold_steps": 100,
+      "truncated": false,
+      "window_steps": 500,
+      "has_blade": true,
+      "elapsed_s": 7.9,
+      "final_pelvis_height_error_m": 0.01791529107140377,
+      "final_pelvis_speed_m_s": 0.0005662753480398684,
+      "key_frames": {
+        "sidecar": "/mnt/c/Users/Nathan/Documents/Coding Projects/Humanoid-Combat-Fencing/motions/advance_lunge_cut_v9.json",
+        "steps": [
+          128
+        ],
+        "keys": [
+          {
+            "frame": 77,
+            "index": 1,
+            "kind": "cut",
+            "target": "cut_head",
+            "time_s": 2.566667
+          }
+        ]
+      }
+    },
+    "saber_mass": {
+      "num_episodes": 1024,
+      "success_rate": 1.0,
+      "window_success_rate": 1.0,
+      "recovery_rate": 1.0,
+      "joint_angle_error_rad": 0.08664106075971229,
+      "body_pos_error_m": 0.027974554830292056,
+      "body_pos_error_global_m": 0.0685216431188988,
+      "per_body_pos_error_m": {
+        "pelvis": 0.012639667839010677,
+        "left_hip_roll_link": 0.014455086349885028,
+        "left_knee_link": 0.025281486471499585,
+        "left_ankle_roll_link": 0.046831547928255446,
+        "right_hip_roll_link": 0.01688618223013695,
+        "right_knee_link": 0.04888831755804511,
+        "right_ankle_roll_link": 0.09177444626854261,
+        "torso_link": 0.01263173535168698,
+        "left_shoulder_roll_link": 0.013378840252517794,
+        "left_elbow_link": 0.018654452973888156,
+        "left_wrist_yaw_link": 0.022609333088592885,
+        "right_shoulder_roll_link": 0.015703078612340056,
+        "right_elbow_link": 0.025614155437711394,
+        "right_wrist_yaw_link": 0.02629543726197608
+      },
+      "anchor_pos_error_m": 0.0561274212876189,
+      "anchor_ori_error_rad": 0.07943769163968878,
+      "foot_slip_m_s": 0.013818292387445023,
+      "foot_slip_samples": 585697,
+      "blade_tip_error_m": 0.022313244598452346,
+      "blade_tip_error_global_m": 0.09076424083127288,
+      "blade_tip_error_max_m": 0.33701831160221185,
+      "blade_key_frames": [
+        128
+      ],
+      "blade_tip_error_key_m": 0.0454674205796411,
+      "blade_tip_error_key_global_m": 0.13480124519688585,
+      "ground_z_m": 0.035133300721645354,
+      "scored_steps": 330,
+      "num_envs": 1024,
+      "description": "nominal + saber_mass (per-env saber mass over the training range)",
+      "termination_counts": {
+        "anchor_pos": 0,
+        "anchor_ori": 0,
+        "ee_body_pos": 0
+      },
+      "mean_termination_time_s": null,
+      "step_dt": 0.02,
+      "motion_frames": 330,
+      "motion_steps": 330,
+      "hold_steps": 100,
+      "truncated": false,
+      "window_steps": 500,
+      "has_blade": true,
+      "elapsed_s": 7.8,
+      "final_pelvis_height_error_m": 0.01643776142736897,
+      "final_pelvis_speed_m_s": 0.0005578268884577198,
+      "key_frames": {
+        "sidecar": "/mnt/c/Users/Nathan/Documents/Coding Projects/Humanoid-Combat-Fencing/motions/advance_lunge_cut_v9.json",
+        "steps": [
+          128
+        ],
+        "keys": [
+          {
+            "frame": 77,
+            "index": 1,
+            "kind": "cut",
+            "target": "cut_head",
+            "time_s": 2.566667
+          }
+        ]
+      }
+    }
+  },
+  "thresholds": [
+    {
+      "metric": "nominal.success_rate",
+      "op": ">=",
+      "threshold": 0.95,
+      "value": 1.0,
+      "status": "pass"
+    },
+    {
+      "metric": "nominal.joint_angle_error_rad",
+      "op": "<=",
+      "threshold": 0.1,
+      "value": 0.08668102154510943,
+      "status": "pass"
+    },
+    {
+      "metric": "nominal.body_pos_error_m",
+      "op": "<=",
+      "threshold": 0.05,
+      "value": 0.0280277642238784,
+      "status": "pass"
+    },
+    {
+      "metric": "nominal.anchor_pos_error_m",
+      "op": "<=",
+      "threshold": 0.25,
+      "value": 0.056273623537623566,
+      "status": "pass"
+    },
+    {
+      "metric": "nominal.anchor_ori_error_rad",
+      "op": "<=",
+      "threshold": 0.2,
+      "value": 0.079838612343024,
+      "status": "pass"
+    },
+    {
+      "metric": "nominal.foot_slip_m_s",
+      "op": "<=",
+      "threshold": 0.1,
+      "value": 0.013711253486070345,
+      "status": "pass"
+    },
+    {
+      "metric": "nominal.recovery_rate",
+      "op": ">=",
+      "threshold": 0.9,
+      "value": 1.0,
+      "status": "pass"
+    },
+    {
+      "metric": "nominal.blade_tip_error_m",
+      "op": "<=",
+      "threshold": 0.1,
+      "value": 0.019125966517525815,
+      "status": "pass"
+    },
+    {
+      "metric": "nominal.blade_tip_error_key_m",
+      "op": "<=",
+      "threshold": 0.05,
+      "value": 0.049093310181904146,
+      "status": "pass"
+    },
+    {
+      "metric": "robustness.push.success_rate",
+      "op": ">=",
+      "threshold": 0.8,
+      "value": 1.0,
+      "status": "pass"
+    },
+    {
+      "metric": "robustness.obs_noise.success_rate",
+      "op": ">=",
+      "threshold": 0.9,
+      "value": 1.0,
+      "status": "pass"
+    },
+    {
+      "metric": "robustness.friction.success_rate",
+      "op": ">=",
+      "threshold": 0.9,
+      "value": 1.0,
+      "status": "pass"
+    },
+    {
+      "metric": "robustness.saber_mass.success_rate",
+      "op": ">=",
+      "threshold": 0.9,
+      "value": 1.0,
+      "status": "pass"
+    }
+  ],
+  "verdict": "PASS",
+  "summary": "success 1 (1024 envs) | joint 0.0867 rad | body 2.8 cm (global 6.87 cm) | anchor 5.63 cm | slip 0.0137 m/s | recovery 1 | blade 1.91 cm | blade at key 4.91 cm"
+}

@@ -1,0 +1,181 @@
+{
+  "kind": "sim2sim",
+  "export_dir": "/home/nathan/hcf-data/eval/2026-12-02_10-59-54_advance_lunge_v8_saberft/model_1499",
+  "onnx": "/home/nathan/hcf-data/eval/2026-12-02_10-59-54_advance_lunge_v8_saberft/model_1499/policy.onnx",
+  "scene_xml": "/home/nathan/hcf-data/eval/2026-12-02_10-59-54_advance_lunge_v8_saberft/model_1499/scene/scene.xml",
+  "run_dir": "/home/nathan/hcf-data/runs/rsl_rl/g1_saber_tracking/2026-12-02_10-59-54_advance_lunge_v8_saberft",
+  "checkpoint": "/home/nathan/hcf-data/runs/rsl_rl/g1_saber_tracking/2026-12-02_10-59-54_advance_lunge_v8_saberft/model_1499.pt",
+  "iteration": 1499,
+  "task": "Fencing-Tracking-Flat-G1-Saber",
+  "simulator": "mujoco (CPU, python bindings)",
+  "reference_source": "onnx",
+  "pd_mode": "actuator",
+  "metadata_full_precision": true,
+  "gains_vs_metadata": {
+    "kp_max_abs_diff": 4.6195748577559925e-05,
+    "kd_max_abs_diff": 4.3134151539447885e-06
+  },
+  "physics": {
+    "timestep": 0.005,
+    "decimation": 4,
+    "step_dt": 0.02,
+    "integrator": 3
+  },
+  "motion_frames": 330,
+  "motion_steps": 330,
+  "hold_steps": 100,
+  "truncated": false,
+  "steps_run": 430,
+  "terminated_at_step": null,
+  "terminated_at_s": null,
+  "termination_terms": [],
+  "has_blade": true,
+  "video": "/home/nathan/hcf-data/eval/2026-12-02_10-59-54_advance_lunge_v8_saberft/model_1499/sim2sim.mp4",
+  "nominal": {
+    "num_episodes": 1,
+    "success_rate": 1.0,
+    "window_success_rate": 1.0,
+    "recovery_rate": 1.0,
+    "joint_angle_error_rad": 0.050327759802092954,
+    "body_pos_error_m": 0.01985179514457064,
+    "body_pos_error_global_m": 0.03845274765475431,
+    "per_body_pos_error_m": {
+      "pelvis": 0.006563539081054835,
+      "left_hip_roll_link": 0.008614153951601219,
+      "left_knee_link": 0.025936124626141283,
+      "left_ankle_roll_link": 0.04348085690728038,
+      "right_hip_roll_link": 0.012328893568278687,
+      "right_knee_link": 0.03866975275748923,
+      "right_ankle_roll_link": 0.06385097631047534,
+      "torso_link": 0.006288181226162932,
+      "left_shoulder_roll_link": 0.00771639833683864,
+      "left_elbow_link": 0.01345629089508984,
+      "left_wrist_yaw_link": 0.01998127489651077,
+      "right_shoulder_roll_link": 0.007503457776373994,
+      "right_elbow_link": 0.011974719095875,
+      "right_wrist_yaw_link": 0.011560512594817052
+    },
+    "anchor_pos_error_m": 0.03344574586466462,
+    "anchor_ori_error_rad": 0.03462164363710889,
+    "foot_slip_m_s": 0.009910476343441376,
+    "foot_slip_samples": 572,
+    "blade_tip_error_m": 0.011591907499190975,
+    "blade_tip_error_global_m": 0.05107858032523499,
+    "blade_tip_error_max_m": 0.02917303588771391,
+    "ground_z_m": 0.035133300721645354,
+    "scored_steps": 330,
+    "final_pelvis_height_error_m": 0.0002890852469826788,
+    "final_pelvis_speed_m_s": 0.0007857276248727559
+  },
+  "gap_vs_mjlab": {
+    "metrics_json": "/home/nathan/hcf-data/eval/2026-12-02_10-59-54_advance_lunge_v8_saberft/model_1499/metrics.json",
+    "mjlab_seconds": null,
+    "mjlab_num_envs": 1024,
+    "metrics": {
+      "success_rate": {
+        "mjlab": 1.0,
+        "mujoco": 1.0,
+        "diff": 0.0
+      },
+      "joint_angle_error_rad": {
+        "mjlab": 0.05107813285490008,
+        "mujoco": 0.050327759802092954,
+        "diff": -0.0007503730528071254
+      },
+      "body_pos_error_m": {
+        "mjlab": 0.020830407575632343,
+        "mujoco": 0.01985179514457064,
+        "diff": -0.000978612431061704
+      },
+      "body_pos_error_global_m": {
+        "mjlab": 0.041430184006228304,
+        "mujoco": 0.03845274765475431,
+        "diff": -0.0029774363514739957
+      },
+      "anchor_pos_error_m": {
+        "mjlab": 0.03541584740138164,
+        "mujoco": 0.03344574586466462,
+        "diff": -0.00197010153671702
+      },
+      "anchor_ori_error_rad": {
+        "mjlab": 0.03671960092446151,
+        "mujoco": 0.03462164363710889,
+        "diff": -0.0020979572873526253
+      },
+      "foot_slip_m_s": {
+        "mjlab": 0.01265502950580668,
+        "mujoco": 0.009910476343441376,
+        "diff": -0.0027445531623653038
+      },
+      "recovery_rate": {
+        "mjlab": 1.0,
+        "mujoco": 1.0,
+        "diff": 0.0
+      },
+      "blade_tip_error_m": {
+        "mjlab": 0.012556417127361594,
+        "mujoco": 0.011591907499190975,
+        "diff": -0.0009645096281706185
+      }
+    }
+  },
+  "thresholds": [
+    {
+      "metric": "nominal.success_rate",
+      "op": ">=",
+      "threshold": 0.95,
+      "value": 1.0,
+      "status": "pass"
+    },
+    {
+      "metric": "nominal.joint_angle_error_rad",
+      "op": "<=",
+      "threshold": 0.1,
+      "value": 0.050327759802092954,
+      "status": "pass"
+    },
+    {
+      "metric": "nominal.body_pos_error_m",
+      "op": "<=",
+      "threshold": 0.05,
+      "value": 0.01985179514457064,
+      "status": "pass"
+    },
+    {
+      "metric": "nominal.anchor_pos_error_m",
+      "op": "<=",
+      "threshold": 0.25,
+      "value": 0.03344574586466462,
+      "status": "pass"
+    },
+    {
+      "metric": "nominal.anchor_ori_error_rad",
+      "op": "<=",
+      "threshold": 0.2,
+      "value": 0.03462164363710889,
+      "status": "pass"
+    },
+    {
+      "metric": "nominal.foot_slip_m_s",
+      "op": "<=",
+      "threshold": 0.1,
+      "value": 0.009910476343441376,
+      "status": "pass"
+    },
+    {
+      "metric": "nominal.recovery_rate",
+      "op": ">=",
+      "threshold": 0.9,
+      "value": 1.0,
+      "status": "pass"
+    },
+    {
+      "metric": "nominal.blade_tip_error_m",
+      "op": "<=",
+      "threshold": 0.1,
+      "value": 0.011591907499190975,
+      "status": "pass"
+    }
+  ],
+  "verdict": "PASS"
+}

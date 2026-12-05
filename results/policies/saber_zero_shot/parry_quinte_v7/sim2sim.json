@@ -1,0 +1,213 @@
+{
+  "kind": "sim2sim",
+  "export_dir": "/home/nathan/hcf-data/eval/saber_zero_shot/parry_quinte_v7",
+  "onnx": "/home/nathan/hcf-data/eval/saber_zero_shot/parry_quinte_v7/policy.onnx",
+  "scene_xml": "/home/nathan/hcf-data/eval/saber_zero_shot/parry_quinte_v7/scene/scene.xml",
+  "run_dir": "/home/nathan/hcf-data/runs/rsl_rl/g1_tracking/2026-11-13_11-46-57_parry_quinte_v7_nosaber",
+  "checkpoint": "/home/nathan/hcf-data/runs/rsl_rl/g1_tracking/2026-11-13_11-46-57_parry_quinte_v7_nosaber/model_2999.pt",
+  "iteration": 2999,
+  "task": "Fencing-Tracking-Flat-G1-Saber",
+  "simulator": "mujoco (CPU, python bindings)",
+  "reference_source": "onnx",
+  "pd_mode": "actuator",
+  "metadata_full_precision": true,
+  "gains_vs_metadata": {
+    "kp_max_abs_diff": 4.6195748577559925e-05,
+    "kd_max_abs_diff": 4.3134151539447885e-06
+  },
+  "physics": {
+    "timestep": 0.005,
+    "decimation": 4,
+    "step_dt": 0.02,
+    "integrator": 3
+  },
+  "motion_frames": 200,
+  "motion_steps": 200,
+  "hold_steps": 100,
+  "truncated": false,
+  "steps_run": 300,
+  "terminated_at_step": null,
+  "terminated_at_s": null,
+  "termination_terms": [],
+  "has_blade": true,
+  "video": "/home/nathan/hcf-data/eval/saber_zero_shot/parry_quinte_v7/sim2sim.mp4",
+  "nominal": {
+    "num_episodes": 1,
+    "success_rate": 1.0,
+    "window_success_rate": 1.0,
+    "recovery_rate": 1.0,
+    "joint_angle_error_rad": 0.07965285220405187,
+    "body_pos_error_m": 0.012760395655290288,
+    "body_pos_error_global_m": 0.017784878228199116,
+    "per_body_pos_error_m": {
+      "pelvis": 0.0037717046807155146,
+      "left_hip_roll_link": 0.009081278905056292,
+      "left_knee_link": 0.016323156995894296,
+      "left_ankle_roll_link": 0.019949252229986485,
+      "right_hip_roll_link": 0.010502841099794406,
+      "right_knee_link": 0.0058832375518814255,
+      "right_ankle_roll_link": 0.012603417574750612,
+      "torso_link": 0.0029060490551598432,
+      "left_shoulder_roll_link": 0.007321939947924393,
+      "left_elbow_link": 0.013291238506831914,
+      "left_wrist_yaw_link": 0.018688742872103797,
+      "right_shoulder_roll_link": 0.006580014745784296,
+      "right_elbow_link": 0.02054998087960466,
+      "right_wrist_yaw_link": 0.03119268412857606
+    },
+    "anchor_pos_error_m": 0.018174323448102613,
+    "anchor_ori_error_rad": 0.033736173220373165,
+    "foot_slip_m_s": 0.0032549136439071337,
+    "foot_slip_samples": 400,
+    "blade_tip_error_m": 0.28581415179554737,
+    "blade_tip_error_global_m": 0.2891219697376437,
+    "blade_tip_error_max_m": 0.8033391353544613,
+    "blade_key_frames": [
+      45
+    ],
+    "blade_tip_error_key_m": 0.6274785364703754,
+    "blade_tip_error_key_global_m": 0.640959288517855,
+    "ground_z_m": 0.03502360321581364,
+    "scored_steps": 200,
+    "final_pelvis_height_error_m": -0.003714797348009502,
+    "final_pelvis_speed_m_s": 0.0002597019576427399
+  },
+  "gap_vs_mjlab": {
+    "metrics_json": "/home/nathan/hcf-data/eval/saber_zero_shot/parry_quinte_v7/metrics.json",
+    "mjlab_seconds": null,
+    "mjlab_num_envs": 1024,
+    "metrics": {
+      "success_rate": {
+        "mjlab": 1.0,
+        "mujoco": 1.0,
+        "diff": 0.0
+      },
+      "joint_angle_error_rad": {
+        "mjlab": 0.08285420638090504,
+        "mujoco": 0.07965285220405187,
+        "diff": -0.0032013541768531745
+      },
+      "body_pos_error_m": {
+        "mjlab": 0.017336684399289953,
+        "mujoco": 0.012760395655290288,
+        "diff": -0.004576288743999665
+      },
+      "body_pos_error_global_m": {
+        "mjlab": 0.031972431910888194,
+        "mujoco": 0.017784878228199116,
+        "diff": -0.014187553682689077
+      },
+      "anchor_pos_error_m": {
+        "mjlab": 0.02649381429431209,
+        "mujoco": 0.018174323448102613,
+        "diff": -0.008319490846209476
+      },
+      "anchor_ori_error_rad": {
+        "mjlab": 0.03649685605002083,
+        "mujoco": 0.033736173220373165,
+        "diff": -0.0027606828296476635
+      },
+      "foot_slip_m_s": {
+        "mjlab": 0.006593068782523925,
+        "mujoco": 0.0032549136439071337,
+        "diff": -0.003338155138616791
+      },
+      "recovery_rate": {
+        "mjlab": 1.0,
+        "mujoco": 1.0,
+        "diff": 0.0
+      },
+      "blade_tip_error_m": {
+        "mjlab": 0.2910110769632993,
+        "mujoco": 0.28581415179554737,
+        "diff": -0.005196925167751942
+      },
+      "blade_tip_error_key_m": {
+        "mjlab": 0.5700341661763397,
+        "mujoco": 0.6274785364703754,
+        "diff": 0.05744437029403571
+      }
+    }
+  },
+  "thresholds": [
+    {
+      "metric": "nominal.success_rate",
+      "op": ">=",
+      "threshold": 0.95,
+      "value": 1.0,
+      "status": "pass"
+    },
+    {
+      "metric": "nominal.joint_angle_error_rad",
+      "op": "<=",
+      "threshold": 0.1,
+      "value": 0.07965285220405187,
+      "status": "pass"
+    },
+    {
+      "metric": "nominal.body_pos_error_m",
+      "op": "<=",
+      "threshold": 0.05,
+      "value": 0.012760395655290288,
+      "status": "pass"
+    },
+    {
+      "metric": "nominal.anchor_pos_error_m",
+      "op": "<=",
+      "threshold": 0.25,
+      "value": 0.018174323448102613,
+      "status": "pass"
+    },
+    {
+      "metric": "nominal.anchor_ori_error_rad",
+      "op": "<=",
+      "threshold": 0.2,
+      "value": 0.033736173220373165,
+      "status": "pass"
+    },
+    {
+      "metric": "nominal.foot_slip_m_s",
+      "op": "<=",
+      "threshold": 0.1,
+      "value": 0.0032549136439071337,
+      "status": "pass"
+    },
+    {
+      "metric": "nominal.recovery_rate",
+      "op": ">=",
+      "threshold": 0.9,
+      "value": 1.0,
+      "status": "pass"
+    },
+    {
+      "metric": "nominal.blade_tip_error_m",
+      "op": "<=",
+      "threshold": 0.1,
+      "value": 0.28581415179554737,
+      "status": "fail"
+    },
+    {
+      "metric": "nominal.blade_tip_error_key_m",
+      "op": "<=",
+      "threshold": 0.05,
+      "value": 0.6274785364703754,
+      "status": "fail"
+    }
+  ],
+  "verdict": "FAIL",
+  "key_frames": {
+    "sidecar": "/mnt/c/Users/Nathan/Documents/Coding Projects/Humanoid-Combat-Fencing/motions/parry_quinte_v7.json",
+    "steps": [
+      45
+    ],
+    "keys": [
+      {
+        "frame": 27,
+        "index": 1,
+        "kind": "parry",
+        "target": "parry_quinte",
+        "time_s": 0.9
+      }
+    ]
+  }
+}

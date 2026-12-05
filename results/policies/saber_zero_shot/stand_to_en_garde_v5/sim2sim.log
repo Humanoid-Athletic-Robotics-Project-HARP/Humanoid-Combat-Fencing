@@ -1,0 +1,13 @@
+[sim2sim] /home/nathan/hcf-data/eval/saber_zero_shot/stand_to_en_garde_v5/policy.onnx on /home/nathan/hcf-data/eval/saber_zero_shot/stand_to_en_garde_v5/scene/scene.xml (engine=mujoco, pd=actuator)
+[sim2sim] success 1 | joint 0.0601 rad | body 1.65 cm | anchor 3 cm | slip 0.0023 m/s | recovery 1 | blade 19 cm
+[sim2sim] gap vs mjlab (mujoco - mjlab): success_rate +0, joint_angle_error_rad -0.00321, body_pos_error_m -0.00223, body_pos_error_global_m -0.0148, anchor_pos_error_m -0.012, anchor_ori_error_rad -0.00699, foot_slip_m_s -0.00175, recovery_rate +0, blade_tip_error_m -0.0049
+[sim2sim]   PASS    nominal.success_rate = 1 (need >= 0.95)
+[sim2sim]   PASS    nominal.joint_angle_error_rad = 0.06011 (need <= 0.1)
+[sim2sim]   PASS    nominal.body_pos_error_m = 0.01648 (need <= 0.05)
+[sim2sim]   PASS    nominal.anchor_pos_error_m = 0.03001 (need <= 0.25)
+[sim2sim]   PASS    nominal.anchor_ori_error_rad = 0.02296 (need <= 0.2)
+[sim2sim]   PASS    nominal.foot_slip_m_s = 0.002298 (need <= 0.1)
+[sim2sim]   PASS    nominal.recovery_rate = 1 (need >= 0.9)
+[sim2sim]   FAIL    nominal.blade_tip_error_m = 0.1904 (need <= 0.1)
+[sim2sim] video: /home/nathan/hcf-data/eval/saber_zero_shot/stand_to_en_garde_v5/sim2sim.mp4
+[sim2sim] FAIL -> /home/nathan/hcf-data/eval/saber_zero_shot/stand_to_en_garde_v5/sim2sim.json

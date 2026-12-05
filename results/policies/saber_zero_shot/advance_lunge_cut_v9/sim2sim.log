@@ -1,0 +1,14 @@
+[sim2sim] /home/nathan/hcf-data/eval/saber_zero_shot/advance_lunge_cut_v9/policy.onnx on /home/nathan/hcf-data/eval/saber_zero_shot/advance_lunge_cut_v9/scene/scene.xml (engine=mujoco, pd=actuator)
+[sim2sim] success 1 | joint 0.0913 rad | body 2.58 cm | anchor 3.94 cm | slip 0.0116 m/s | recovery 1 | blade 28.9 cm | blade at key 30.2 cm
+[sim2sim] gap vs mjlab (mujoco - mjlab): success_rate +0, joint_angle_error_rad -0.00131, body_pos_error_m -0.00107, body_pos_error_global_m -0.00601, anchor_pos_error_m -0.00461, anchor_ori_error_rad -0.00271, foot_slip_m_s -0.00206, recovery_rate +0, blade_tip_error_m -0.00164, blade_tip_error_key_m +0.0184
+[sim2sim]   PASS    nominal.success_rate = 1 (need >= 0.95)
+[sim2sim]   PASS    nominal.joint_angle_error_rad = 0.09126 (need <= 0.1)
+[sim2sim]   PASS    nominal.body_pos_error_m = 0.02578 (need <= 0.05)
+[sim2sim]   PASS    nominal.anchor_pos_error_m = 0.03938 (need <= 0.25)
+[sim2sim]   PASS    nominal.anchor_ori_error_rad = 0.05234 (need <= 0.2)
+[sim2sim]   PASS    nominal.foot_slip_m_s = 0.01157 (need <= 0.1)
+[sim2sim]   PASS    nominal.recovery_rate = 1 (need >= 0.9)
+[sim2sim]   FAIL    nominal.blade_tip_error_m = 0.2894 (need <= 0.1)
+[sim2sim]   FAIL    nominal.blade_tip_error_key_m = 0.3025 (need <= 0.05)
+[sim2sim] video: /home/nathan/hcf-data/eval/saber_zero_shot/advance_lunge_cut_v9/sim2sim.mp4
+[sim2sim] FAIL -> /home/nathan/hcf-data/eval/saber_zero_shot/advance_lunge_cut_v9/sim2sim.json

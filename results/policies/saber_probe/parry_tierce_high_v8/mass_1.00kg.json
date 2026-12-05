@@ -1,0 +1,185 @@
+{
+  "kind": "mjlab_eval",
+  "run_dir": "/home/nathan/hcf-data/runs/rsl_rl/g1_saber_tracking/2026-12-02_07-29-06_parry_tierce_high_v8_saberft",
+  "checkpoint": "/home/nathan/hcf-data/runs/rsl_rl/g1_saber_tracking/2026-12-02_07-29-06_parry_tierce_high_v8_saberft/model_1499.pt",
+  "iteration": 1499,
+  "task": "Fencing-Tracking-Flat-G1-Saber",
+  "motion_file": "/home/nathan/hcf-data/npz/parry_tierce_high_v8_mjlab.npz",
+  "seed": 0,
+  "device": "cuda:0",
+  "seconds": null,
+  "hold_seconds": 2.0,
+  "nominal": null,
+  "robustness": {
+    "saber_mass": {
+      "num_episodes": 512,
+      "success_rate": 1.0,
+      "window_success_rate": 1.0,
+      "recovery_rate": 1.0,
+      "joint_angle_error_rad": 0.056154958433961934,
+      "body_pos_error_m": 0.02100965835518842,
+      "body_pos_error_global_m": 0.041043511498242466,
+      "per_body_pos_error_m": {
+        "pelvis": 0.006022479980780788,
+        "left_hip_roll_link": 0.007231779756140092,
+        "left_knee_link": 0.033426709077109554,
+        "left_ankle_roll_link": 0.050886011043378795,
+        "right_hip_roll_link": 0.008351842258509129,
+        "right_knee_link": 0.024935394280425842,
+        "right_ankle_roll_link": 0.042179671521378796,
+        "torso_link": 0.005915401666918797,
+        "left_shoulder_roll_link": 0.011326714487459904,
+        "left_elbow_link": 0.014161751771119037,
+        "left_wrist_yaw_link": 0.015168435142258697,
+        "right_shoulder_roll_link": 0.015045721663997206,
+        "right_elbow_link": 0.022901789279383127,
+        "right_wrist_yaw_link": 0.0365815150437781
+      },
+      "anchor_pos_error_m": 0.03699699684464733,
+      "anchor_ori_error_rad": 0.04819317058667562,
+      "foot_slip_m_s": 0.004676735362479463,
+      "foot_slip_samples": 204780,
+      "blade_tip_error_m": 0.13148695673690258,
+      "blade_tip_error_global_m": 0.14226731562359507,
+      "blade_tip_error_max_m": 0.42173180449256104,
+      "blade_key_frames": [
+        45
+      ],
+      "blade_tip_error_key_m": 0.14255380650129487,
+      "blade_tip_error_key_global_m": 0.16192253123346964,
+      "ground_z_m": 0.03502360321581364,
+      "scored_steps": 200,
+      "num_envs": 512,
+      "description": "nominal + saber_mass fixed at 1.0 kg in every env (mass and inertia scaled together)",
+      "termination_counts": {
+        "anchor_pos": 0,
+        "anchor_ori": 0,
+        "ee_body_pos": 0
+      },
+      "mean_termination_time_s": null,
+      "step_dt": 0.02,
+      "motion_frames": 200,
+      "motion_steps": 200,
+      "hold_steps": 100,
+      "truncated": false,
+      "window_steps": 500,
+      "has_blade": true,
+      "elapsed_s": 15.2,
+      "final_pelvis_height_error_m": 0.0035964730195701122,
+      "final_pelvis_speed_m_s": 0.0003071024547938304,
+      "key_frames": {
+        "sidecar": "/mnt/c/Users/Nathan/Documents/Coding Projects/Humanoid-Combat-Fencing/motions/parry_tierce_high_v8.json",
+        "steps": [
+          45
+        ],
+        "keys": [
+          {
+            "frame": 27,
+            "index": 1,
+            "kind": "parry",
+            "target": "parry_tierce_high",
+            "time_s": 0.9
+          }
+        ]
+      },
+      "saber_mass_kg": 1.0,
+      "saber_mass_kg_measured": [
+        1.0,
+        1.0
+      ],
+      "saber_inertia_scale_measured": [
+        4.999898463074691,
+        4.999998916498143
+      ]
+    }
+  },
+  "saber_mass_kg": 1.0,
+  "thresholds": [
+    {
+      "metric": "nominal.success_rate",
+      "op": ">=",
+      "threshold": 0.95,
+      "value": null,
+      "status": "skipped"
+    },
+    {
+      "metric": "nominal.joint_angle_error_rad",
+      "op": "<=",
+      "threshold": 0.1,
+      "value": null,
+      "status": "skipped"
+    },
+    {
+      "metric": "nominal.body_pos_error_m",
+      "op": "<=",
+      "threshold": 0.05,
+      "value": null,
+      "status": "skipped"
+    },
+    {
+      "metric": "nominal.anchor_pos_error_m",
+      "op": "<=",
+      "threshold": 0.25,
+      "value": null,
+      "status": "skipped"
+    },
+    {
+      "metric": "nominal.anchor_ori_error_rad",
+      "op": "<=",
+      "threshold": 0.2,
+      "value": null,
+      "status": "skipped"
+    },
+    {
+      "metric": "nominal.foot_slip_m_s",
+      "op": "<=",
+      "threshold": 0.1,
+      "value": null,
+      "status": "skipped"
+    },
+    {
+      "metric": "nominal.recovery_rate",
+      "op": ">=",
+      "threshold": 0.9,
+      "value": null,
+      "status": "skipped"
+    },
+    {
+      "metric": "nominal.blade_tip_error_m",
+      "op": "<=",
+      "threshold": 0.1,
+      "value": null,
+      "status": "skipped"
+    },
+    {
+      "metric": "robustness.push.success_rate",
+      "op": ">=",
+      "threshold": 0.8,
+      "value": null,
+      "status": "skipped"
+    },
+    {
+      "metric": "robustness.obs_noise.success_rate",
+      "op": ">=",
+      "threshold": 0.9,
+      "value": null,
+      "status": "skipped"
+    },
+    {
+      "metric": "robustness.friction.success_rate",
+      "op": ">=",
+      "threshold": 0.9,
+      "value": null,
+      "status": "skipped"
+    },
+    {
+      "metric": "robustness.saber_mass.success_rate",
+      "op": ">=",
+      "threshold": 0.9,
+      "value": 1.0,
+      "status": "pass"
+    }
+  ],
+  "verdict": "PARTIAL",
+  "summary": null
+}

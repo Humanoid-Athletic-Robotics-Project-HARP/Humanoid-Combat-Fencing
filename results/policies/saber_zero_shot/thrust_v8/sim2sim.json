@@ -1,0 +1,213 @@
+{
+  "kind": "sim2sim",
+  "export_dir": "/home/nathan/hcf-data/eval/saber_zero_shot/thrust_v8",
+  "onnx": "/home/nathan/hcf-data/eval/saber_zero_shot/thrust_v8/policy.onnx",
+  "scene_xml": "/home/nathan/hcf-data/eval/saber_zero_shot/thrust_v8/scene/scene.xml",
+  "run_dir": "/home/nathan/hcf-data/runs/rsl_rl/g1_tracking/2026-11-13_15-10-22_thrust_v8_nosaber",
+  "checkpoint": "/home/nathan/hcf-data/runs/rsl_rl/g1_tracking/2026-11-13_15-10-22_thrust_v8_nosaber/model_2999.pt",
+  "iteration": 2999,
+  "task": "Fencing-Tracking-Flat-G1-Saber",
+  "simulator": "mujoco (CPU, python bindings)",
+  "reference_source": "onnx",
+  "pd_mode": "actuator",
+  "metadata_full_precision": true,
+  "gains_vs_metadata": {
+    "kp_max_abs_diff": 4.6195748577559925e-05,
+    "kd_max_abs_diff": 4.3134151539447885e-06
+  },
+  "physics": {
+    "timestep": 0.005,
+    "decimation": 4,
+    "step_dt": 0.02,
+    "integrator": 3
+  },
+  "motion_frames": 202,
+  "motion_steps": 202,
+  "hold_steps": 100,
+  "truncated": false,
+  "steps_run": 302,
+  "terminated_at_step": null,
+  "terminated_at_s": null,
+  "termination_terms": [],
+  "has_blade": true,
+  "video": "/home/nathan/hcf-data/eval/saber_zero_shot/thrust_v8/sim2sim.mp4",
+  "nominal": {
+    "num_episodes": 1,
+    "success_rate": 1.0,
+    "window_success_rate": 1.0,
+    "recovery_rate": 1.0,
+    "joint_angle_error_rad": 0.08426407578773991,
+    "body_pos_error_m": 0.013740327283875484,
+    "body_pos_error_global_m": 0.02347894347833632,
+    "per_body_pos_error_m": {
+      "pelvis": 0.003564878830437134,
+      "left_hip_roll_link": 0.009388861122185635,
+      "left_knee_link": 0.016338683116156723,
+      "left_ankle_roll_link": 0.02451220077963066,
+      "right_hip_roll_link": 0.014332862296973722,
+      "right_knee_link": 0.012312953592648767,
+      "right_ankle_roll_link": 0.01935324035381323,
+      "torso_link": 0.0014706291859491257,
+      "left_shoulder_roll_link": 0.005950093438249568,
+      "left_elbow_link": 0.012430776817046211,
+      "left_wrist_yaw_link": 0.01878889107231466,
+      "right_shoulder_roll_link": 0.005445877895808626,
+      "right_elbow_link": 0.017877580050635774,
+      "right_wrist_yaw_link": 0.03059705342240692
+    },
+    "anchor_pos_error_m": 0.02295244610920183,
+    "anchor_ori_error_rad": 0.03467903193030196,
+    "foot_slip_m_s": 0.002707739727685835,
+    "foot_slip_samples": 404,
+    "blade_tip_error_m": 0.3124050264603351,
+    "blade_tip_error_global_m": 0.3119519221740751,
+    "blade_tip_error_max_m": 0.6548655797080785,
+    "blade_key_frames": [
+      58
+    ],
+    "blade_tip_error_key_m": 0.042451656855582116,
+    "blade_tip_error_key_global_m": 0.03285178347456637,
+    "ground_z_m": 0.03502406165003777,
+    "scored_steps": 202,
+    "final_pelvis_height_error_m": 0.0009946609720580257,
+    "final_pelvis_speed_m_s": 0.00034314813036581037
+  },
+  "gap_vs_mjlab": {
+    "metrics_json": "/home/nathan/hcf-data/eval/saber_zero_shot/thrust_v8/metrics.json",
+    "mjlab_seconds": null,
+    "mjlab_num_envs": 1024,
+    "metrics": {
+      "success_rate": {
+        "mjlab": 1.0,
+        "mujoco": 1.0,
+        "diff": 0.0
+      },
+      "joint_angle_error_rad": {
+        "mjlab": 0.08740874858857564,
+        "mujoco": 0.08426407578773991,
+        "diff": -0.003144672800835732
+      },
+      "body_pos_error_m": {
+        "mjlab": 0.01785731452925431,
+        "mujoco": 0.013740327283875484,
+        "diff": -0.004116987245378826
+      },
+      "body_pos_error_global_m": {
+        "mjlab": 0.03492835827885872,
+        "mujoco": 0.02347894347833632,
+        "diff": -0.0114494148005224
+      },
+      "anchor_pos_error_m": {
+        "mjlab": 0.028331912807738148,
+        "mujoco": 0.02295244610920183,
+        "diff": -0.0053794666985363185
+      },
+      "anchor_ori_error_rad": {
+        "mjlab": 0.039066430123681786,
+        "mujoco": 0.03467903193030196,
+        "diff": -0.004387398193379827
+      },
+      "foot_slip_m_s": {
+        "mjlab": 0.0061986373892992976,
+        "mujoco": 0.002707739727685835,
+        "diff": -0.0034908976616134626
+      },
+      "recovery_rate": {
+        "mjlab": 1.0,
+        "mujoco": 1.0,
+        "diff": 0.0
+      },
+      "blade_tip_error_m": {
+        "mjlab": 0.31755396803871383,
+        "mujoco": 0.3124050264603351,
+        "diff": -0.005148941578378752
+      },
+      "blade_tip_error_key_m": {
+        "mjlab": 0.042801407699392835,
+        "mujoco": 0.042451656855582116,
+        "diff": -0.0003497508438107186
+      }
+    }
+  },
+  "thresholds": [
+    {
+      "metric": "nominal.success_rate",
+      "op": ">=",
+      "threshold": 0.95,
+      "value": 1.0,
+      "status": "pass"
+    },
+    {
+      "metric": "nominal.joint_angle_error_rad",
+      "op": "<=",
+      "threshold": 0.1,
+      "value": 0.08426407578773991,
+      "status": "pass"
+    },
+    {
+      "metric": "nominal.body_pos_error_m",
+      "op": "<=",
+      "threshold": 0.05,
+      "value": 0.013740327283875484,
+      "status": "pass"
+    },
+    {
+      "metric": "nominal.anchor_pos_error_m",
+      "op": "<=",
+      "threshold": 0.25,
+      "value": 0.02295244610920183,
+      "status": "pass"
+    },
+    {
+      "metric": "nominal.anchor_ori_error_rad",
+      "op": "<=",
+      "threshold": 0.2,
+      "value": 0.03467903193030196,
+      "status": "pass"
+    },
+    {
+      "metric": "nominal.foot_slip_m_s",
+      "op": "<=",
+      "threshold": 0.1,
+      "value": 0.002707739727685835,
+      "status": "pass"
+    },
+    {
+      "metric": "nominal.recovery_rate",
+      "op": ">=",
+      "threshold": 0.9,
+      "value": 1.0,
+      "status": "pass"
+    },
+    {
+      "metric": "nominal.blade_tip_error_m",
+      "op": "<=",
+      "threshold": 0.1,
+      "value": 0.3124050264603351,
+      "status": "fail"
+    },
+    {
+      "metric": "nominal.blade_tip_error_key_m",
+      "op": "<=",
+      "threshold": 0.05,
+      "value": 0.042451656855582116,
+      "status": "pass"
+    }
+  ],
+  "verdict": "FAIL",
+  "key_frames": {
+    "sidecar": "/mnt/c/Users/Nathan/Documents/Coding Projects/Humanoid-Combat-Fencing/motions/thrust_v8.json",
+    "steps": [
+      58
+    ],
+    "keys": [
+      {
+        "frame": 35,
+        "index": 1,
+        "kind": "thrust",
+        "target": "point_thrust",
+        "time_s": 1.166667
+      }
+    ]
+  }
+}

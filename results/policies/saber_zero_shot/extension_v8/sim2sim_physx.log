@@ -1,0 +1,14 @@
+[sim2sim] /home/nathan/hcf-data/eval/saber_zero_shot/extension_v8/policy.onnx on /home/nathan/hcf-data/eval/saber_zero_shot/extension_v8/scene/scene.xml (engine=physx, pd=actuator)
+[Warning] [omni_physx_sdk] [ovphysx] Auto-warmup: performing initial simulation step. Call ovphysx_warmup() explicitly to control when this happens.
+[sim2sim] success 1 | joint 0.0704 rad | body 1.3 cm | anchor 2.17 cm | slip 0.0149 m/s | recovery 1 | blade 32.8 cm | blade at key 6.29 cm
+[sim2sim] gap vs mjlab (physx - mjlab): success_rate +0, joint_angle_error_rad -0.00533, body_pos_error_m -0.00325, body_pos_error_global_m -0.0157, anchor_pos_error_m -0.00888, anchor_ori_error_rad -7.77e-05, foot_slip_m_s +0.00989, recovery_rate +0, blade_tip_error_m +0.0102, blade_tip_error_key_m +0.0114
+[sim2sim]   PASS    nominal.success_rate = 1 (need >= 0.95)
+[sim2sim]   PASS    nominal.joint_angle_error_rad = 0.07038 (need <= 0.1)
+[sim2sim]   PASS    nominal.body_pos_error_m = 0.01303 (need <= 0.05)
+[sim2sim]   PASS    nominal.anchor_pos_error_m = 0.02173 (need <= 0.25)
+[sim2sim]   PASS    nominal.anchor_ori_error_rad = 0.02627 (need <= 0.2)
+[sim2sim]   PASS    nominal.foot_slip_m_s = 0.0149 (need <= 0.1)
+[sim2sim]   PASS    nominal.recovery_rate = 1 (need >= 0.9)
+[sim2sim]   FAIL    nominal.blade_tip_error_m = 0.328 (need <= 0.1)
+[sim2sim]   FAIL    nominal.blade_tip_error_key_m = 0.06285 (need <= 0.05)
+[sim2sim] FAIL -> /home/nathan/hcf-data/eval/saber_zero_shot/extension_v8/sim2sim_physx.json

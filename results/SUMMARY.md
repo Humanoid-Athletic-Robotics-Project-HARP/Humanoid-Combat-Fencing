@@ -277,3 +277,91 @@ Robustness pass rates and the task are in [`summary.csv`](summary.csv). Empty ce
 | 2026-11-14_01-40-20_parry_tierce_high_v8_nosaber | parry_tierce_high_v8 | physx | PASS | 1.00 | 1.00 | 0.0796 | 1.7 | 3.1 | 0.011 |  |  |
 | 2026-11-14_01-40-20_parry_tierce_high_v8_nosaber | parry_tierce_high_v8 | mtc | PASS | 1.00 | 1.00 | 0.0803 | 1.7 | 3.4 | 0.002 |  |  |
 | 2026-11-14_01-40-20_parry_tierce_high_v8_nosaber | parry_tierce_high_v8 | mtc_entry | PASS | 1.00 | 1.00 | 0.0832 | 1.8 | 2.1 | 0.002 |  |  |
+| 2026-12-02_04-39-20_advance_v5_saberft | advance_v5 | mjlab | PASS | 1.00 | 1.00 | 0.0666 | 2.4 | 2.7 | 0.021 | 0.9 |  |
+| 2026-12-02_04-39-20_advance_v5_saberft | advance_v5 | sim2sim | PASS | 1.00 | 1.00 | 0.0653 | 2.3 | 1.7 | 0.010 | 0.6 |  |
+| 2026-12-02_04-39-20_advance_v5_saberft | advance_v5 | physx | PASS | 1.00 | 1.00 | 0.0698 | 2.8 | 2.5 | 0.014 | 0.7 |  |
+| 2026-12-02_04-39-20_advance_v5_saberft | advance_v5 | mtc | PASS | 1.00 | 1.00 | 0.0670 | 2.5 | 2.2 | 0.008 | 0.7 |  |
+| 2026-12-02_04-39-20_en_garde_v7_saberft | en_garde_v7 | mjlab | PASS | 1.00 | 1.00 | 0.0392 | 1.5 | 3.7 | 0.006 | 0.7 |  |
+| 2026-12-02_04-39-20_en_garde_v7_saberft | en_garde_v7 | sim2sim | PASS | 1.00 | 1.00 | 0.0344 | 1.2 | 3.8 | 0.002 | 0.5 |  |
+| 2026-12-02_04-39-20_en_garde_v7_saberft | en_garde_v7 | physx | PASS | 1.00 | 1.00 | 0.0346 | 1.2 | 3.5 | 0.011 | 0.8 |  |
+| 2026-12-02_04-39-20_en_garde_v7_saberft | en_garde_v7 | mtc | PASS | 1.00 | 1.00 | 0.0333 | 1.2 | 3.6 | 0.002 | 0.5 |  |
+| 2026-12-02_05-35-53_retreat_v5_saberft | retreat_v5 | mjlab | PASS | 1.00 | 1.00 | 0.0534 | 2.3 | 3.9 | 0.009 | 1.1 |  |
+| 2026-12-02_05-35-53_retreat_v5_saberft | retreat_v5 | sim2sim | PASS | 1.00 | 1.00 | 0.0528 | 2.2 | 3.9 | 0.004 | 0.8 |  |
+| 2026-12-02_05-35-53_retreat_v5_saberft | retreat_v5 | physx | PASS | 1.00 | 1.00 | 0.0560 | 2.2 | 4.0 | 0.015 | 0.9 |  |
+| 2026-12-02_05-35-53_retreat_v5_saberft | retreat_v5 | mtc | PASS | 1.00 | 1.00 | 0.0550 | 2.3 | 4.4 | 0.003 | 0.8 |  |
+| 2026-12-02_05-35-55_extension_v8_saberft | extension_v8 | mjlab | PASS | 1.00 | 1.00 | 0.0471 | 1.6 | 3.2 | 0.005 | 1.3 | 1.8 |
+| 2026-12-02_05-35-55_extension_v8_saberft | extension_v8 | sim2sim | PASS | 1.00 | 1.00 | 0.0406 | 1.3 | 2.8 | 0.001 | 1.3 | 2.0 |
+| 2026-12-02_05-35-55_extension_v8_saberft | extension_v8 | physx | PASS | 1.00 | 1.00 | 0.0398 | 1.3 | 2.5 | 0.012 | 1.1 | 1.4 |
+| 2026-12-02_05-35-55_extension_v8_saberft | extension_v8 | mtc | PASS | 1.00 | 1.00 | 0.0415 | 1.3 | 2.5 | 0.002 | 1.2 | 1.6 |
+| 2026-12-02_05-35-55_extension_v8_saberft | extension_v8 | mtc_entry | PASS | 1.00 | 1.00 | 0.0429 | 1.4 | 1.9 | 0.002 | 1.2 | 1.7 |
+| 2026-12-02_06-33-26_lunge_v9_saberft | lunge_v9 | mjlab | PASS | 1.00 | 1.00 | 0.0701 | 3.0 | 5.8 | 0.019 | 2.0 |  |
+| 2026-12-02_06-33-26_lunge_v9_saberft | lunge_v9 | sim2sim | PASS | 1.00 | 1.00 | 0.0692 | 2.9 | 6.2 | 0.014 | 1.8 |  |
+| 2026-12-02_06-33-26_lunge_v9_saberft | lunge_v9 | physx | PASS | 1.00 | 1.00 | 0.0721 | 3.1 | 5.0 | 0.015 | 2.3 |  |
+| 2026-12-02_06-33-26_lunge_v9_saberft | lunge_v9 | mtc | PASS | 1.00 | 1.00 | 0.0690 | 2.9 | 9.3 | 0.011 | 2.0 |  |
+| 2026-12-02_06-33-43_parry_prime_v7_saberft | parry_prime_v7 | mjlab | PASS | 1.00 | 1.00 | 0.0529 | 1.6 | 3.3 | 0.005 | 2.0 | 3.5 |
+| 2026-12-02_06-33-43_parry_prime_v7_saberft | parry_prime_v7 | sim2sim | PASS | 1.00 | 1.00 | 0.0486 | 1.3 | 2.7 | 0.002 | 1.9 | 4.1 |
+| 2026-12-02_06-33-43_parry_prime_v7_saberft | parry_prime_v7 | physx | PASS | 1.00 | 1.00 | 0.0466 | 1.1 | 2.3 | 0.012 | 1.6 | 3.9 |
+| 2026-12-02_06-33-43_parry_prime_v7_saberft | parry_prime_v7 | mtc | PASS | 1.00 | 1.00 | 0.0488 | 1.3 | 2.6 | 0.002 | 1.8 | 4.2 |
+| 2026-12-02_06-33-43_parry_prime_v7_saberft | parry_prime_v7 | mtc_entry | PASS | 1.00 | 1.00 | 0.0486 | 1.4 | 2.1 | 0.001 | 1.7 | 4.0 |
+| 2026-12-02_07-28-57_parry_seconde_v7_saberft | parry_seconde_v7 | mjlab | PASS | 1.00 | 1.00 | 0.0483 | 1.5 | 3.2 | 0.004 | 2.5 | 2.8 |
+| 2026-12-02_07-28-57_parry_seconde_v7_saberft | parry_seconde_v7 | sim2sim | PASS | 1.00 | 1.00 | 0.0441 | 1.1 | 2.7 | 0.002 | 2.3 | 2.9 |
+| 2026-12-02_07-28-57_parry_seconde_v7_saberft | parry_seconde_v7 | physx | PASS | 1.00 | 1.00 | 0.0437 | 1.1 | 2.5 | 0.013 | 1.9 | 4.0 |
+| 2026-12-02_07-28-57_parry_seconde_v7_saberft | parry_seconde_v7 | mtc | PASS | 1.00 | 1.00 | 0.0440 | 1.1 | 2.6 | 0.002 | 2.4 | 2.3 |
+| 2026-12-02_07-28-57_parry_seconde_v7_saberft | parry_seconde_v7 | mtc_entry | PASS | 1.00 | 1.00 | 0.0456 | 1.2 | 1.7 | 0.001 | 2.3 | 2.3 |
+| 2026-12-02_07-29-06_parry_tierce_high_v8_saberft | parry_tierce_high_v8 | mjlab | PASS | 1.00 | 1.00 | 0.0520 | 1.6 | 3.2 | 0.004 | 1.6 | 1.5 |
+| 2026-12-02_07-29-06_parry_tierce_high_v8_saberft | parry_tierce_high_v8 | sim2sim | PASS | 1.00 | 1.00 | 0.0469 | 1.1 | 2.7 | 0.001 | 1.6 | 1.5 |
+| 2026-12-02_07-29-06_parry_tierce_high_v8_saberft | parry_tierce_high_v8 | physx | PASS | 1.00 | 1.00 | 0.0491 | 1.3 | 2.6 | 0.012 | 1.5 | 1.2 |
+| 2026-12-02_07-29-06_parry_tierce_high_v8_saberft | parry_tierce_high_v8 | mtc | PASS | 1.00 | 1.00 | 0.0471 | 1.1 | 2.4 | 0.001 | 1.5 | 2.0 |
+| 2026-12-02_07-29-06_parry_tierce_high_v8_saberft | parry_tierce_high_v8 | mtc_entry | PASS | 1.00 | 1.00 | 0.0484 | 1.2 | 1.8 | 0.001 | 1.6 | 1.8 |
+| 2026-12-02_08-25-09_parry_quinte_v7_saberft | parry_quinte_v7 | mjlab | PASS | 1.00 | 1.00 | 0.0580 | 1.5 | 2.7 | 0.005 | 2.0 | 0.9 |
+| 2026-12-02_08-25-09_parry_quinte_v7_saberft | parry_quinte_v7 | sim2sim | PASS | 1.00 | 1.00 | 0.0549 | 1.0 | 1.6 | 0.002 | 1.9 | 0.8 |
+| 2026-12-02_08-25-09_parry_quinte_v7_saberft | parry_quinte_v7 | physx | PASS | 1.00 | 1.00 | 0.0554 | 1.1 | 1.8 | 0.011 | 2.0 | 1.4 |
+| 2026-12-02_08-25-09_parry_quinte_v7_saberft | parry_quinte_v7 | mtc | PASS | 1.00 | 1.00 | 0.0555 | 1.0 | 1.6 | 0.002 | 1.8 | 1.0 |
+| 2026-12-02_08-25-09_parry_quinte_v7_saberft | parry_quinte_v7 | mtc_entry | PASS | 1.00 | 1.00 | 0.0567 | 1.2 | 1.3 | 0.002 | 1.9 | 1.4 |
+| 2026-12-02_08-25-14_parry_sixte_v7_saberft | parry_sixte_v7 | mjlab | PASS | 1.00 | 1.00 | 0.0462 | 1.5 | 3.1 | 0.005 | 0.9 | 1.2 |
+| 2026-12-02_08-25-14_parry_sixte_v7_saberft | parry_sixte_v7 | sim2sim | PASS | 1.00 | 1.00 | 0.0396 | 1.1 | 2.6 | 0.002 | 0.7 | 1.2 |
+| 2026-12-02_08-25-14_parry_sixte_v7_saberft | parry_sixte_v7 | physx | PASS | 1.00 | 1.00 | 0.0394 | 1.1 | 2.5 | 0.012 | 0.7 | 1.0 |
+| 2026-12-02_08-25-14_parry_sixte_v7_saberft | parry_sixte_v7 | mtc | PASS | 1.00 | 1.00 | 0.0391 | 1.1 | 2.4 | 0.001 | 0.7 | 1.2 |
+| 2026-12-02_08-25-14_parry_sixte_v7_saberft | parry_sixte_v7 | mtc_entry | PASS | 1.00 | 1.00 | 0.0417 | 1.1 | 1.7 | 0.001 | 0.7 | 1.3 |
+| 2026-12-02_09-16-19_cut_head_v8_saberft | cut_head_v8 | mjlab | PASS | 1.00 | 1.00 | 0.0665 | 1.8 | 3.5 | 0.007 | 1.6 | 1.8 |
+| 2026-12-02_09-16-19_cut_head_v8_saberft | cut_head_v8 | sim2sim | PASS | 1.00 | 1.00 | 0.0625 | 1.5 | 3.4 | 0.003 | 1.5 | 2.1 |
+| 2026-12-02_09-16-19_cut_head_v8_saberft | cut_head_v8 | physx | PASS | 1.00 | 1.00 | 0.0599 | 1.5 | 3.0 | 0.012 | 1.4 | 1.5 |
+| 2026-12-02_09-16-19_cut_head_v8_saberft | cut_head_v8 | mtc | PASS | 1.00 | 1.00 | 0.0650 | 1.5 | 3.1 | 0.003 | 1.5 | 1.5 |
+| 2026-12-02_09-16-19_cut_head_v8_saberft | cut_head_v8 | mtc_entry | PASS | 1.00 | 1.00 | 0.0652 | 1.6 | 2.5 | 0.002 | 1.5 | 1.6 |
+| 2026-12-02_09-16-32_cut_flank_v8_saberft | cut_flank_v8 | mjlab | PASS | 1.00 | 1.00 | 0.0444 | 1.4 | 3.1 | 0.005 | 1.4 | 1.6 |
+| 2026-12-02_09-16-32_cut_flank_v8_saberft | cut_flank_v8 | sim2sim | PASS | 1.00 | 1.00 | 0.0397 | 1.0 | 2.5 | 0.002 | 1.3 | 1.6 |
+| 2026-12-02_09-16-32_cut_flank_v8_saberft | cut_flank_v8 | physx | PASS | 1.00 | 1.00 | 0.0401 | 1.0 | 2.5 | 0.013 | 0.9 | 1.1 |
+| 2026-12-02_09-16-32_cut_flank_v8_saberft | cut_flank_v8 | mtc | PASS | 1.00 | 1.00 | 0.0403 | 1.1 | 2.5 | 0.002 | 1.2 | 0.8 |
+| 2026-12-02_09-16-32_cut_flank_v8_saberft | cut_flank_v8 | mtc_entry | PASS | 1.00 | 1.00 | 0.0429 | 1.2 | 1.8 | 0.001 | 1.2 | 0.8 |
+| 2026-12-02_10-06-54_cut_chest_v7_saberft | cut_chest_v7 | mjlab | PASS | 1.00 | 1.00 | 0.0698 | 1.6 | 3.4 | 0.006 | 1.6 | 2.0 |
+| 2026-12-02_10-06-54_cut_chest_v7_saberft | cut_chest_v7 | sim2sim | PASS | 1.00 | 1.00 | 0.0646 | 1.3 | 3.0 | 0.003 | 1.5 | 2.2 |
+| 2026-12-02_10-06-54_cut_chest_v7_saberft | cut_chest_v7 | physx | PASS | 1.00 | 1.00 | 0.0602 | 1.2 | 2.8 | 0.010 | 1.5 | 2.8 |
+| 2026-12-02_10-06-54_cut_chest_v7_saberft | cut_chest_v7 | mtc | PASS | 1.00 | 1.00 | 0.0652 | 1.3 | 2.9 | 0.002 | 1.5 | 2.0 |
+| 2026-12-02_10-06-54_cut_chest_v7_saberft | cut_chest_v7 | mtc_entry | PASS | 1.00 | 1.00 | 0.0683 | 1.4 | 2.4 | 0.002 | 1.5 | 1.6 |
+| 2026-12-02_10-07-19_thrust_v8_saberft | thrust_v8 | mjlab | PASS | 1.00 | 1.00 | 0.0550 | 1.5 | 2.9 | 0.005 | 1.3 | 1.8 |
+| 2026-12-02_10-07-19_thrust_v8_saberft | thrust_v8 | sim2sim | PASS | 1.00 | 1.00 | 0.0497 | 1.1 | 2.2 | 0.002 | 1.0 | 1.7 |
+| 2026-12-02_10-07-19_thrust_v8_saberft | thrust_v8 | physx | PASS | 1.00 | 1.00 | 0.0501 | 1.0 | 1.8 | 0.013 | 1.0 | 1.8 |
+| 2026-12-02_10-07-19_thrust_v8_saberft | thrust_v8 | mtc | PASS | 1.00 | 1.00 | 0.0504 | 1.0 | 1.9 | 0.002 | 0.9 | 1.8 |
+| 2026-12-02_10-07-19_thrust_v8_saberft | thrust_v8 | mtc_entry | PASS | 1.00 | 1.00 | 0.0541 | 1.2 | 1.3 | 0.002 | 1.1 | 1.7 |
+| 2026-12-02_10-59-54_advance_lunge_v8_saberft | advance_lunge_v8 | mjlab | PASS | 1.00 | 1.00 | 0.0511 | 2.1 | 3.5 | 0.013 | 1.3 |  |
+| 2026-12-02_10-59-54_advance_lunge_v8_saberft | advance_lunge_v8 | sim2sim | PASS | 1.00 | 1.00 | 0.0503 | 2.0 | 3.3 | 0.010 | 1.2 |  |
+| 2026-12-02_10-59-54_advance_lunge_v8_saberft | advance_lunge_v8 | physx | PASS | 1.00 | 1.00 | 0.0497 | 2.0 | 2.5 | 0.010 | 1.2 |  |
+| 2026-12-02_10-59-54_advance_lunge_v8_saberft | advance_lunge_v8 | mtc | PASS | 1.00 | 1.00 | 0.0493 | 2.0 | 3.2 | 0.009 | 1.2 |  |
+| 2026-12-02_11-00-31_advance_lunge_cut_v9_saberft | advance_lunge_cut_v9 | mjlab | PASS | 1.00 | 1.00 | 0.0771 | 2.3 | 3.8 | 0.013 | 1.6 | 3.6 |
+| 2026-12-02_11-00-31_advance_lunge_cut_v9_saberft | advance_lunge_cut_v9 | sim2sim | PASS | 1.00 | 1.00 | 0.0766 | 2.2 | 3.3 | 0.011 | 1.5 | 4.5 |
+| 2026-12-02_11-00-31_advance_lunge_cut_v9_saberft | advance_lunge_cut_v9 | physx | FAIL | 1.00 | 1.00 | 0.0775 | 2.5 | 3.6 | 0.012 | 1.5 | 5.4 |
+| 2026-12-02_11-00-31_advance_lunge_cut_v9_saberft | advance_lunge_cut_v9 | mtc | PASS | 1.00 | 1.00 | 0.0775 | 2.4 | 3.4 | 0.009 | 1.4 | 4.4 |
+| 2026-12-02_11-49-06_stand_to_en_garde_v5_saberft | stand_to_en_garde_v5 | mjlab | PASS | 1.00 | 1.00 | 0.0490 | 1.7 | 4.9 | 0.004 | 1.1 |  |
+| 2026-12-02_11-49-06_stand_to_en_garde_v5_saberft | stand_to_en_garde_v5 | sim2sim | PASS | 1.00 | 1.00 | 0.0457 | 1.4 | 4.0 | 0.003 | 0.9 |  |
+| 2026-12-02_11-49-06_stand_to_en_garde_v5_saberft | stand_to_en_garde_v5 | physx | PASS | 1.00 | 1.00 | 0.0507 | 1.5 | 3.8 | 0.012 | 0.9 |  |
+| 2026-12-02_11-49-06_stand_to_en_garde_v5_saberft | stand_to_en_garde_v5 | mtc | PASS | 1.00 | 1.00 | 0.0475 | 1.5 | 3.6 | 0.002 | 1.0 |  |
+| 2026-12-02_11-49-06_stand_to_en_garde_v5_saberft | stand_to_en_garde_v5 | mtc_standby | PASS | 1.00 | 1.00 | 0.0477 | 1.6 | 3.7 | 0.002 | 1.0 |  |
+| 2026-12-02_12-38-15_advance_lunge_cut_v9_saberft2 | advance_lunge_cut_v9 | mjlab | PASS | 1.00 | 1.00 | 0.0699 | 2.2 | 4.5 | 0.013 | 1.6 | 2.7 |
+| 2026-12-02_12-38-15_advance_lunge_cut_v9_saberft2 | advance_lunge_cut_v9 | sim2sim | PASS | 1.00 | 1.00 | 0.0688 | 2.1 | 4.0 | 0.010 | 1.5 | 2.8 |
+| 2026-12-02_12-38-15_advance_lunge_cut_v9_saberft2 | advance_lunge_cut_v9 | physx | PASS | 1.00 | 1.00 | 0.0702 | 2.3 | 4.8 | 0.011 | 1.5 | 2.7 |
+| 2026-12-02_12-38-15_advance_lunge_cut_v9_saberft2 | advance_lunge_cut_v9 | mtc | PASS | 1.00 | 1.00 | 0.0710 | 2.3 | 4.4 | 0.009 | 1.5 | 3.2 |
+| 2026-12-02_15-25-01_stand_to_en_garde_v5_saberentry | stand_to_en_garde_v5 | mjlab | PASS | 1.00 | 1.00 | 0.0282 | 1.3 | 3.7 | 0.009 | 1.2 |  |
+| 2026-12-02_15-25-01_stand_to_en_garde_v5_saberentry | stand_to_en_garde_v5 | sim2sim | PASS | 1.00 | 1.00 | 0.0270 | 1.2 | 2.2 | 0.005 | 1.1 |  |
+| 2026-12-02_15-25-01_stand_to_en_garde_v5_saberentry | stand_to_en_garde_v5 | physx | PASS | 1.00 | 1.00 | 0.0255 | 1.0 | 3.6 | 0.018 | 1.1 |  |
+| 2026-12-02_15-25-01_stand_to_en_garde_v5_saberentry | stand_to_en_garde_v5 | mtc | PASS | 1.00 | 1.00 | 0.0272 | 1.2 | 2.0 | 0.005 | 1.2 |  |
+| 2026-12-02_15-25-01_stand_to_en_garde_v5_saberentry | stand_to_en_garde_v5 | mtc_standby | PASS | 1.00 | 1.00 | 0.0271 | 1.3 | 2.6 | 0.005 | 1.2 |  |

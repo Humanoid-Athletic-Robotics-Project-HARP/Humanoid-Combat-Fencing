@@ -347,7 +347,7 @@
         <pair name="right_foot5_floor" geom1="right_foot5_collision" geom2="floor" solref="0.01 1" friction="0.8 0.8" />
         <pair name="right_foot6_floor" geom1="right_foot6_collision" geom2="floor" solref="0.01 1" friction="0.8 0.8" />
         <pair name="right_foot7_floor" geom1="right_foot7_collision" geom2="floor" solref="0.01 1" friction="0.8 0.8" />
-    </contact>
+    <exclude body1="right_elbow_link" body2="right_wrist_yaw_link" /></contact>
 
     <tendon>
         <fixed limited="true" range="-1e2 0.13708" solreflimit="0.003 1" solimplimit="0.99 0.999 0.0005 0 2">

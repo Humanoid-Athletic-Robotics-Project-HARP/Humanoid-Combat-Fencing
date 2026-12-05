@@ -1,0 +1,27 @@
+{
+  "run_name": "stand_to_en_garde_v5_saberentry",
+  "task": "Fencing-Tracking-Flat-G1-Saber-Entry-Joint05",
+  "motion_npz": "/home/nathan/hcf-data/npz/stand_to_en_garde_v5_mjlab.npz",
+  "motion_npz_sha256": "c7e047a4f648e5963ffc6d869aefdc4493714e71561746618bba36af0dee9fd4",
+  "motion_csv": "/mnt/c/Users/Nathan/Documents/Coding Projects/Humanoid-Combat-Fencing/motions/stand_to_en_garde_v5.csv",
+  "motion_csv_sha256": "988097bbfc84bfbc2ab6e95227d88d7000707428229c0ef850c6a5cb255d9f51",
+  "repo_commit": "7072ff2",
+  "repo_dirty": true,
+  "iterations": 1500,
+  "num_envs": 4096,
+  "started_at": "2026-12-02T23:25:18+00:00",
+  "resume_from": "/home/nathan/hcf-data/runs/rsl_rl/g1_saber_tracking/2026-12-02_11-49-06_stand_to_en_garde_v5_saberft/model_1499.pt",
+  "extra": {
+    "warm_start": {
+      "source_run": "/home/nathan/hcf-data/runs/rsl_rl/g1_saber_tracking/2026-12-02_11-49-06_stand_to_en_garde_v5_saberft",
+      "source_checkpoint": "/home/nathan/hcf-data/runs/rsl_rl/g1_saber_tracking/2026-12-02_11-49-06_stand_to_en_garde_v5_saberft/model_1499.pt",
+      "source_checkpoint_sha256": "c7f660aad12087e093c5ca2f0fd3f0c79aafc885412946617dc0a8bdf9b10268",
+      "source_task": "Fencing-Tracking-Flat-G1-Saber",
+      "source_iteration": 1499,
+      "source_learning_rate": 7.593750000000002e-05,
+      "file": "warm_start_model_1499.pt",
+      "action_rescale": {}
+    }
+  },
+  "schema_version": 1
+}

@@ -1,0 +1,16 @@
+[mtc] saber policy: plant /home/nathan/hcf-data/mtc/models/g1_saber.xml + /home/nathan/hcf-data/mtc/models/g1_saber.urdf
+[mtc] /home/nathan/hcf-data/eval/2026-12-02_08-25-14_parry_sixte_v7_saberft/model_1499/policy.onnx in motion_tracking_controller + mujoco_sim_ros2, 7 s past activation
+[mtc] activation at sim 3.042 s, first tick +2 ms, real-time factor 0.97
+[mtc] state estimator vs truth: pelvis pos 0.3 cm, lin vel 0.008 m/s (means); at the first tick: speed 0.124 m/s, height error +5.0 cm
+[mtc] success 1 | joint 0.0391 rad | body 1.06 cm | anchor 2.42 cm | slip 0.000946 m/s | recovery 1 | blade 0.702 cm | blade at key 1.25 cm (after a 0.0 s unscored settle)
+[mtc] gap vs sim2sim.json (mtc - sim2sim): success_rate +0, joint_angle_error_rad -0.000453, body_pos_error_m -0.000433, anchor_pos_error_m -0.0023, anchor_ori_error_rad +3.56e-05, foot_slip_m_s -0.000726, blade_tip_error_m +0.000362, blade_tip_error_key_m +0.000776
+[mtc]   PASS    nominal.success_rate = 1 (need >= 0.95)
+[mtc]   PASS    nominal.joint_angle_error_rad = 0.03914 (need <= 0.1)
+[mtc]   PASS    nominal.body_pos_error_m = 0.01056 (need <= 0.05)
+[mtc]   PASS    nominal.anchor_pos_error_m = 0.02415 (need <= 0.25)
+[mtc]   PASS    nominal.anchor_ori_error_rad = 0.01514 (need <= 0.2)
+[mtc]   PASS    nominal.foot_slip_m_s = 0.0009461 (need <= 0.1)
+[mtc]   PASS    nominal.recovery_rate = 1 (need >= 0.9)
+[mtc]   PASS    nominal.blade_tip_error_m = 0.007023 (need <= 0.1)
+[mtc]   PASS    nominal.blade_tip_error_key_m = 0.01249 (need <= 0.05)
+[mtc] PASS -> /home/nathan/hcf-data/eval/2026-12-02_08-25-14_parry_sixte_v7_saberft/model_1499/mtc.json

@@ -16,6 +16,8 @@ The script only adds or updates files. It never deletes anything here and never 
 | `policies/<run>/training/` | The run's `params/` (agent and env config), `run.json`, mjlab's `git/*.diff`, the tensorboard event file, the **last** checkpoint (`model_<N>.pt`), and `task.txt` with the task folder name |
 | `videos/` | The 3D renders of the final policies, one MP4 per run: a CPU-MuJoCo rollout of the exported ONNX (640x480, 25 fps), robot in white (with the saber for saber-task runs, bare-handed for `*_nosaber` runs), reference motion as a translucent green ghost. Each is also at `policies/<run>/model_<N>/sim2sim.mp4` |
 | `SUMMARY.md`, `summary.csv` | Generated table of every score: one row per checkpoint and simulator |
+| `policies/saber_zero_shot/<motion>/` | The no-saber policies run unchanged with the saber attached (2026-12-02): `metrics.json`, `sim2sim.json`, `sim2sim_physx.json`, `mtc.json`; `pilot_warm_start/` holds the warm-start pilot and from-scratch baseline evals. See `docs/saber.md` |
+| `pilot_runs/` | The warm-start pilot runs and the from-scratch saber baseline, with their checkpoints |
 | `policies/saber/` | Phase 1.3 saber checks: wrist reach (`reach.json`), the smoke test, and renders of each blade position |
 | `pipeline_summaries/` | One JSON per `fencing pipeline train` invocation |
 | `motion_npz/` | The reference motions as mjlab reads them (50 Hz NPZ) with their provenance JSON |

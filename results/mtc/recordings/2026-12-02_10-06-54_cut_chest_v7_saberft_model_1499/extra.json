@@ -1,0 +1,1 @@
+{"recorder_status": 0, "recording_dir": "/home/nathan/hcf-data/mtc/runs/2026-12-02_10-06-54_cut_chest_v7_saberft_model_1499", "start_hold": true, "hold_release_sim_s": 6.4320, "plant_urdf": "/home/nathan/hcf-data/mtc/models/g1_saber.urdf", "attempt": 1, "start_from_standby": false, "standby_switch_after_s": null, "chain_entry_dir": null, "chain_switch_after_s": null}

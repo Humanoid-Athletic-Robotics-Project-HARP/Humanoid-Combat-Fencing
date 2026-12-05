@@ -1,0 +1,30 @@
+{
+  "run_name": "advance_v5_saberft",
+  "task": "Fencing-Tracking-Flat-G1-Saber",
+  "motion_npz": "/home/nathan/hcf-data/npz/advance_v5_mjlab.npz",
+  "motion_npz_sha256": "9a1d99ed9143d9118651e367f3077cc155276873c8ae62cdeee26c2ca30a7b4d",
+  "motion_csv": "/mnt/c/Users/Nathan/Documents/Coding Projects/Humanoid-Combat-Fencing/motions/advance_v5.csv",
+  "motion_csv_sha256": "8dc9728cd0d58578f766016af9ff79c26a1eac590a95755a2a4827f2ba58b4fe",
+  "repo_commit": "7072ff2",
+  "repo_dirty": true,
+  "iterations": 1500,
+  "num_envs": 4096,
+  "started_at": "2026-12-02T12:39:28+00:00",
+  "resume_from": "/home/nathan/hcf-data/runs/rsl_rl/g1_tracking/2026-11-13_03-21-51_advance_v5_nosaber/model_2999.pt",
+  "extra": {
+    "warm_start": {
+      "source_run": "/home/nathan/hcf-data/runs/rsl_rl/g1_tracking/2026-11-13_03-21-51_advance_v5_nosaber",
+      "source_checkpoint": "/home/nathan/hcf-data/runs/rsl_rl/g1_tracking/2026-11-13_03-21-51_advance_v5_nosaber/model_2999.pt",
+      "source_checkpoint_sha256": "8ed722529621ea559815aeb9ed2acab3c6e8206c973f39349c6f504c5da3c6e2",
+      "source_task": "Mjlab-Tracking-Flat-Unitree-G1",
+      "source_iteration": 2999,
+      "source_learning_rate": 0.00011390625000000003,
+      "file": "warm_start_model_2999.pt",
+      "action_rescale": {
+        "right_wrist_pitch_joint": 0.29800348131802856,
+        "right_wrist_yaw_joint": 0.29800348131802856
+      }
+    }
+  },
+  "schema_version": 1
+}

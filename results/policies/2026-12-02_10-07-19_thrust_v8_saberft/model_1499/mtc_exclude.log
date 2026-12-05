@@ -1,0 +1,48 @@
+[mtc] saber policy: plant /home/nathan/hcf-data/mtc/models/g1_saber.xml + /home/nathan/hcf-data/mtc/models/g1_saber.urdf
+[mtc] /home/nathan/hcf-data/eval/2026-12-02_10-07-19_thrust_v8_saberft/model_1499/policy.onnx in motion_tracking_controller + mujoco_sim_ros2, 8 s past activation
+[mtc] activation at sim 4.544 s, first tick +2 ms, real-time factor 1.0
+[mtc] state estimator vs truth: pelvis pos 0.3 cm, lin vel 0.008 m/s (means); at the first tick: speed 0.124 m/s, height error +5.0 cm
+[mtc] success 1 | joint 0.0504 rad | body 1.05 cm | anchor 1.89 cm | slip 0.00191 m/s | recovery 1 | blade 0.916 cm | blade at key 1.8 cm (after a 0.0 s unscored settle)
+[mtc] gap vs sim2sim.json (mtc - sim2sim): success_rate +0, joint_angle_error_rad +0.000672, body_pos_error_m -7.78e-05, anchor_pos_error_m -0.0031, anchor_ori_error_rad -0.00169, foot_slip_m_s +0.000147, blade_tip_error_m -0.00122, blade_tip_error_key_m +0.00104
+[mtc]   PASS    nominal.success_rate = 1 (need >= 0.95)
+[mtc]   PASS    nominal.joint_angle_error_rad = 0.0504 (need <= 0.1)
+[mtc]   PASS    nominal.body_pos_error_m = 0.01046 (need <= 0.05)
+[mtc]   PASS    nominal.anchor_pos_error_m = 0.01894 (need <= 0.25)
+[mtc]   PASS    nominal.anchor_ori_error_rad = 0.01792 (need <= 0.2)
+[mtc]   PASS    nominal.foot_slip_m_s = 0.001908 (need <= 0.1)
+[mtc]   PASS    nominal.recovery_rate = 1 (need >= 0.9)
+[mtc]   PASS    nominal.blade_tip_error_m = 0.009156 (need <= 0.1)
+[mtc]   PASS    nominal.blade_tip_error_key_m = 0.01804 (need <= 0.05)
+[mtc]   INVALID a scored state was recorded 0.014 s from its policy tick (limit 0.010 s, half a policy step): /joint_states or /mid360 messages were dropped
+[mtc] INVALID -> /home/nathan/hcf-data/eval/2026-12-02_10-07-19_thrust_v8_saberft/model_1499/mtc.json
+[mtc] attempt 1 INVALID (dropped messages); recording again
+[mtc] activation at sim 4.048 s, first tick +2 ms, real-time factor 0.97
+[mtc] state estimator vs truth: pelvis pos 0.3 cm, lin vel 0.007 m/s (means); at the first tick: speed 0.124 m/s, height error +5.0 cm
+[mtc] success 1 | joint 0.0504 rad | body 1.05 cm | anchor 1.89 cm | slip 0.00222 m/s | recovery 1 | blade 0.916 cm | blade at key 1.8 cm (after a 0.0 s unscored settle)
+[mtc] gap vs sim2sim.json (mtc - sim2sim): success_rate +0, joint_angle_error_rad +0.000672, body_pos_error_m -7.32e-05, anchor_pos_error_m -0.00309, anchor_ori_error_rad -0.00169, foot_slip_m_s +0.000457, blade_tip_error_m -0.00122, blade_tip_error_key_m +0.00103
+[mtc]   PASS    nominal.success_rate = 1 (need >= 0.95)
+[mtc]   PASS    nominal.joint_angle_error_rad = 0.0504 (need <= 0.1)
+[mtc]   PASS    nominal.body_pos_error_m = 0.01046 (need <= 0.05)
+[mtc]   PASS    nominal.anchor_pos_error_m = 0.01895 (need <= 0.25)
+[mtc]   PASS    nominal.anchor_ori_error_rad = 0.01792 (need <= 0.2)
+[mtc]   PASS    nominal.foot_slip_m_s = 0.002218 (need <= 0.1)
+[mtc]   PASS    nominal.recovery_rate = 1 (need >= 0.9)
+[mtc]   PASS    nominal.blade_tip_error_m = 0.009158 (need <= 0.1)
+[mtc]   PASS    nominal.blade_tip_error_key_m = 0.01803 (need <= 0.05)
+[mtc]   INVALID a scored state was recorded 0.012 s from its policy tick (limit 0.010 s, half a policy step): /joint_states or /mid360 messages were dropped
+[mtc] INVALID -> /home/nathan/hcf-data/eval/2026-12-02_10-07-19_thrust_v8_saberft/model_1499/mtc.json
+[mtc] attempt 2 INVALID (dropped messages); recording again
+[mtc] activation at sim 3.456 s, first tick +2 ms, real-time factor 0.99
+[mtc] state estimator vs truth: pelvis pos 0.3 cm, lin vel 0.009 m/s (means); at the first tick: speed 0.124 m/s, height error +5.0 cm
+[mtc] success 1 | joint 0.0504 rad | body 1.05 cm | anchor 1.89 cm | slip 0.00161 m/s | recovery 1 | blade 0.917 cm | blade at key 1.81 cm (after a 0.0 s unscored settle)
+[mtc] gap vs sim2sim.json (mtc - sim2sim): success_rate +0, joint_angle_error_rad +0.000673, body_pos_error_m -8.38e-05, anchor_pos_error_m -0.00311, anchor_ori_error_rad -0.00169, foot_slip_m_s -0.00015, blade_tip_error_m -0.00121, blade_tip_error_key_m +0.00105
+[mtc]   PASS    nominal.success_rate = 1 (need >= 0.95)
+[mtc]   PASS    nominal.joint_angle_error_rad = 0.0504 (need <= 0.1)
+[mtc]   PASS    nominal.body_pos_error_m = 0.01045 (need <= 0.05)
+[mtc]   PASS    nominal.anchor_pos_error_m = 0.01892 (need <= 0.25)
+[mtc]   PASS    nominal.anchor_ori_error_rad = 0.01792 (need <= 0.2)
+[mtc]   PASS    nominal.foot_slip_m_s = 0.001611 (need <= 0.1)
+[mtc]   PASS    nominal.recovery_rate = 1 (need >= 0.9)
+[mtc]   PASS    nominal.blade_tip_error_m = 0.009167 (need <= 0.1)
+[mtc]   PASS    nominal.blade_tip_error_key_m = 0.01805 (need <= 0.05)
+[mtc] PASS -> /home/nathan/hcf-data/eval/2026-12-02_10-07-19_thrust_v8_saberft/model_1499/mtc.json
