@@ -227,6 +227,8 @@ Goal 1 policies only replay motions. This goal needs a **goal-conditioned policy
 
 **Target:** the G1 reacts to an opponent in real time and, in the end, fences a simple bout on its own.
 
+Proposed R&D plan for choosing and sequencing moves (also affects Goal 3): [hierarchical_planning.md](hierarchical_planning.md).
+
 ### Phase 4.1: Parry in real time
 - Track the incoming blade and parry in time
 - Start with slow, scripted attacks in simulation, then a human at slow speed with foam weapons
